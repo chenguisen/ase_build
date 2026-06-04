@@ -1,0 +1,54 @@
+[
+  {
+    "crystal": "Al_FCC",
+    "zone": "110",
+    "atoms_GS": 0,
+    "off_raw": null,
+    "abTEM_ok": null
+  },
+  {
+    "crystal": "Al_FCC",
+    "zone": "101",
+    "atoms_GS": 0,
+    "off_raw": null,
+    "abTEM_ok": null
+  },
+  {
+    "crystal": "Al_FCC",
+    "zone": "112",
+    "atoms_GS": 12,
+    "off_raw": 5.711909149570094,
+    "abTEM_ok": true
+  },
+  {
+    "crystal": "Al_FCC",
+    "zone": "211",
+    "atoms_GS": 12,
+    "off_raw": 3.612528540119375,
+    "abTEM_ok": true
+  },
+  {
+    "crystal": "Zn_HCP",
+    "zone": "110",
+    "atoms_GS": 6,
+    "off_raw": 0.0
+  },
+  {
+    "crystal": "Zn_HCP",
+    "zone": "101",
+    "atoms_GS": 6,
+    "off_raw": 0.6179647324079295
+  },
+  {
+    "crystal": "Zn_HCP",
+    "zone": "001",
+    "atoms_GS": 6,
+    "off_raw": 1.30717990067058
+  },
+  {
+    "crystal": "Zn_HCP",
+    "zone": "100",
+    "atoms_GS": 6,
+    "off_raw": 0.0
+  }
+]

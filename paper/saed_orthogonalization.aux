@@ -1,0 +1,49 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\Newlabel{cor1}{1}
+\Newlabel{cor2}{2}
+\citation{kirkland2010}
+\citation{madsen2021}
+\citation{ase2017}
+\citation{strang2016}
+\Newlabel{1}{a}
+\Newlabel{2}{b}
+\Newlabel{3}{c}
+\Newlabel{4}{d}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{strang2016}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Methods}{2}{section.2}\protected@file@percent }
+\newlabel{sec:methods}{{2}{2}{Methods}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}The early-exit bug in abTEM 1.0.9}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Pure Gram--Schmidt orthogonalization}{2}{subsection.2.2}\protected@file@percent }
+\citation{jain2013}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Simulation details}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Results and Discussion}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The early-exit bug}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Early-exit bug mechanism. (a) abTEM 1.0.9 code path; (b) off-diag threshold test: both (112) and (211) fail the default \(10^{-12}\) tolerance, but the \texttt  {elif} condition can skip orthogonalization when \texttt  {diag(cell) == box}; (c) atom model consistency: GS always produces orthogonal cells while abTEM fails for (112).}}{4}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:early_exit}{{1}{4}{Early-exit bug mechanism. (a) abTEM 1.0.9 code path; (b) off-diag threshold test: both (112) and (211) fail the default \(10^{-12}\) tolerance, but the \texttt {elif} condition can skip orthogonalization when \texttt {diag(cell) == box}; (c) atom model consistency: GS always produces orthogonal cells while abTEM fails for (112)}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}FCC Al: validation on equivalent zone axes}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces FCC Al SAED under Gram--Schmidt. Top: SAED patterns with detected spots (red circles). Bottom: spot distance analysis shows identical distributions for (110) and (101). The measured \(dx/dy = 1.400\) agrees with the FCC [110] zone axis theoretical value \(\sqrt  2 \approx 1.414\) within 1\%, confirming correct indexing.}}{5}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:al_indexed}{{2}{5}{FCC Al SAED under Gram--Schmidt. Top: SAED patterns with detected spots (red circles). Bottom: spot distance analysis shows identical distributions for (110) and (101). The measured \(dx/dy = 1.400\) agrees with the FCC [110] zone axis theoretical value \(\sqrt 2 \approx 1.414\) within 1\%, confirming correct indexing}{figure.caption.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Slab geometries for FCC Al and HCP Zn.}}{5}{table.caption.3}\protected@file@percent }
+\newlabel{tab:comparison}{{1}{5}{Slab geometries for FCC Al and HCP Zn}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FCC Al (112)/(211): GS consistency}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Al (112) vs (211): abTEM failure and GS consistency. (a) Cell matrix comparison: GS gives 12 atoms for both, while abTEM fails for (112) and repeats (211) 5\(\times \); (b,c) SAED patterns under GS, confirming that pure GS always produces a valid orthogonal cell. The difference map confirms that the surface geometries differ as expected for distinct Miller indices.}}{6}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:112_failure}{{3}{6}{Al (112) vs (211): abTEM failure and GS consistency. (a) Cell matrix comparison: GS gives 12 atoms for both, while abTEM fails for (112) and repeats (211) 5\(\times \); (b,c) SAED patterns under GS, confirming that pure GS always produces a valid orthogonal cell. The difference map confirms that the surface geometries differ as expected for distinct Miller indices}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}HCP Zn: preserving genuine differences}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces HCP Zn verification. Top: SAED patterns for (110) and (101) under GS, showing clearly different diffraction patterns. Bottom: quantitative data confirming that all zone axes tested yield orthogonal cells (off \(<10^{-15}\)), and that GS preserves genuine zone-axis differences.}}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:zn}{{4}{7}{HCP Zn verification. Top: SAED patterns for (110) and (101) under GS, showing clearly different diffraction patterns. Bottom: quantitative data confirming that all zone axes tested yield orthogonal cells (off \(<10^{-15}\)), and that GS preserves genuine zone-axis differences}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Recommendation}{7}{subsection.3.5}\protected@file@percent }
+\bibcite{kirkland2010}{{1}{}{{}}{{}}}
+\bibcite{madsen2021}{{2}{}{{}}{{}}}
+\bibcite{ase2017}{{3}{}{{}}{{}}}
+\bibcite{jain2013}{{4}{}{{}}{{}}}
+\bibcite{strang2016}{{5}{}{{}}{{}}}
+\bibcite{spence1992}{{6}{}{{}}{{}}}
+\bibcite{loffler2017}{{7}{}{{}}{{}}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusion}{8}{section.4}\protected@file@percent }
+\gdef \@abspage@last{8}

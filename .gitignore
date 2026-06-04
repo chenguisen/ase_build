@@ -1,0 +1,10 @@
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+
+# Local environment
+.env
+
+# OS/editor noise
+.DS_Store
+.vscode/
