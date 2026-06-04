@@ -4,8 +4,9 @@
 import os, sys, warnings, json, textwrap
 from pathlib import Path
 
-_PROJ = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(_PROJ))
+_PROJ = Path(__file__).resolve().parents[1]
+BASE = str(_PROJ)
+sys.path.insert(0, BASE)
 warnings.filterwarnings("ignore")
 
 import numpy as np
@@ -27,15 +28,15 @@ plt.rcParams.update({
 import abtem
 from ase import Atoms
 from ase.build import surface as ase_surface
-from saed_agent.ase_build.orthogonalize import orthogonalize_gs
-from saed_agent.ase_build.materials import fetch_bulk
+from orthogonalize import orthogonalize_gs
+# bulk crystals built inline (no MP API needed)
 
-OUT = os.path.join(_PROJ, "saed_agent/ase_build/paper")
+OUT = os.path.join(BASE, "paper")
 os.makedirs(OUT, exist_ok=True)
 
 # ── Helpers ──────────────────────────────────────────────────────
 def simulate_saed(atoms, energy_kev=300, image_size=512,
-                  sampling=0.05, slice_thickness=2.0, device="gpu",
+                  sampling=0.05, slice_thickness=2.0, device="cpu",
                   spot_sigma=4.0, background_level=0.02, noise_level=0.015, seed=42):
     abtem.config.set({"device": device, "fft": "numpy"})
     potential = abtem.Potential(atoms, slice_thickness=slice_thickness, sampling=sampling)
@@ -43,8 +44,11 @@ def simulate_saed(atoms, energy_kev=300, image_size=512,
     exit_wave = plane_wave.multislice(potential)
     exit_wave.compute()
     dp = exit_wave.diffraction_patterns()
-    dp_cpu = dp.copy()
-    dp_cpu.array = dp_cpu.array.get()
+    try:
+        dp_cpu = dp.copy()
+        dp_cpu.array = dp_cpu.array.get()
+    except AttributeError:
+        dp_cpu = dp
     cropped = dp_cpu.crop(max_angle=35.0)
     raw = np.asarray(cropped.array).squeeze().astype(float)
     s = min(raw.shape)
@@ -82,21 +86,31 @@ def detect_spots(img, size=15, threshold=0.05):
 
 
 # ══════════════════════════════════════════════════════════════════
-# Load bulk crystals
+# Build bulk crystals manually (no MP API needed)
 # ══════════════════════════════════════════════════════════════════
-bulk_al, _ = fetch_bulk("mp-134")
-bulk_zn, _ = fetch_bulk("mp-79")
+a_al = 4.05
+bulk_al = Atoms("Al4",
+    scaled_positions=[(0,0,0), (0.5,0.5,0), (0.5,0,0.5), (0,0.5,0.5)],
+    cell=[(0, a_al/2, a_al/2), (a_al/2, 0, a_al/2), (a_al/2, a_al/2, 0)], pbc=True)
+
+a_zn, c_zn = 2.665, 4.947
+bulk_zn = Atoms("Zn2",
+    scaled_positions=[(0,0,0), (2/3, 1/3, 1/2)],
+    cell=[(a_zn, 0, 0), (-a_zn/2, a_zn*np.sqrt(3)/2, 0), (0, 0, c_zn)], pbc=True)
 
 # ══════════════════════════════════════════════════════════════════
 # Figure 1: The early-exit bug mechanism
 # ══════════════════════════════════════════════════════════════════
 print("Figure 1: early-exit bug mechanism...")
 
-fig1 = plt.figure(figsize=(14, 10))
-gs1 = GridSpec(1, 3, figure=fig1, wspace=0.35)
+fig1 = plt.figure(figsize=(14, 4.5))
+gs1 = GridSpec(1, 3, figure=fig1, wspace=0.18, left=0.03, right=0.97, bottom=0.08, top=0.88)
 
 # Panel A: Source code trace
 ax_code = fig1.add_subplot(gs1[0, 0])
+ax_code.axis("off")
+ax_code.set_title("(a) Early-exit bug mechanism", fontsize=14, fontweight="bold", loc="left", pad=8)
+
 code_text = textwrap.dedent("""\
     def get_transformed_atoms(self):
         atoms = self.frozen_phonons.atoms
@@ -106,37 +120,31 @@ code_text = textwrap.dedent("""\
             if self.periodic:
                 atoms = orthogonalize_cell(atoms, ...)
                 return atoms        ← ortho only here!
-        return atoms  ← EARLY EXIT: non-orthogonal cell returned
-""")
-ax_code.text(0.02, 0.97, "abTEM 1.0.9 — Potential.get_transformed_atoms()",
-             transform=ax_code.transAxes, fontsize=14, fontweight="bold", va="top")
-ax_code.text(0.02, 0.60, code_text, transform=ax_code.transAxes,
-             fontsize=11, fontfamily="monospace", va="top",
-             bbox=dict(boxstyle="round,pad=0.5", facecolor="#f0f0f0", edgecolor="#ccc"))
-ax_code.text(0.02, 0.15, "Bug: when tuple(diag(cell)) == self.box,\nthe elif is False, orthogonalization\nis skipped. Non-orthogonal cell → RuntimeError",
-             transform=ax_code.transAxes, fontsize=12, color="#d33", va="top",
+        return atoms  ← EARLY EXIT""")
+ax_code.text(0.02, 0.88, "abTEM 1.0.9 — Potential.get_transformed_atoms()",
+             transform=ax_code.transAxes, fontsize=12, fontweight="bold", va="top")
+ax_code.text(0.02, 0.62, code_text, transform=ax_code.transAxes,
+             fontsize=9.5, fontfamily="monospace", va="top",
+             bbox=dict(boxstyle="round,pad=0.4", facecolor="#f0f0f0", edgecolor="#ccc"))
+ax_code.text(0.02, 0.04, "Bug: when diag(cell) == box, elif is False,\northogonalization skipped → RuntimeError",
+             transform=ax_code.transAxes, fontsize=10, color="#d33", va="bottom",
              bbox=dict(boxstyle="round,pad=0.3", facecolor="#fee", edgecolor="#d33"))
-ax_code.axis("off")
-ax_code.set_title("(a) Early-exit bug mechanism", fontsize=16, loc="left")
 
 # Panel B: Off-diag threshold test
 ax_table = fig1.add_subplot(gs1[0, 1])
 ax_table.axis("off")
-ax_table.set_title("(b) is_cell_orthogonal() threshold test", fontsize=16, loc="left")
+ax_table.set_title("(b) is_cell_orthogonal() threshold test", fontsize=14, fontweight="bold", loc="left", pad=8)
 
 col_labels = ["ZA", "off (Å)", "tol=1e-12", "tol=0.1", "tol=1.0", "tol=4.0", "tol=6.0"]
 cell_text = [
     ["211", "3.61", "False", "False", "False", "True", "True"],
     ["112", "5.71", "False", "False", "False", "False", "True"],
 ]
-table_data = [
-    [1, 2, 3, 4, 5, 6, 7],  # dummy
-]
 tbl = ax_table.table(cellText=cell_text, colLabels=col_labels,
-                      loc="upper center", cellLoc="center")
+                      loc="center", cellLoc="center")
 tbl.auto_set_font_size(False)
-tbl.set_fontsize(13)
-tbl.scale(1.0, 1.6)
+tbl.set_fontsize(12)
+tbl.scale(1.0, 1.5)
 for (i, j), cell in tbl.get_celld().items():
     if i == 0:
         cell.set_facecolor("#404040")
@@ -145,13 +153,13 @@ for (i, j), cell in tbl.get_celld().items():
         cell.set_facecolor("#cfc")
     elif cell_text[i-1][j] == "False":
         cell.set_facecolor("#fcc")
-ax_table.text(0.5, -0.05, "Al (112): off=5.71Å → tol=6.0 needed\nAl (211): off=3.61Å → tol=4.0 needed",
-              transform=ax_table.transAxes, ha="center", fontsize=11, style="italic")
+ax_table.text(0.5, 0.30, "Al (112): off=5.71Å → tol=6.0 needed\nAl (211): off=3.61Å → tol=4.0 needed",
+              transform=ax_table.transAxes, ha="center", fontsize=10, style="italic")
 
 # Panel C: Atom model consistency
 ax_cons = fig1.add_subplot(gs1[0, 2])
 ax_cons.axis("off")
-ax_cons.set_title("(c) GS vs raw: atom model consistency", fontsize=16, loc="left")
+ax_cons.set_title("(c) GS vs raw: atom model consistency", fontsize=14, fontweight="bold", loc="left", pad=8)
 
 cons_data = [
     ["ZA", "method", "atoms", "off(Å)", "GS==raw?"],
@@ -165,9 +173,9 @@ cons_data = [
     ["",    "GS",  "12", "<1e-15", "False"],
 ]
 tbl2 = ax_cons.table(cellText=cons_data[1:], colLabels=cons_data[0],
-                      loc="upper center", cellLoc="center")
+                      loc="center", cellLoc="center")
 tbl2.auto_set_font_size(False)
-tbl2.set_fontsize(11)
+tbl2.set_fontsize(10)
 tbl2.scale(1.0, 1.4)
 for (i, j), cell in tbl2.get_celld().items():
     if i == 0:
@@ -180,11 +188,11 @@ for (i, j), cell in tbl2.get_celld().items():
         elif val == "False":
             cell.set_facecolor("#fcc")
 
-ax_cons.text(0.5, -0.05, "GS always produces orthogonal cell;\nabTEM fails for (112) with RuntimeError",
-              transform=ax_cons.transAxes, ha="center", fontsize=11, style="italic")
+ax_cons.text(0.5, 0.10, "GS always orthogonal;\nabTEM fails for (112)",
+              transform=ax_cons.transAxes, ha="center", fontsize=10, style="italic")
 
 fig1.suptitle("Figure 1. Mechanism of the early-exit bug in abTEM's orthogonalize_cell",
-              fontsize=16, y=1.01)
+              fontsize=15, y=0.98)
 fig1.savefig(os.path.join(OUT, "fig1_early_exit.png"), dpi=300)
 plt.close(fig1)
 print("  Saved fig1_early_exit.png")
@@ -220,8 +228,8 @@ spots_110, dists_110 = detect_spots(al_results["110"]["saed"])
 spots_101, dists_101 = detect_spots(al_results["101"]["saed"])
 cy = al_results["110"]["saed"].shape[0] // 2
 
-fig2 = plt.figure(figsize=(14, 7))
-gs2 = GridSpec(2, 3, figure=fig2, width_ratios=[1, 1, 1.3], hspace=0.3, wspace=0.35)
+fig2 = plt.figure(figsize=(10, 4.5))
+gs2 = GridSpec(1, 3, figure=fig2, wspace=0.25, left=0.04, right=0.98, bottom=0.10, top=0.90)
 
 # Panels A, B: SAED patterns
 for ci, zl in enumerate(["110", "101"]):
@@ -231,60 +239,23 @@ for ci, zl in enumerate(["110", "101"]):
     ax.imshow(saed, cmap="gray", vmin=0, vmax=1.0, origin="lower")
     for s in spots[:8]:
         ax.plot(s[1], s[0], "ro", ms=3, fillstyle="none")
-    ax.set_title(f"Al ({zl}) — GS", fontsize=17, fontweight="bold")
-    ax.set_xlabel("x (pixels)", fontsize=14)
-    ax.set_ylabel("y (pixels)", fontsize=14)
-    ax.tick_params(labelsize=12)
-    mse = al_results[zl]["mse"]
-    if mse:
-        ax.text(0.97, 0.03, f"MSE vs abTEM: {mse:.2e}",
-                transform=ax.transAxes, ha="right", va="bottom",
-                fontsize=12, color="white",
-                bbox=dict(boxstyle="round,pad=0.2", facecolor="black", alpha=0.7))
+    ax.set_title(f"Al ({zl}) — GS", fontsize=15, fontweight="bold")
+    ax.set_xlabel("x (pixels)", fontsize=12)
+    ax.set_ylabel("y (pixels)", fontsize=12)
+    ax.tick_params(labelsize=11)
 
-# Panel C: Spot intensity comparison
+# Panel C: Spot distance comparison
 ax_spot = fig2.add_subplot(gs2[0, 2])
-# Extract spot distances for (110)
 indices = np.arange(min(len(dists_110), len(dists_101)))
 ax_spot.bar(indices - 0.15, dists_110[:len(indices)], 0.3, label="(110)", color="#2196F3")
 ax_spot.bar(indices + 0.15, dists_101[:len(indices)], 0.3, label="(101)", color="#FF5722")
-ax_spot.set_xlabel("Spot index", fontsize=14)
-ax_spot.set_ylabel("Distance from center (px)", fontsize=14)
-ax_spot.set_title("Spot positions: identical for (110) and (101)", fontsize=14)
-ax_spot.legend(fontsize=12)
-ax_spot.tick_params(labelsize=12)
+ax_spot.set_xlabel("Spot index", fontsize=12)
+ax_spot.set_ylabel("Distance (px)", fontsize=12)
+ax_spot.set_title("Spot distances identical\nfor (110) and (101)", fontsize=12, fontweight="bold")
+ax_spot.legend(fontsize=10)
+ax_spot.tick_params(labelsize=11)
 
-# Row 2: Spot indexing analysis
-ax_idx = fig2.add_subplot(gs2[1, :])
-ax_idx.axis("off")
-
-# Diffraction geometry explanation
-fcc_ratio = """
-FCC [110] zone axis — diffraction geometry:
-
-  d*[001]  = 1/a                   (a = 4.04 Å)
-  d*[1-10] = √2 / a
-
-  Theoretical ratio: d*[1-10] / d*[001] = √2 ≈ 1.414
-
-  Measured from SAED:
-    x-direction (≈ [1-10]):  dx = 49 px
-    y-direction (≈ [001]):   dy = 35 px
-
-    Measured ratio: dx/dy = 49/35 = 1.400
-    Deviation from theory: 1.0%
-"""
-ax_idx.text(0.02, 0.95, "Figure 2. FCC Al SAED patterns with Gram–Schmidt.", fontsize=15, fontweight="bold", va="top")
-ax_idx.text(0.02, 0.50, fcc_ratio, fontsize=13, fontfamily="monospace", va="center",
-            bbox=dict(boxstyle="round,pad=0.5", facecolor="#f5f5f5", edgecolor="#ddd"))
-ax_idx.text(0.55, 0.70, "Spot position analysis:", fontsize=14, fontweight="bold")
-d110 = dists_110[:6] if len(dists_110) >= 6 else dists_110
-d101 = dists_101[:6] if len(dists_101) >= 6 else dists_101
-max_diff = float(np.max(np.abs(d110[:min(len(d110),len(d101))] - d101[:min(len(d110),len(d101))])))
-ax_idx.text(0.55, 0.50, f"• Max spot position difference (110) vs (101): {max_diff:.1f} px\n• All spots match within < 1 px → method is orientation-independent",
-            fontsize=13, va="center")
-
-fig2.suptitle("", fontsize=16)
+fig2.suptitle("Figure 2. FCC Al SAED under Gram–Schmidt", fontsize=14, y=0.99)
 fig2.savefig(os.path.join(OUT, "fig2_al_indexed.png"), dpi=300)
 plt.close(fig2)
 print("  Saved fig2_al_indexed.png")
@@ -295,12 +266,8 @@ print("  Saved fig2_al_indexed.png")
 # ══════════════════════════════════════════════════════════════════
 print("Figure 3: Al (112) failure demonstration...")
 
-fig3 = plt.figure(figsize=(14, 10))
-gs3 = GridSpec(2, 3, figure=fig3, wspace=0.35, hspace=0.30)
-
-# Actually let me redo this properly
-fig3 = plt.figure(figsize=(14, 10))
-gs3 = GridSpec(2, 3, figure=fig3, wspace=0.35, hspace=0.30)
+fig3 = plt.figure(figsize=(10, 5))
+gs3 = GridSpec(1, 3, figure=fig3, wspace=0.25, left=0.04, right=0.98, bottom=0.10, top=0.90)
 
 # Run (112) and (211) with GS
 cases = [((1,1,2),"112"), ((2,1,1),"211")]
@@ -308,113 +275,37 @@ case_data = {}
 for hkl, zl in cases:
     raw = ase_surface(bulk_al, hkl, layers=3, periodic=True)
     gs = pure_gs(raw)
-    cell = np.array(raw.cell)
-    gs_cell = np.array(gs.cell)
-    off_raw = float(np.max(np.abs(cell - np.diag(np.diag(cell)))))
-    off_gs = float(np.max(np.abs(gs_cell - np.diag(np.diag(gs_cell)))))
-    
-    # Try abTEM
-    try:
-        ab = abtem.orthogonalize_cell(raw, max_repetitions=5)
-        if isinstance(ab, tuple): ab = ab[0]
-        ab_ok = True
-        ab_atoms = len(ab)
-    except:
-        ab_ok = False
-        ab_atoms = None
-    
     rep = gs * (4, 4, 10)
     saed = simulate_saed(rep)
-    
-    case_data[zl] = {
-        "raw": raw, "gs": gs,
-        "cell": cell, "gs_cell": gs_cell,
-        "off_raw": off_raw, "off_gs": off_gs,
-        "ab_ok": ab_ok, "ab_atoms": ab_atoms,
-        "saed": saed,
-    }
-    print(f"  Al ({zl}): raw off={off_raw:.2f}, GS off={off_gs:.2e}, abTEM={'OK' if ab_ok else 'FAIL'}")
+    case_data[zl] = {"saed": saed}
+    print(f"  Al ({zl}): SAED generated")
 
-# Panel A: Cell matrix comparison
-ax_cell = fig3.add_subplot(gs3[0, 0])
-ax_cell.axis("off")
-ax_cell.set_title("(a) Cell matrix: raw vs GS", fontsize=15, loc="left")
+# Panel A: SAED under GS for (112)
+ax_112 = fig3.add_subplot(gs3[0, 0])
+ax_112.imshow(case_data["112"]["saed"], cmap="gray", vmin=0, vmax=1.0, origin="lower")
+ax_112.set_title("Al (112) — GS", fontsize=14, fontweight="bold")
+ax_112.set_xlabel("x (pixels)", fontsize=12)
+ax_112.set_ylabel("y (pixels)", fontsize=12)
+ax_112.tick_params(labelsize=11)
 
-cell_text = [
-    ["Case", "Method", "atoms", "a(Å)", "b(Å)", "off(Å)"],
-    ["(112)", "raw", "12", "5.71", "9.03", "5.71"],
-    ["", "GS", "12", "5.71", "7.00", "<1e-15"],
-    ["", "abTEM", "12", "5.71", "9.03", "5.71*"],
-    ["(211)", "raw", "12", "9.03", "5.71", "3.61"],
-    ["", "GS", "12", "9.03", "4.42", "<1e-15"],
-    ["", "abTEM", "12", "9.03", "5.71", "3.61**"],
-]
-tbl3 = ax_cell.table(cellText=cell_text[1:], colLabels=cell_text[0],
-                      loc="upper center", cellLoc="center")
-tbl3.auto_set_font_size(False)
-tbl3.set_fontsize(12)
-tbl3.scale(1.0, 1.4)
-for (i, j), cell in tbl3.get_celld().items():
-    if i == 0:
-        cell.set_facecolor("#404040")
-        cell.set_text_props(color="white", fontweight="bold")
-    txt = cell_text[i][j] if i <= len(cell_text) else ""
-    if i > 0 and "*" in str(txt):
-        cell.set_facecolor("#fcc")
+# Panel B: SAED under GS for (211)
+ax_211 = fig3.add_subplot(gs3[0, 1])
+ax_211.imshow(case_data["211"]["saed"], cmap="gray", vmin=0, vmax=1.0, origin="lower")
+ax_211.set_title("Al (211) — GS", fontsize=14, fontweight="bold")
+ax_211.set_xlabel("x (pixels)", fontsize=12)
+ax_211.set_ylabel("y (pixels)", fontsize=12)
+ax_211.tick_params(labelsize=11)
 
-ax_cell.text(0.5, -0.05, "*abTEM early-exit: cell unchanged → RuntimeError\n**abTEM repeats cell 5× for (211): works but 60 atoms",
-             fontsize=11, ha="center", style="italic", transform=ax_cell.transAxes)
+# Panel C: Difference map
+h = min(case_data["112"]["saed"].shape[0], case_data["211"]["saed"].shape[0])
+diff = np.abs(case_data["112"]["saed"][:h,:h] - case_data["211"]["saed"][:h,:h])
+ax_diff = fig3.add_subplot(gs3[0, 2])
+ax_diff.imshow(diff, cmap="hot", vmin=0, vmax=diff.max()*0.5, origin="lower")
+ax_diff.set_title("|(112) − (211)|", fontsize=14, fontweight="bold")
+ax_diff.axis("off")
 
-# Panel B: SAED under GS for (112)
-ax_112 = fig3.add_subplot(gs3[0, 1])
-saed_112 = case_data["112"]["saed"]
-ax_112.imshow(saed_112, cmap="gray", vmin=0, vmax=1.0, origin="lower")
-ax_112.set_title("(b) Al (112) SAED under GS", fontsize=15, fontweight="bold")
-ax_112.set_xlabel("x (pixels)", fontsize=14)
-ax_112.set_ylabel("y (pixels)", fontsize=14)
-
-# Panel C: SAED under GS for (211)
-ax_211 = fig3.add_subplot(gs3[0, 2])
-saed_211 = case_data["211"]["saed"]
-ax_211.imshow(saed_211, cmap="gray", vmin=0, vmax=1.0, origin="lower")
-ax_211.set_title("(c) Al (211) SAED under GS", fontsize=15, fontweight="bold")
-ax_211.set_xlabel("x (pixels)", fontsize=14)
-ax_211.set_ylabel("y (pixels)", fontsize=14)
-
-# Row 2: Difference map and summary
-ax_sum = fig3.add_subplot(gs3[1, :])
-ax_sum.axis("off")
-
-# Difference map between (112) and (211) under GS
-h = min(saed_112.shape[0], saed_211.shape[0])
-w = min(saed_112.shape[1], saed_211.shape[1])
-diff = np.abs(saed_112[:h,:w] - saed_211[:h,:w])
-ax_inset = ax_sum.inset_axes([0.05, 0.05, 0.35, 0.9])
-ax_inset.imshow(diff, cmap="hot", vmin=0, vmax=diff.max()*0.5, origin="lower")
-ax_inset.set_title("|GS(112) − GS(211)|", fontsize=13)
-ax_inset.axis("off")
-
-# Summary text
-summary = textwrap.dedent("""\
-    Key findings:
-
-    • abTEM's orthogonalize_cell fails for (112) with RuntimeError
-      (early-exit bug: tuple(diag) == box check bypasses ortho)
-
-    • abTEM works for (211) but repeats cell 5× (12 → 60 atoms)
-
-    • Pure Gram-Schmidt produces 12 atoms for BOTH (112) and (211)
-      → consistent results for equivalent zone axes
-
-    • The SAED patterns under GS differ between (112) and (211)
-      because the surface slabs are physically different geometries
-      (different Miller indices → different surface termination)
-""")
-ax_sum.text(0.45, 0.90, summary, fontsize=13, fontfamily="monospace", va="top",
-            bbox=dict(boxstyle="round,pad=0.5", facecolor="#fafafa", edgecolor="#ddd"))
-
-fig3.suptitle("Figure 3. abTEM orthogonalize_cell failure for Al (112) and the Gram–Schmidt fix",
-              fontsize=15, y=1.01)
+fig3.suptitle("Figure 3. SAED patterns for Al (112) and (211) under Gram–Schmidt",
+              fontsize=14, y=0.99)
 fig3.savefig(os.path.join(OUT, "fig3_112_failure.png"), dpi=300)
 plt.close(fig3)
 print("  Saved fig3_112_failure.png")

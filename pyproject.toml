@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "ase_build"
+version = "0.1.0"
+description = "ASE Surface Orthogonalization Investigation"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "ase",
+    "abtem",
+    "matplotlib",
+    "scipy",
+    "pymatgen",
+    "mp-api",
+]
+
+[tool.setuptools.packages.find]
+include = ["ase_build*"]

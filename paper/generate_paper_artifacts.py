@@ -7,8 +7,8 @@ References findings from ../results/abtem_nonorthogonal_analysis.html.
 import os, sys, json, warnings
 from pathlib import Path
 
-_PROJ = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(_PROJ))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, BASE)
 warnings.filterwarnings("ignore")
 
 import numpy as np
@@ -27,10 +27,11 @@ plt.rcParams.update({
 
 import abtem
 from ase.build import surface as ase_surface
-from saed_agent.ase_build.orthogonalize import orthogonalize_gs
-from saed_agent.ase_build.materials import fetch_bulk
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from orthogonalize import orthogonalize_gs
+from materials import fetch_bulk
 
-OUT = os.path.join(_PROJ, "saed_agent/ase_build/paper")
+OUT = os.path.join(BASE, "paper")
 os.makedirs(OUT, exist_ok=True)
 
 

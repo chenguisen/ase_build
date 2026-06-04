@@ -4,7 +4,7 @@ from ase import Atoms
 from ase.build import surface as ase_surface
 from typing import Dict, Optional, Tuple
 
-from .orthogonalize import orthogonalize_original, orthogonalize_gs
+from orthogonalize import orthogonalize_original, orthogonalize_gs
 
 
 def _mp_structure_to_atoms(mp_structure) -> Atoms:
