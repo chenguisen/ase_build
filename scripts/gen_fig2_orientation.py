@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 0: Orientation-dependence of integer-n search in abTEM.
+"""Figure 2: Orientation-dependence of integer-n search in abTEM.
 
 Compares abTEM's native orthogonalize_cell vs the recommended orthogonalize_gs
 (abTEM + GS fallback) for three equivalent FCC {112} zone axes:
@@ -59,10 +59,10 @@ def main():
         print(f"  {zl}: {ab_status} | {gs_status}")
 
     # ── Figure: 2 rows × 3 columns ──
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
-    fig.subplots_adjust(wspace=0.12, hspace=0.08, left=0.06, right=0.98, top=0.92, bottom=0.05)
+    fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+    fig.subplots_adjust(wspace=0.12, hspace=0.32, left=0.06, right=0.98, top=0.92, bottom=0.05)
     fig.suptitle("Orientation dependence: abTEM (top) vs orthogonalize_gs (bottom) for FCC {112}",
-                 fontsize=14, y=0.98)
+                 fontsize=14, y=1.02)
 
     for ci, rz in enumerate(results):
         zl = rz["zone"]
@@ -102,7 +102,7 @@ def main():
 
     # Panel labels (a)-(f)
     for idx, ax in enumerate(axes.flat):
-        ax.text(0.03, 0.97, ["(a)","(b)","(c)","(d)","(e)","(f)"][idx],
+        ax.text(0.03, 0.88, ["(a)","(b)","(c)","(d)","(e)","(f)"][idx],
                 transform=ax.transAxes, fontsize=13, fontweight="bold",
                 va="top", color="white",
                 bbox=dict(boxstyle="round,pad=0.1", facecolor="black", alpha=0.6))

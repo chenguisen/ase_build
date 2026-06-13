@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3: Al indexed SAED — spot detection + FCC [110] zone axis verification."""
+"""Figure 5: Al indexed SAED — spot detection + FCC [110] zone axis verification."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.fig_utils import *
@@ -15,7 +15,7 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 6), constrained_layout=True)
     for ax, lbl in zip(axes, ["(a)", "(b)"]):
-        ax.text(0.03, 0.97, lbl, transform=ax.transAxes, fontsize=16,
+        ax.text(0.03, 0.88, lbl, transform=ax.transAxes, fontsize=16,
                 fontweight="bold", va="top", color="white",
                 bbox=dict(boxstyle="round,pad=0.15", facecolor="black", alpha=0.6))
     ax_img = axes[0]
@@ -42,7 +42,7 @@ def main():
                    ha="right",va="bottom",transform=ax_sp.transAxes,fontsize=13,
                    bbox=dict(boxstyle="round,pad=0.2",facecolor="#f5f5f5",edgecolor="#ddd"))
 
-    fig.savefig(os.path.join(RESULTS,"fig_3_al_indexed.png"), dpi=300); plt.close(fig)
-    print("Saved: fig_3_al_indexed.png")
+    fig.savefig(os.path.join(RESULTS,"fig_5_al_indexed.png"), dpi=300); plt.close(fig)
+    print("Saved: fig_5_al_indexed.png")
 
 if __name__ == "__main__": main()

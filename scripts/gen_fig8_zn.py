@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 6: Zn (110) + (101) combined panel — GS preserves zone-axis differences."""
+"""Figure 8: Zn (110) + (101) combined panel — GS preserves zone-axis differences."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.fig_utils import *
@@ -23,13 +23,13 @@ def main():
 
     # Panel labels (upper-left corner, inside axes)
     for ax, lbl in zip(axes, ["(a) Zn (110)", "(b) Zn (101)"]):
-        ax.text(0.03, 0.97, lbl, transform=ax.transAxes, fontsize=16,
+        ax.text(0.03, 0.88, lbl, transform=ax.transAxes, fontsize=16,
                 fontweight="bold", color="white", va="top",
                 bbox=dict(boxstyle="round,pad=0.15", facecolor="black", alpha=0.6))
 
-    fig.savefig(os.path.join(RESULTS, "fig_6_zn.png"), dpi=300)
+    fig.savefig(os.path.join(RESULTS, "fig_8_zn.png"), dpi=300)
     plt.close(fig)
-    print("Saved: fig_6_zn.png")
+    print("Saved: fig_8_zn.png")
 
 if __name__ == "__main__":
     main()

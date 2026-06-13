@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5: Al (211) — abTEM works but 5× cell, GS cleaner."""
+"""Figure 7: Al (211) — abTEM works but 5× cell, GS cleaner."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.fig_utils import *
@@ -11,13 +11,13 @@ def main():
     gs, ab = build_gs_abtem(raw)
     slabs = {"raw": raw, "GS": gs, "abTEM": ab}
     fig, axes = plt.subplots(3, 3, figsize=(16, 10))
-    fig.subplots_adjust(wspace=0.12, hspace=0.08, left=0.06, right=0.98, top=0.92, bottom=0.05)
+    fig.subplots_adjust(wspace=0.12, hspace=0.10, left=0.06, right=0.98, top=0.94, bottom=0.05)
     simg = {}
     for m in ["raw", "GS", "abTEM"]:
         try: simg[m] = simulate_saed(slabs[m]*(4,4,10))
         except: simg[m] = None
     for idx,ax in enumerate(axes.flat):
-        ax.text(0.03,0.97,["(a)","(b)","(c)","(d)","(e)","(f)","(g)","(h)","(i)"][idx],
+        ax.text(0.03,0.88,["(a)","(b)","(c)","(d)","(e)","(f)","(g)","(h)","(i)"][idx],
                 transform=ax.transAxes,fontsize=13,fontweight="bold",va="top",color="white",
                 bbox=dict(boxstyle="round,pad=0.1",facecolor="black",alpha=0.6))
     for mi,m in enumerate(["raw","GS","abTEM"]):
@@ -33,6 +33,6 @@ def main():
             ax.imshow(d,cmap="hot",vmin=0,vmax=mx,origin="lower")
             ax.set_title(f"{l}  MSE={float(np.mean(d**2)):.2e}", fontsize=12)
         ax.set_xlabel("x (px)",fontsize=11); ax.tick_params(labelsize=10)
-    fig.savefig(os.path.join(RESULTS,"fig_5_al_211.png"), dpi=300); plt.close(fig)
-    print("Saved: fig_5_al_211.png")
+    fig.savefig(os.path.join(RESULTS,"fig_7_al_211.png"), dpi=300); plt.close(fig)
+    print("Saved: fig_7_al_211.png")
 if __name__=="__main__": main()
