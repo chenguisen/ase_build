@@ -10,7 +10,8 @@ def main():
     raw = ase_surface(al, (1,1,2), layers=3, periodic=True)
     gs, ab = build_gs_abtem(raw)
     slabs = {"raw": raw, "GS": gs, "abTEM": ab}
-    fig, axes = plt.subplots(3, 3, figsize=(16, 10), constrained_layout=True)
+    fig, axes = plt.subplots(3, 3, figsize=(16, 10))
+    fig.subplots_adjust(wspace=0.12, hspace=0.08, left=0.06, right=0.98, top=0.92, bottom=0.05)
     simg = {}
     for m in ["raw", "GS", "abTEM"]:
         try: simg[m] = simulate_saed(slabs[m]*(4,4,10))
