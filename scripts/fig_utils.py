@@ -96,6 +96,23 @@ def cell_off_diag(atoms):
     return float(np.max(np.abs(cell - np.diag(np.diag(cell)))))
 
 
+def plot_atoms(ax, atoms, title):
+    """Manual atom scatter plot — avoids abTEM colorbar overflow."""
+    from ase.data import covalent_radii
+    pos = atoms.get_positions()
+    x, y = pos[:, 0], pos[:, 1]
+    sym = atoms.get_chemical_symbols()
+    for si in sorted(set(sym)):
+        mask = [s == si for s in sym]
+        ax.scatter(np.array(x)[mask], np.array(y)[mask], s=40, alpha=0.85,
+                   edgecolors="k", linewidths=0.3, label=si)
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.set_title(title, fontsize=13, fontweight="bold", pad=5)
+    ax.tick_params(labelsize=10)
+    ax.set_xlabel("x (Å)", fontsize=11)
+    ax.set_ylabel("y (Å)", fontsize=11)
+
+
 def build_gs_abtem(raw):
     """Build GS and abTEM orthogonalized slabs from raw slab."""
     from orthogonalize import orthogonalize_gs
