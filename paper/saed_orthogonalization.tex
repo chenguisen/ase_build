@@ -203,21 +203,21 @@ The cell is returned unchanged by \texttt{Potential.get\_transformed\_atoms()}. 
 \subsection{Orientation dependence of the integer-\(n\) search}
 \label{sec:orientation}
 
-Figure~\ref{fig:atomic_models} compares supercell geometries for the three equivalent {112} zone axes under abTEM's native \texttt{orthogonalize\_cell} and under \texttt{orthogonalize\_gs}. Under abTEM, (112) and (121) retain non-orthogonal cells (off-diag = 5.71~\AA), while (211) is orthogonalised via a \(5\times\) repetition (60 atoms). Under \texttt{orthogonalize\_gs}, all three produce orthogonal cells with consistent geometries.
+Figure~\ref{fig:atomic_models} compares supercell geometries for the three equivalent {112} zone axes under abTEM's native \texttt{orthogonalize\_cell} and under \texttt{orthogonalize\_gs}. Under abTEM, (112) and (121) retain non-orthogonal cells (off-diag = 5.71~\AA), while (211) is orthogonalised via a \(5\times\) repetition (60 atoms). Under pure Gram--Schmidt, all three produce orthogonal cells, but the (211) cell shape differs from the abTEM result (Fig.~1).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_1_atomic_model.png}
-\caption{Atom models for the FCC {112} family. Top row: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) remain non-orthogonal (red backgrounds); (211) is orthogonalised with \(5\times\) repetition (60 atoms). Bottom row: \texttt{orthogonalize\_gs}---all three zone axes yield orthogonal cells.}
+\caption{Atom models for the FCC {112} family. Top row: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) remain non-orthogonal (red backgrounds); (211) is orthogonalised with \(5\times\) repetition (60 atoms). Bottom: pure Gram--Schmidt---all three produce 12-atom orthogonal cells.}
 \label{fig:atomic_models}
 \end{figure}
 
-Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM, (112) and (121) fail with \texttt{RuntimeError} while (211) succeeds. Under \texttt{orthogonalize\_gs}, all three produce valid SAED simulations. The ratio \(v_{2x}/v_{1x}\) is \(-1.0\) for (112) and (121) and 0.4 for (211).
+Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM, (112) and (121) fail with \texttt{RuntimeError} while (211) succeeds. Under pure Gram--Schmidt, all three produce valid SAED simulations, though the (211) cell shape differs from abTEM (Fig.~1). The ratio \(v_{2x}/v_{1x}\) is \(-1.0\) for (112) and (121) and 0.4 for (211).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_2_orientation_dependence.png}
-\caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: \texttt{orthogonalize\_gs}---all three zone axes yield valid orthogonal cells.}
+\caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: pure Gram--Schmidt---all three produce valid SAED patterns (12-atom cells).}
 \label{fig:orientation}
 \end{figure}
 A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Material, Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
