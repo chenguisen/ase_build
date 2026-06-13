@@ -27,21 +27,17 @@ Dear Editor,
 
 \vspace{1em}
 
-\textbf{Re: Submission of ``A hybrid integer-search and Gram--Schmidt orthogonalization strategy for abTEM slab construction in SAED simulation''}
+\textbf{Re: Submission of ``Resolving orientation-dependent cell orthogonalization failures in abTEM multislice simulations via a hybrid integer-search and Gram--Schmidt approach''}
 
 \vspace{1em}
 
-We are pleased to submit our manuscript entitled ``A hybrid integer-search and Gram--Schmidt orthogonalization strategy for abTEM slab construction in SAED simulation'' for consideration for publication in \textit{Micron}.
+We are pleased to submit our manuscript for consideration for publication in \textit{Micron}.
 
 \vspace{1em}
 
 \textbf{Summary of the work}
 
-Multislice SAED simulation with abTEM requires orthogonal unit cells. The default orthogonalization function uses an integer-\(n\) search to find a suitable cell repetition. In this work, we identify two problems with this approach: (i) an early-exit bug in \texttt{Potential.get\_transformed\_atoms()} causes complete simulation failure for specific zone axes, and (ii) the integer-\(n\) search produces inconsistent results for crystallographically equivalent Miller indices, posing a reproducibility risk.
-
-We show that pure Gram--Schmidt orthogonalization always produces a mathematically orthogonal cell but can alter the unit cell representation when the lattice-vector ratio is non-integer. We propose a hybrid strategy---\texttt{orthogonalize\_gs}---that applies the integer-\(n\) search by default and falls back to pure Gram--Schmidt when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis.
-
-The work is validated on ten zone axes across two crystal systems (FCC Al and HCP Zn) and includes a detailed root-cause analysis of the early-exit bug, with the corrected code provided in supplementary material.
+abTEM requires orthogonal unit cells for multislice simulations. Its default orthogonalization function uses an integer-\(n\) search, but an early-exit bug causes complete simulation failure for slabs whose cell diagonal matches the potential box. We trace the root cause to a conditional check in \texttt{Potential.get\_transformed\_atoms()} that compares diagonal elements rather than testing orthogonality. Furthermore, we show that pure Gram--Schmidt (GS) orthogonalization is correct only when the ratio \(v_{2x}/v_{1x}\) of the in-plane cell vectors is integer---a criterion we validate across FCC Al (four zone axes) and HCP Zn (three zone axes). When the ratio is non-integer, pure GS disrupts the atomic periodicity, motivating a hybrid strategy (\texttt{orthogonalize\_gs}) that applies the integer-\(n\) search by default and falls back to pure GS only when necessary. This guarantees a valid orthogonal cell and successful simulation for every zone axis. A detailed root-cause analysis and the corrected code are provided in supplementary material.
 
 \vspace{1em}
 
@@ -56,7 +52,10 @@ Sincerely,
 J. Yan, Y.T. He, and G.S. Chen
 
 \vspace{0.5em}
-\textit{Corresponding author:} G.S. Chen\\
-\textit{Affiliation:} AI for Science Institute, Beijing 100080, China
+\textbf{Corresponding author:} G.S. Chen\\
+Affiliation: AI for Science Institute, Beijing 100080, China
+
+\textbf{Co-corresponding author:} Y.T. He\\
+Affiliation: Hainan University, Haikou 570228, China
 
 \end{document}
