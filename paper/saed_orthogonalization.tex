@@ -32,7 +32,7 @@
 
 \begin{frontmatter}
 
-\title{A hybrid integer-search and Gram--Schmidt orthogonalization strategy for abTEM slab construction in SAED simulation}
+\title{Resolving orientation-dependent cell orthogonalization failures in abTEM multislice simulations via a hybrid integer-search and Gram--Schmidt approach}
 
 \author[1]{J. Yan}
 \author[2,3]{Y.T. He}
@@ -47,7 +47,7 @@
 \fntext[cor2]{Co-corresponding author}
 
 \begin{abstract}
-abTEM requires orthogonal unit cells for multislice SAED simulation. Its default \texttt{orthogonalize\_cell} uses an integer-\(n\) search, but an early-exit bug causes complete simulation failure for slabs whose cell diagonal matches the potential box---such as FCC Al (112) and (121). Pure Gram--Schmidt (GS) orthogonalization always produces a mathematically orthogonal cell, but may represent the same crystal in a different unit cell when \(v_{2x}/v_{1x}\) is non-integer. We propose a hybrid strategy---\texttt{orthogonalize\_gs}---that applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and successful SAED simulation for every zone axis. Validated on ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid method recovers all previously failing zone axes, producing SAED patterns indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)).
+abTEM requires orthogonal unit cells for multislice simulations. Its default \texttt{orthogonalize\_cell} uses an integer-\(n\) search, but an early-exit bug causes complete simulation failure for slabs whose cell diagonal matches the potential box---such as FCC Al (112) and (121). Pure Gram--Schmidt (GS) orthogonalization always produces a mathematically orthogonal cell, but may represent the same crystal in a different unit cell when \(v_{2x}/v_{1x}\) is non-integer. We propose a hybrid strategy---\texttt{orthogonalize\_gs}---that applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and successful multislice simulation for every zone axis. Using SAED as a representative validation on ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid method recovers all previously failing zone axes, producing SAED patterns indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)).
 \end{abstract}
 
 \begin{keyword}
@@ -59,7 +59,7 @@ abTEM \sep SAED simulation \sep Gram--Schmidt \sep slab orthogonalization \sep A
 \section{Introduction}
 \label{sec:intro}
 
-Multislice SAED simulation~\cite{kirkland2010} with abTEM~\cite{madsen2021} and ASE~\cite{ase2017} requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()}, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
+Multislice simulation in abTEM~\cite{madsen2021}---including SAED, CBED, and HRTEM---requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()~\cite{ase2017}}, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Throughout this work we use SAED~\cite{kirkland2010} as the representative simulation method. Two fundamentally different, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
 
 \textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Because \(n\) is an integer, this is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) and applying a small strain correction. The atomic periodicity is preserved---the crystal structure in the new cell is identical to the original slab---but the method depends on how \texttt{ase.build.surface()} assigns \(\mathbf{v}_1\) and \(\mathbf{v}_2\), making the result sensitive to the choice of Miller indices.
 
@@ -403,7 +403,7 @@ We recommend adopting \texttt{orthogonalize\_gs} as the default slab-preparation
 
 We have shown that abTEM's integer-\(n\) orthogonalization has an early-exit bug that causes complete simulation failure for slabs whose cell diagonal matches the potential box, affecting zone axes such as FCC Al (112) and (121). The integer-\(n\) search also produces inflated cells (e.g., 60 atoms vs. 12 for (211)) for zone axes that do trigger the correct code path.
 
-Our hybrid \texttt{orthogonalize\_gs} method applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis---whether the integer-\(n\) search succeeds, inflates the cell, or fails entirely. The atom count may differ between equivalent zone axes (e.g., 12 atoms for (112) and 60 for (211) under the hybrid method), but these count differences reflect different unit cell representations of the same infinite crystal, not inconsistencies in the simulated diffraction patterns. Validated across ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid approach always produces orthogonal cells with off-diagonal components below machine precision and preserves genuine crystallographic differences between non-equivalent zone axes. SAED patterns are indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). We recommend \texttt{orthogonalize\_gs} as the default slab-preparation strategy for abTEM-based multislice workflows.
+Our hybrid \texttt{orthogonalize\_gs} method applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis---whether the integer-\(n\) search succeeds, inflates the cell, or fails entirely. The atom count may differ between equivalent zone axes (e.g., 12 atoms for (112) and 60 for (211) under the hybrid method), but these count differences reflect different unit cell representations of the same infinite crystal, not inconsistencies in the simulated diffraction patterns. Validated across ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid approach always produces orthogonal cells with off-diagonal components below machine precision and preserves genuine crystallographic differences between non-equivalent zone axes. SAED patterns---used here as a representative validation---are indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). We recommend \texttt{orthogonalize\_gs} as the default slab-preparation strategy for abTEM-based multislice workflows.
 
 \section*{Supplementary Material}
 
