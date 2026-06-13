@@ -1,0 +1,25 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{parskip}
+\setlength{\parskip}{1em}
+\begin{document}
+
+\begin{center}
+\LARGE\textbf{Highlights}
+\end{center}
+
+\vspace{1em}
+
+\begin{itemize}
+    \item \textbf{Early-exit bug identified.} abTEM's orthogonalize\_cell silently skips orthogonalisation for zone axes where the cell diagonal matches the potential box, causing a RuntimeError downstream. The root cause is a conditional that compares diagonal elements rather than testing orthogonality.
+
+    \item \textbf{Orientation dependence demonstrated.} The integer-\(n\) search produces inconsistent slab geometries for equivalent Miller indices. FCC Al (112), (121), and (211)---all from the same \{112\} family---are treated differently: two fail completely, one produces a \(5\times\)-inflated cell.
+
+    \item \textbf{Hybrid strategy proposed.} orthogonalize\_gs applies the integer-\(n\) search by default and falls back to pure Gram--Schmidt when it fails, guaranteeing a valid orthogonal cell for every zone axis.
+
+    \item \textbf{Validated on 10 zone axes.} Tested across FCC Al and HCP Zn, the hybrid method preserves crystallographic differences while producing SAED patterns indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)).
+\end{itemize}
+
+\end{document}
