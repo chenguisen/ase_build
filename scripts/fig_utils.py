@@ -62,9 +62,8 @@ def simulate_saed(atoms, image_size=512, energy_kev=300):
     cropped = dp.crop(max_angle=35.0)
     img = np.asarray(cropped.array).squeeze().astype(float)
 
-    s = min(img.shape)
-    if s != image_size:
-        img = zoom(img, float(image_size) / s, order=1)
+    if img.shape[0] != image_size or img.shape[1] != image_size:
+        img = zoom(img, (float(image_size) / img.shape[0], float(image_size) / img.shape[1]), order=1)
     img = gaussian_filter(img, sigma=4.0)
 
     mn, mx = img.min(), img.max()
@@ -77,13 +76,14 @@ def simulate_saed(atoms, image_size=512, energy_kev=300):
     return np.clip(img, 0, 1)
 
 
-def detect_spots(img, size=15, threshold=0.05):
+def detect_spots(img, size=8, threshold=0.25):
     """Detect diffraction spots in SAED pattern."""
     from scipy.ndimage import maximum_filter
     cy = img.shape[0] // 2
+    cx = img.shape[1] // 2
     lm = maximum_filter(img, size=size) == img
     spots = np.argwhere(lm & (img > threshold))
-    dists = np.sqrt((spots[:, 0] - cy) ** 2 + (spots[:, 1] - cy) ** 2)
+    dists = np.sqrt((spots[:, 0] - cy) ** 2 + (spots[:, 1] - cx) ** 2)
     mask = dists > 15
     spots, dists = spots[mask], dists[mask]
     order = np.argsort(dists)
