@@ -165,22 +165,27 @@ Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM,
 \label{fig:orientation}
 \end{figure}
 A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Material, Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
-\subsection{FCC Al validation}
+\subsection{FCC Al: validation of pure Gram--Schmidt}
 \label{sec:al}
-\emph{Equivalent zone axes.} FCC Al (110) and (101) are symmetry-equivalent in the cubic system. Figures~\ref{fig:al_110} and~\ref{fig:al_101} compare the raw, GS, and abTEM results. GS gives consistent results across both zone axes, confirming orientation independence.
+
+To characterise the conditions under which pure GS produces a correct orthogonal cell, we tested four FCC Al zone axes covering both integer and non-integer values of \(v_{2x}/v_{1x}\).
+
+\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} FCC Al (110) and (101) are symmetry-equivalent and naturally orthogonal. Since \(v_{2x}/v_{1x} = 0\) is integer, pure GS is an identity operation, and the results match abTEM's integer-\(n\) search (Figs.~\ref{fig:al_110}, \ref{fig:al_101}). Table~\ref{tab:mse} confirms a negligible MSE of \(5.7\times10^{-5}\).
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
-\caption{FCC Al (110): comparison of raw, the hybrid method, and abTEM. (a)---(c): supercell; (d)---(f): SAED; (g)---(i): difference maps.}
+\caption{FCC Al (110): \(v_{2x}/v_{1x} = 0\) (integer). All methods produce identical 12-atom cells.}
 \label{fig:al_110}
 \end{figure}
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
-\caption{FCC Al (101): same layout as Fig.~\ref{fig:al_110}. GS gives consistent results.}
+\caption{FCC Al (101): \(v_{2x}/v_{1x} = 0\) (integer). Same as Fig.~\ref{fig:al_110}.}
 \label{fig:al_101}
 \end{figure}
-Table~\ref{tab:mse} quantifies the similarity. The MSE between GS and abTEM is \(5.7\times10^{-5}\)---negligible and attributable to abTEM's lazy-evaluation dispatch.
+
 \begin{table}[H]
 \centering
 \caption{MSE between SAED patterns for Al (110) and (101).}
@@ -195,8 +200,13 @@ raw vs abTEM & 0.0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\emph{Non-orthogonal zone axes.} For zone axes with significant off-diagonal components, the integer-\(n\) search exhibits two failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug; Al (211) (off-diag = 3.61~\AA) passes the correct code path but produces a \(5\times\) repeated 60-atom cell. Both are documented in Figures~\ref{fig:atomic_models} and~\ref{fig:orientation}.
-Table~\ref{tab:atom_consistency} summarises the slab geometries. The hybrid method produces orthogonal cells for all four zone axes, with atom counts reflecting the method used (pure GS where abTEM fails, abTEM's own result where it succeeds).
+
+\emph{Integer case: \(v_{2x}/v_{1x} = -1.0\).} FCC Al (112) has \(v_{2x}/v_{1x} = -1.0\). Since \(-1\) is integer, pure GS is equivalent to a single cell repetition along \(\mathbf{v}_1\), preserving the atomic periodicity. The GS result (12 atoms) matches the correct abTEM result (Figs.~\ref{fig:atomic_models}, \ref{fig:orientation}). In contrast, abTEM's native \texttt{orthogonalize\_cell} fails for this zone axis due to the early-exit bug, demonstrating the practical value of GS as a fallback.
+
+\emph{Non-integer case: \(v_{2x}/v_{1x} = 0.4\).} FCC Al (211) has \(v_{2x}/v_{1x} = 0.4\). Since 0.4 is non-integer, pure GS applies a fractional projection that breaks the atomic periodicity (Fig.~\ref{fig:atomic_models}): the GS cell has \(b = 4.42\)~\AA{} (12 atoms) while the correct abTEM result has \(b = 22.12\)~\AA{} (60 atoms, \(5\times\) repetition). After wrapping, the atom model no longer represents the correct crystal geometry, and the SAED pattern deviates (MSE = \(6.7\times10^{-4}\) vs.~\(5.7\times10^{-5}\) for integer cases). This confirms that pure GS is correct only when \(v_{2x}/v_{1x}\) is integer, motivating the hybrid approach.
+
+Table~\ref{tab:atom_consistency} summarises the slab geometries. The hybrid method produces orthogonal cells for all cases, selecting pure GS where abTEM fails and abTEM's result where it succeeds.
+
 \begin{table}[H]
 \centering
 \caption{Atom model consistency for FCC Al slabs.}
@@ -223,17 +233,16 @@ Zone axis & Method & Atoms & Off-diag (\AA) & Orthogonal? \\
 \bottomrule
 \end{tabular}
 \end{table}
-\emph{Spot indexing verification.} To confirm the SAED indexing, we analysed the diffraction spots for Al (110) under GS (Figure~\ref{fig:al_indexed}). For the FCC [110] zone axis:
-\[
-d^*_{[001]} = 1/a,\quad d^*_{[1\bar10]} = \sqrt{2}/a,
-\]
-giving a theoretical ratio \(\sqrt{2} \approx 1.414\). Spot detection yields first-order spots at \(\pm49\)~px along [\(1\bar10\)] and \(\pm35\)~px along [001], giving a measured ratio \(49/35 = 1.400\)---within 1\% of theory.
+
+\emph{Spot indexing verification.} To confirm the SAED indexing, we analysed diffraction spots for Al (110) under GS (Fig.~\ref{fig:al_indexed}). For the FCC [110] zone axis, \(d^*_{[001]} = 1/a, d^*_{[1\bar10]} = \sqrt{2}/a\), giving a theoretical ratio \(\sqrt{2} \approx 1.414\). Spot detection yields first-order spots at \(\pm49\)~px and \(\pm35\)~px, producing a measured ratio \(49/35 = 1.400\)---within 1\% of theory.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../results/fig_5_al_indexed.png}
 \caption{FCC Al (110) indexed SAED. (a) Detected spots (red circles); (b) spot distances. dx/dy = 1.400 agrees with \(\sqrt2 \approx 1.414\) to within 1\%.}
 \label{fig:al_indexed}
 \end{figure}
+
 \begin{table}[H]
 \centering
 \caption{Detected diffraction spots for Al (110) SAED under GS.}
@@ -257,28 +266,37 @@ Spot & Coordinates \((dx, dy)\) & Distance (px) & Intensity \\
 \bottomrule
 \end{tabular}
 \end{table}
+
 The equivalent (101) zone axis yields spot positions within 1~px of (110), confirming orientation-independent results for symmetry-equivalent directions.
-\subsection{HCP Zn: preserving genuine differences}
+
+
+\subsection{HCP Zn: validation of pure Gram--Schmidt limitations}
 \label{sec:zn}
 
-HCP Zn tests whether the hybrid method preserves crystallographic distinctions between genuinely non-equivalent zone axes. In the hexagonal system, (110) and (101) are crystallographically distinct. Figure~\ref{fig:zn_models} compares the supercell structures produced by abTEM and GS for both zone axes. For (110), which is naturally orthogonal in HCP Zn, both methods produce identical 6-atom cells. For (101), both methods orthogonalize correctly to a 30-atom cell.
+To verify that the \(v_{2x}/v_{1x}\) criterion generalises beyond FCC Al, we repeated the analysis on HCP Zn.
+
+\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} Zn (110) is naturally orthogonal. Pure GS, the hybrid method, and abTEM all produce identical 6-atom cells with identical SAED patterns (MSE = 0; Figs.~\ref{fig:zn_models}, \ref{fig:zn_saed}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{../results/fig_6_zn_atomic.png}
-\caption{HCP Zn atom models: abTEM vs the hybrid method. (a) abTEM (110)---6 atoms, naturally orthogonal; (b) abTEM (101)---30 atoms; (c) GS (110); (d) GS (101). abTEM and the hybrid method produce identical results for both zone axes.}
+\caption{HCP Zn atom models: abTEM vs the hybrid method. (a) abTEM (110)---6 atoms; (b) abTEM (101)---30 atoms; (c) hybrid (110); (d) hybrid (101).}
 \label{fig:zn_models}
 \end{figure}
-
-Figure~\ref{fig:zn_saed} shows the corresponding SAED patterns. For both zone axes, abTEM and GS produce identical SAED patterns (MSE = 0), confirming GS reliability. The (110) and (101) patterns are clearly different, reflecting their distinct crystallographic geometries in the hexagonal system.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{../results/fig_7_zn_saed.png}
-\caption{HCP Zn SAED: abTEM vs the hybrid method. (a) abTEM (110); (b) abTEM (101); (c) GS (110); (d) GS (101). Identical results (MSE = 0) for both zone axes.}
+\caption{HCP Zn SAED: abTEM vs the hybrid method. (a) abTEM (110); (b) abTEM (101); (c) hybrid (110); (d) hybrid (101). MSE = 0 for both.}
 \label{fig:zn_saed}
 \end{figure}
-Table~\ref{tab:zn} reports the slab geometries for all six Zn zone axes tested. Under GS, all yield orthogonal cells (off-diag \(<10^{-15}\)~\AA). Naturally orthogonal zone axes ((110), (100)) remain unchanged. The (101) and (112) zone axes require cell repetition under both methods, but GS's result is uniquely determined by the vector geometry, while the integer-\(n\) search can produce inconsistent results for zone axes within the same family.
+
+\emph{Non-integer case with working abTEM: \(v_{2x}/v_{1x} = -0.11\).} Zn (101) has \(v_{2x}/v_{1x} \approx -0.11\), which is non-integer. Here, abTEM's integer-\(n\) search succeeds (30-atom cell), and the hybrid method directly uses this result (MSE = 0; Fig.~\ref{fig:zn_saed}). The (110) and (101) SAED patterns are clearly different, reflecting distinct crystallographic geometries in the hexagonal system.
+
+\emph{Non-integer case confirming GS failure: \(v_{2x}/v_{1x} = -0.36\).} Zn (211) provides a direct test of pure GS on a non-integer ratio. Pure GS removes \(v_{2x}\) by a fractional projection, producing a 6-atom cell (\(b = 4.95\)~\AA), while the correct abTEM result (integer-\(n\) with \(n = 3\)) yields an 18-atom cell (\(b = 14.84\)~\AA). The SAED patterns differ significantly (MSE = \(1.8\times10^{-3}\); Supplementary Fig.~S3), confirming that pure GS fails when \(v_{2x}/v_{1x}\) is non-integer regardless of crystal system. The hybrid method correctly selects abTEM's 18-atom result.
+
+Table~\ref{tab:zn} reports the slab geometries for all tested Zn zone axes.
+
 \begin{table}[H]
 \centering
 \caption{Atom model consistency for HCP Zn slabs.}
@@ -288,19 +306,21 @@ Table~\ref{tab:zn} reports the slab geometries for all six Zn zone axes tested. 
 Zone axis & Method & Atoms & Off-diag (\AA) & Orthogonal? \\
 \midrule
 \multirow{3}{*}{(110)} & raw  & 6 & 0.00 & Yes \\
-                      & GS   & 6 & \(<10^{-15}\) & Yes \\
+                      & Hybrid   & 6 & \(<10^{-15}\) & Yes \\
 \cmidrule{2-5}
 \multirow{3}{*}{(101)} & raw  & 6 & 0.62 & No \\
-                      & GS   & 30 & \(<10^{-15}\) & Yes \\
+                      & Hybrid   & 30 & \(<10^{-15}\) & Yes \\
 \cmidrule{2-5}
 \multirow{2}{*}{(001)} & raw & 6 & 1.31 & No \\
-                      & GS  & 12 & \(<10^{-15}\) & Yes \\
+                      & Hybrid  & 12 & \(<10^{-15}\) & Yes \\
 \cmidrule{2-5}
 \multirow{2}{*}{(100)} & raw & 6 & 0.00 & Yes \\
-                      & GS  & 6 & \(<10^{-15}\) & Yes \\
+                      & Hybrid  & 6 & \(<10^{-15}\) & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+
 \subsection{Recommendation}
 \label{sec:rec}
 The hybrid \texttt{orthogonalize\_gs} method (Section~\ref{sec:hybrid}.
@@ -316,7 +336,7 @@ We recommend adopting \texttt{orthogonalize\_gs} as the default slab-preparation
 We have shown that abTEM's integer-\(n\) orthogonalization has an early-exit bug that causes complete simulation failure for slabs whose cell diagonal matches the potential box, affecting zone axes such as FCC Al (112) and (121). The integer-\(n\) search also produces inflated cells (e.g., 60 atoms vs. 12 for (211)) for zone axes that do trigger the correct code path.
 Our hybrid \texttt{orthogonalize\_gs} method applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis---whether the integer-\(n\) search succeeds, inflates the cell, or fails entirely. The atom count may differ between equivalent zone axes (e.g., 12 atoms for (112) and 60 for (211) under the hybrid method), but these count differences reflect different unit cell representations of the same infinite crystal, not inconsistencies in the simulated diffraction patterns. Validated across ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid approach always produces orthogonal cells with off-diagonal components below machine precision and preserves genuine crystallographic differences between non-equivalent zone axes. SAED patterns---used here as a representative validation---are indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). We recommend \texttt{orthogonalize\_gs} as the default slab-preparation strategy for abTEM-based multislice workflows.
 \section*{Supplementary Material}
-Supplementary material accompanying this article, including a detailed bug analysis, the corrected code, and validation figures (Figs.~S1--S2), is available in the separate document \texttt{supplementary.pdf}.
+Supplementary material accompanying this article, including a detailed bug analysis, the corrected code, and validation figures (Figs.~S1--S3), is available in the separate document \texttt{supplementary.pdf}.
 \section*{Acknowledgments}
 This work is supported by the National Natural Science Foundation of China (Grant No.~12304007) and the Hainan Provincial Natural Science Foundation of China (Grant No.~524RC471). Additional support from the Hunan Provincial Natural Science Foundation of China (No.~2026JJ90060). Y.T.~He acknowledges support from the Key Laboratory of Pico Electron Microscopy of Hainan Province.
 \begin{thebibliography}{99}
