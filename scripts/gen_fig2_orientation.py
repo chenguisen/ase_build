@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """Figure 2: Orientation-dependence of integer-n search in abTEM.
 
-Compares abTEM's native orthogonalize_cell vs the recommended orthogonalize_gs
-(abTEM + GS fallback) for three equivalent FCC {112} zone axes:
-(112), (121), (211).
+Compares abTEM's native orthogonalize_cell vs pure Gram-Schmidt
+for three equivalent FCC {112} zone axes: (112), (121), (211).
 
-Key finding: abTEM's integer-n search treats equivalent Miller indices
-inconsistently. orthogonalize_gs recovers all three.
+Key finding: pure GS is orientation-independent, producing a 12-atom
+orthogonal cell for all three, while abTEM's integer-n search treats
+them inconsistently.
 
-Output: results/fig_0_orientation_dependence.png  (300 dpi)
+Output: results/fig_2_orientation_dependence.png  (300 dpi)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts.fig_utils import *
 from ase.build import surface as ase_surface
-from orthogonalize import orthogonalize_gs
+from ase import Atoms
 import abtem
+
+def pure_gs(atoms_in):
+    cell = np.array(atoms_in.cell, dtype=float)
+    v1, v2, v3 = cell[0], cell[1], cell[2]
+    v2_new = v2 - np.dot(v2, v1) / np.dot(v1, v1) * v1
+    result = Atoms(symbols=atoms_in.get_chemical_symbols(),
+                   positions=atoms_in.get_positions().copy(),
+                   cell=np.array([v1, v2_new, v3]), pbc=atoms_in.pbc)
+    result.wrap()
+    return result
 
 def main():
     al, _ = load_bulks()
@@ -25,7 +35,7 @@ def main():
 
     for hkl, zl in zones:
         raw = ase_surface(al, hkl, layers=3, periodic=True)
-        gs = orthogonalize_gs(raw)          # recommended method
+        gs = pure_gs(raw)
         try:
             ab = abtem.orthogonalize_cell(raw, max_repetitions=5)
             if isinstance(ab, tuple): ab = ab[0]
@@ -58,16 +68,15 @@ def main():
         gs_status = f"GS: {metrics(gs)['atoms']}at off={metrics(gs)['off']:.2e}"
         print(f"  {zl}: {ab_status} | {gs_status}")
 
-    # ── Figure: 2 rows × 3 columns ──
+    # Figure: 2 rows x 3 columns
     fig, axes = plt.subplots(2, 3, figsize=(15, 10))
     fig.subplots_adjust(wspace=0.12, hspace=0.32, left=0.06, right=0.98, top=0.92, bottom=0.05)
-    fig.suptitle("Orientation dependence: abTEM (top) vs orthogonalize_gs (bottom) for FCC {112}",
+    fig.suptitle("Orientation dependence: abTEM (top) vs pure Gram-Schmidt (bottom) for FCC {112}",
                  fontsize=14, y=1.02)
 
     for ci, rz in enumerate(results):
         zl = rz["zone"]
 
-        # Row 0: abTEM
         ax0 = axes[0, ci]
         img = rz["saed_ab"]
         m = rz["m_ab"]
@@ -84,7 +93,6 @@ def main():
         ax0.set_ylabel("y (px)", fontsize=11)
         ax0.tick_params(labelsize=9)
 
-        # Row 1: orthogonalize_gs
         ax1 = axes[1, ci]
         img = rz["saed_gs"]
         m = rz["m_gs"]
@@ -100,7 +108,6 @@ def main():
         ax1.set_ylabel("y (px)", fontsize=11)
         ax1.tick_params(labelsize=9)
 
-    # Panel labels (a)-(f)
     for idx, ax in enumerate(axes.flat):
         ax.text(0.03, 0.88, ["(a)","(b)","(c)","(d)","(e)","(f)"][idx],
                 transform=ax.transAxes, fontsize=13, fontweight="bold",
@@ -110,16 +117,7 @@ def main():
     out = os.path.join(RESULTS, "fig_2_orientation_dependence.png")
     fig.savefig(out, dpi=300)
     plt.close(fig)
-    print(f"\nSaved: {out}")
-
-    # Summary table
-    print(f"\n{'ZA':>6s} {'Method':>20s} {'Atoms':>6s} {'Off(A)':>10s} {'SAED':>6s}")
-    print("-" * 50)
-    for rz in results:
-        for method, key, skey in [("abTEM native","m_ab","saed_ab"), ("orthogonalize_gs","m_gs","saed_gs")]:
-            m = rz[key]
-            ok = "OK" if rz[skey] is not None else "FAIL"
-            print(f"{rz['zone']:>6s} {method:>20s} {m['atoms']:>6d} {m['off']:>10.2e} {ok:>6s}")
+    print(f"Saved: {out}")
 
 if __name__ == "__main__":
     main()

@@ -221,7 +221,6 @@ Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM,
 \label{fig:orientation}
 \end{figure}
 A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Material, Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
-ef{sec:hybrid}.
 \subsection{FCC Al validation}
 \label{sec:al}
 
