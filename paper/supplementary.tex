@@ -1,0 +1,192 @@
+\documentclass[review,3p]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{listings}
+\definecolor{codebg}{gray}{0.95}
+\definecolor{codeframe}{gray}{0.85}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    xleftmargin=2em,
+    framexleftmargin=2em,
+}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Supplementary Material: Bug analysis and fix for abTEM's \texttt{orthogonalize\_cell}}
+
+\begin{abstract}
+This supplementary document provides a detailed analysis of the early-exit bug in abTEM's \texttt{orthogonalize\_cell}, the proposed fix, and validation results. Section~1 describes the bug location and root cause. Section~2 presents the corrected code. Section~3 shows atomic model and SAED comparisons before and after the fix.
+\end{abstract}
+
+\end{frontmatter}
+
+\section{Bug location and root cause}
+
+The early-exit bug exists in two locations within abTEM 1.0.9:
+
+\subsection{Bug location 1: \texttt{Potential.get\_transformed\_atoms()}}
+
+In \texttt{abtem/potentials.py}, the method \texttt{Potential.get\_transformed\_atoms()} decides whether to call \texttt{orthogonalize\_cell} through the following conditional:
+
+\begin{lstlisting}[language=Python, caption=abTEM 1.0.9: Potential.get\_transformed\_atoms()]
+def get_transformed_atoms(self):
+    atoms = self.frozen_phonons.atoms
+    if is_cell_orthogonal(atoms.cell) and self.plane != "xy":
+        atoms = rotate_atoms_to_plane(atoms, self.plane)
+
+    elif tuple(np.diag(atoms.cell)) != self.box:      # <-- BUG
+        if self.periodic:
+            atoms = orthogonalize_cell(atoms, box=self.box,
+                plane=self.plane, origin=self.origin,
+                return_transform=False, allow_transform=True)
+            return atoms
+
+    return atoms  # EARLY EXIT: non-orthogonal cell returned
+\end{lstlisting}
+
+The condition \texttt{tuple(np.diag(atoms.cell)) != self.box} uses equality of the cell diagonal and the pre-computed box as a proxy for orthogonality. When \texttt{diag(cell) == self.box} (which occurs when the optimal integer repetition does not change the diagonal), the orthogonalisation is silently skipped.
+
+\subsection{Bug location 2: \texttt{orthogonalize\_cell()}}
+
+In \texttt{abtem/atoms.py}, the same incorrect check appears a second time:
+
+\begin{lstlisting}[language=Python, caption=abTEM 1.0.9: orthogonalize\_cell (line 88)]
+def orthogonalize_cell(atoms, max_repetitions=5, ...):
+    ...
+    box = tuple(best_orthogonal_cell(atoms.cell, max_repetitions=max_repetitions))
+
+    if tuple(np.diag(atoms.cell)) == tuple(box):    # <-- BUG
+        if return_transform:
+            return atoms, (np.zeros(3), np.ones(3), np.zeros(3))
+        else:
+            return atoms                             # <-- early return!
+
+    # ... actual orthogonalization (never reached for (112)/(121))
+    inv = np.linalg.inv(atoms.cell)
+    vectors = np.dot(np.diag(box), inv)
+    vectors = np.round(vectors)
+    atoms = cut(atoms, a=vectors[0], b=vectors[1], c=vectors[2], tolerance=tolerance)
+    ...
+\end{lstlisting}
+
+Even when \texttt{get\_transformed\_atoms()} correctly calls \texttt{orthogonalize\_cell}, this second check at line~88 can trigger an early return before any transformation is applied.
+
+\subsection{Root cause}
+
+The root cause is the same in both locations: the condition \texttt{tuple(np.diag(atoms.cell)) == tuple(box)} is used to decide whether orthogonalisation is needed. However, \texttt{best\_orthogonal\_cell} can return a box that matches the cell diagonal even when the cell is non-orthogonal. This occurs for zone axes where the optimal integer repetition \(n\) aligns \(\mathbf{v}_2\) with the \(y\)-axis without changing the diagonal of the cell matrix.
+
+For FCC Al (112), the in-plane lattice vectors are:
+\[
+\mathbf{v}_1 = (5.7119, 0, 0),\qquad
+\mathbf{v}_2 = (-5.7119, 6.9956, 0).
+\]
+The ratio \(v_{2x}/v_{1x} = -1.0\) gives an exact integer \(n = 1\). The orthogonalised cell would be \(\mathbf{v}_2' = \mathbf{v}_2 + 1\cdot\mathbf{v}_1 = (0, 6.9956, 0)\). The diagonal of the orthogonalised cell is \((5.7119, 6.9956, v_{3z})\), which is identical to the diagonal of the input cell. Therefore \texttt{box == diag(cell)} and both checks trigger early exit, leaving the non-orthogonal cell untouched.
+
+For FCC Al (211), the ratio \(v_{2x}/v_{1x} = 0.4\) is non-integer. The optimal integer is \(n = 5\), giving \(\mathbf{v}_2'\) with \(y\)-extent \(5\times\) larger than the raw diagonal. Hence \texttt{box \(\neq\) diag(cell)} and the checks pass correctly.
+
+\section{Proposed fix}
+
+The fix replaces the diagonal-equality check with an explicit orthogonality test:
+
+\begin{lstlisting}[language=Python, caption=Fixed orthogonalize\_cell]
+def orthogonalize_cell(atoms, max_repetitions=5, ...):
+    ...
+    box = tuple(best_orthogonal_cell(atoms.cell, max_repetitions=max_repetitions))
+
+    if is_cell_orthogonal(atoms.cell):               # <-- FIXED
+        if return_transform:
+            return atoms, (np.zeros(3), np.ones(3), np.zeros(3))
+        else:
+            return atoms
+
+    # ... orthogonalization proceeds
+    inv = np.linalg.inv(atoms.cell)
+    vectors = np.dot(np.diag(box), inv)
+    vectors = np.round(vectors)
+    atoms = cut(atoms, a=vectors[0], b=vectors[1], c=vectors[2], tolerance=tolerance)
+    ...
+\end{lstlisting}
+
+The same change applies to \texttt{Potential.get\_transformed\_atoms()}:
+\begin{lstlisting}[language=Python, caption=Fixed Potential.get\_transformed\_atoms()]
+def get_transformed_atoms(self):
+    atoms = self.frozen_phonons.atoms
+    if is_cell_orthogonal(atoms.cell) and self.plane != "xy":
+        atoms = rotate_atoms_to_plane(atoms, self.plane)
+
+    elif not is_cell_orthogonal(atoms.cell):          # <-- FIXED
+        if self.periodic:
+            atoms = orthogonalize_cell(atoms, box=self.box, ...)
+            return atoms
+
+    return atoms
+\end{lstlisting}
+
+\section{Validation}
+
+\subsection{Atomic models (Supplementary Figure S1)}
+
+Figure~S1 compares the supercell structures before and after the fix for the three FCC \{112\} zone axes. The original code leaves (112) and (121) unchanged (non-orthogonal, off-diag = 5.71~\AA). After the fix, all three zone axes produce orthogonal cells. However, the atom count remains inconsistent: 12 atoms for (112), 10 for (121), and 60 for (211). The atom-count discrepancy between equivalent Miller indices confirms that the integer-\(n\) search is inherently orientation-dependent even after the early-exit bug is fixed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/fig_S1_fix_proof.png}
+\caption{Atomic model comparison before and after the bug fix. Top row: original \texttt{orthogonalize\_cell}---(112) and (121) are returned unchanged (non-orthogonal, highlighted in red); (211) already works with 60 atoms. Bottom row: after replacing the \texttt{diag(cell) == box} check with \texttt{is\_cell\_orthogonal}, all three zone axes produce orthogonal cells, but atom counts differ (12 vs.~10 vs.~60), demonstrating the residual orientation dependence of the integer-\(n\) search.}
+\label{fig:S1}
+\end{figure}
+
+\subsection{SAED patterns (Supplementary Figure S2)}
+
+Figure~S2 shows the SAED patterns corresponding to the atomic models in Fig.~S1. The original code produces a \texttt{RuntimeError} for (112) and (121); the fix allows all three zone axes to simulate successfully. The SAED patterns differ between the three zone axes due to the different cell geometries and atom counts, confirming that the integer-\(n\) search does not treat equivalent Miller indices uniformly even when the early-exit bug is eliminated.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/fig_S2_fix_saed.png}
+\caption{SAED patterns before and after the bug fix. Top row: (112) and (121) fail with \texttt{RuntimeError} (red labels); (211) simulates successfully. Bottom row: after the fix, all three zone axes produce valid SAED patterns, but the patterns are not identical due to the orientation-dependent atom counts.}
+\label{fig:S2}
+\end{figure}
+
+\subsection{Summary of results}
+
+\begin{table}[H]
+\centering
+\caption{Comparison before and after the bug fix.}
+\label{tab:summary}
+\begin{tabular}{lcccc}
+\toprule
+Zone axis & Method & Atoms & Off-diag (\AA) & SAED \\
+\midrule
+\multirow{2}{*}{(112)} & original & 12 & 5.71 & RuntimeError \\
+                      & fixed    & 12 & 0.00 & OK \\
+\cmidrule{2-5}
+\multirow{2}{*}{(121)} & original & 12 & 5.71 & RuntimeError \\
+                      & fixed    & 10 & 0.00 & OK \\
+\cmidrule{2-5}
+\multirow{2}{*}{(211)} & original & 12 & 3.61 & OK (but raw cell) \\
+                      & fixed    & 60 & 0.00 & OK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original \texttt{orthogonalize\_cell} for (211) returns the raw slab unchanged because the integer-\(n\) search in \texttt{best\_orthogonal\_cell} finds \(n = 0\) as the best fit for the raw (non-replicated) cell.
+
+The fix restores orthogonalisation for all zone axes, but the atom-count inconsistency between equivalent Miller indices persists. This residual orientation dependence is the motivation for the hybrid \texttt{orthogonalize\_gs} method described in the main text, which applies the integer-\(n\) search when it succeeds and falls back to pure Gram--Schmidt when it does not.
+
+\end{document}
