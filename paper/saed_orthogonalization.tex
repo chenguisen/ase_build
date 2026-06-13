@@ -129,6 +129,21 @@ Zone axis & Off-diag (\AA) & Passes at default tol \(10^{-12}\)? \\
 \end{tabular}
 \end{table}
 
+\subsection{Root cause of the orientation-dependent early exit}
+\label{sec:root-cause}
+
+The early-exit bug is triggered when \texttt{diag(cell) == box}, but \texttt{self.box} is not simply the diagonal of the input cell. During \texttt{Potential.\_\_init\_\_()}, abTEM pre-computes the expected dimensions of the orthogonalised reconstruction grid and stores it as \texttt{self.box}. For non-orthogonal cells, this pre-computation calls the integer-\(n\) search internally to determine the optimal cell repetition, and \texttt{self.box} is set to the extent of the resulting orthogonalised cell.
+
+The behaviour is therefore zone-axis-dependent:
+
+\begin{itemize}
+    \item For FCC Al (112), the ratio \(v_{2x}/v_{1x} = -5.7119 / 5.7119 = -1.0\). The integer-\(n\) search finds \(n = 1\) as the optimal repetition. Since the resulting orthogonalised cell has the same diagonal as the original slab (\(n = 1\) changes only the \(x\)-component of \(\mathbf{v}_2\), leaving the \(y\)-component unchanged), \texttt{self.box} matches \texttt{diag(cell)} exactly. The \texttt{elif} condition evaluates to \texttt{False}, orthogonalisation is skipped, and the unchanged non-orthogonal cell produces a \texttt{RuntimeError} downstream.
+    \item For FCC Al (121), the same geometric relationship holds (\(v_{2x}/v_{1x} = 1.0\)), and the same early-exit occurs.
+    \item For FCC Al (211), the ratio \(v_{2x}/v_{1x} = 3.6125 / 9.0313 = 0.4\). The optimal integer repetition is \(n = 5\), giving an orthogonalised cell with \(y\)-extent \(5 \times\) larger than the raw diagonal. Therefore \texttt{self.box} differs from \texttt{diag(cell)} (\texttt{box[1] = 5 \(\cdot\) cell[1,1]}), the \texttt{elif} evaluates to \texttt{True}, and \texttt{orthogonalize\_cell} is called correctly.
+\end{itemize}
+
+Thus the early-exit bug is not a random failure---it is a deterministic consequence of the interaction between the \texttt{diag(cell) != box} check and abTEM's internal box-sizing logic. Zone axes where the optimal integer repetition does not change the cell diagonal are systematically blocked, while those requiring a different repetition succeed. This compounds the orientation-dependence problem: equivalent Miller indices from the same crystal-lographic family fall into different code paths depending on the lattice-vector assignment chosen by \texttt{ase.build.surface()}.
+
 \subsection{Pure Gram--Schmidt orthogonalization}
 \label{sec:gs}
 
