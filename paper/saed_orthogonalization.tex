@@ -47,7 +47,7 @@ abTEM \sep SAED simulation \sep Gram--Schmidt \sep slab orthogonalization \sep A
 \section{Introduction}
 \label{sec:intro}
 Multislice simulation in abTEM~\cite{madsen2021}---including SAED, CBED, and HRTEM---requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()~\cite{ase2017}}, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Throughout this work we use SAED~\cite{kirkland2010} as the representative simulation method. Two fundamentally different, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
-\textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Because \(n\) is an integer, this is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) and applying a small strain correction. The atomic periodicity is preserved---the crystal structure in the new cell is identical to the original slab---but the method depends on how \texttt{ase.build.surface()} assigns \(\mathbf{v}_1\) and \(\mathbf{v}_2\), making the result sensitive to the choice of Miller indices.
+\textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Here \(\mathbf{v}_1\) and \(\mathbf{v}_2\) are the in-plane cell vectors returned by \texttt{ase.build.surface(bulk, hkl)}, whose assignment depends on the input Miller indices \((h,k,l)\). For example, FCC Al (211) produces \(\mathbf{v}_1 = (9.0313, 0, 0)\)\,\AA{} and \(\mathbf{v}_2 = (3.6125, 4.4244, 0)\)\,\AA, while FCC Al (112) produces the swapped assignment \(\mathbf{v}_1 = (5.7119, 0, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-5.7119, 6.9956, 0)\)\,\AA. Because \(n\) is an integer, the operation \(\mathbf{v}_2 + n\mathbf{v}_1\) is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) followed by a small strain correction. The atomic periodicity is preserved, but the outcome depends on which vector is assigned as \(\mathbf{v}_1\) by ASE.
 \textbf{Pure Gram--Schmidt (GS) orthogonalization}~\cite{strang2016} projects \(\mathbf{v}_2\) perpendicular to \(\mathbf{v}_1\) via:
 \[
 \mathbf{v}_2' = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{v}_1}{\mathbf{v}_1 \cdot \mathbf{v}_1}\,\mathbf{v}_1.
@@ -170,19 +170,19 @@ A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is
 
 To characterise the conditions under which pure GS produces a correct orthogonal cell, we tested four FCC Al zone axes covering both integer and non-integer values of \(v_{2x}/v_{1x}\).
 
-\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} FCC Al (110) and (101) are symmetry-equivalent and naturally orthogonal. Since \(v_{2x}/v_{1x} = 0\) is integer, pure GS is an identity operation, and the results match abTEM's integer-\(n\) search (Figs.~\ref{fig:al_110}, \ref{fig:al_101}). Table~\ref{tab:mse} confirms a negligible MSE of \(5.7\times10^{-5}\).
+\emph{Already orthogonal: \(v_{2x} = 0\).} FCC Al (110) and (101) are symmetry-equivalent and naturally orthogonal. Since \(v_{2x}/v_{1x} = 0\) is integer, pure GS is an identity operation, and the results match abTEM's integer-\(n\) search (Figs.~\ref{fig:al_110}, \ref{fig:al_101}). Table~\ref{tab:mse} confirms a negligible MSE of \(5.7\times10^{-5}\).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
-\caption{FCC Al (110): \(v_{2x}/v_{1x} = 0\) (integer). All methods produce identical 12-atom cells.}
+\caption{FCC Al (110): \(v_{1} = (5.71, 0)\)\,\AA, \(v_{2} = (0, 4.04)\)\,\AA{} (already orthogonal, \(v_{2x}=0\)). All methods produce identical 12-atom cells.}
 \label{fig:al_110}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
-\caption{FCC Al (101): \(v_{2x}/v_{1x} = 0\) (integer). Same as Fig.~\ref{fig:al_110}.}
+\caption{FCC Al (101): same cell vectors as Fig.~\ref{fig:al_110} (already orthogonal).}
 \label{fig:al_101}
 \end{figure}
 
@@ -270,7 +270,7 @@ Spot & Coordinates \((dx, dy)\) & Distance (px) & Intensity \\
 
 To verify that the \(v_{2x}/v_{1x}\) criterion generalises beyond FCC Al, we repeated the analysis on HCP Zn.
 
-\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} Zn (110) is naturally orthogonal. Pure GS, the hybrid method, and abTEM all produce identical 6-atom cells with identical SAED patterns (MSE = 0; Figs.~\ref{fig:zn_models}, \ref{fig:zn_saed}).
+\emph{Already orthogonal: \(v_{2x} = 0\).} Zn (110) has \(\mathbf{v}_1 = (4.53, 0)\)\,\AA{} and \(\mathbf{v}_2 = (0, 4.87)\)\,\AA, so \(v_{2x} = 0\) and the cell is naturally orthogonal. Pure GS, the hybrid method, and abTEM all produce identical 6-atom cells with identical SAED patterns (MSE = 0; Figs.~\ref{fig:zn_models}, \ref{fig:zn_saed}).
 
 \begin{figure}[H]
 \centering
@@ -286,9 +286,9 @@ To verify that the \(v_{2x}/v_{1x}\) criterion generalises beyond FCC Al, we rep
 \label{fig:zn_saed}
 \end{figure}
 
-\emph{Non-integer case confirming GS failure: \(v_{2x}/v_{1x} = -0.11\).} Zn (101) has \(v_{2x}/v_{1x} \approx -0.11\), which is non-integer. Pure GS produces only 6 atoms (\(b = 2.54\)~\AA) while the correct abTEM result yields 30 atoms (\(b = 12.70\)~\AA). The SAED patterns differ significantly (MSE = \(2.5\times10^{-3}\); Fig.~\ref{fig:zn_saed}). The (110) and (101) SAED patterns are clearly different, reflecting distinct crystallographic geometries in the hexagonal system. The hybrid method correctly selects abTEM's 30-atom result for this zone axis.
+\emph{Non-integer case: \(v_{2x}/v_{1x} = -0.11\).} Zn (101) has \(\mathbf{v}_1 = (5.53, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-0.62, 2.54)\)\,\AA, so \(v_{2x}/v_{1x} = -0.11\), which is non-integer. Pure GS produces only 6 atoms (\(b = 2.54\)~\AA) while the correct abTEM result yields 30 atoms (\(b = 12.70\)~\AA). The SAED patterns differ significantly (MSE = \(2.5\times10^{-3}\); Fig.~\ref{fig:zn_saed}). The (110) and (101) SAED patterns are clearly different, reflecting distinct crystallographic geometries in the hexagonal system. The hybrid method correctly selects abTEM's 30-atom result for this zone axis.
 
-\emph{Non-integer case confirming GS failure: \(v_{2x}/v_{1x} = -0.36\).} Zn (211) provides a direct test of pure GS on a non-integer ratio. Pure GS removes \(v_{2x}\) by a fractional projection, producing a 6-atom cell (\(b = 4.95\)~\AA), while the correct abTEM result (integer-\(n\) with \(n = 3\)) yields an 18-atom cell (\(b = 14.84\)~\AA). The SAED patterns differ significantly (MSE = \(1.8\times10^{-3}\); Supplementary Fig.~S3), confirming that pure GS fails when \(v_{2x}/v_{1x}\) is non-integer regardless of crystal system. The hybrid method correctly selects abTEM's 18-atom result.
+\emph{Non-integer case: \(v_{2x}/v_{1x} = -0.36\).} Zn (211) has \(\mathbf{v}_1 = (6.92, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-2.47, 4.95)\)\,\AA, so \(v_{2x}/v_{1x} = -0.36\). This provides a direct test of pure GS on a non-integer ratio. Pure GS removes \(v_{2x}\) by a fractional projection, producing a 6-atom cell (\(b = 4.95\)~\AA), while the correct abTEM result (integer-\(n\) with \(n = 3\)) yields an 18-atom cell (\(b = 14.84\)~\AA). The SAED patterns differ significantly (MSE = \(1.8\times10^{-3}\); Supplementary Fig.~S3), confirming that pure GS fails when \(v_{2x}/v_{1x}\) is non-integer regardless of crystal system. The hybrid method correctly selects abTEM's 18-atom result.
 
 Table~\ref{tab:zn} reports the slab geometries for all tested Zn zone axes.
 
@@ -415,7 +415,7 @@ abTEM \sep SAED simulation \sep Gram--Schmidt \sep slab orthogonalization \sep A
 \section{Introduction}
 \label{sec:intro}
 Multislice simulation in abTEM~\cite{madsen2021}---including SAED, CBED, and HRTEM---requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()~\cite{ase2017}}, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Throughout this work we use SAED~\cite{kirkland2010} as the representative simulation method. Two fundamentally different, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
-\textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Because \(n\) is an integer, this is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) and applying a small strain correction. The atomic periodicity is preserved---the crystal structure in the new cell is identical to the original slab---but the method depends on how \texttt{ase.build.surface()} assigns \(\mathbf{v}_1\) and \(\mathbf{v}_2\), making the result sensitive to the choice of Miller indices.
+\textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Here \(\mathbf{v}_1\) and \(\mathbf{v}_2\) are the in-plane cell vectors returned by \texttt{ase.build.surface(bulk, hkl)}, whose assignment depends on the input Miller indices \((h,k,l)\). For example, FCC Al (211) produces \(\mathbf{v}_1 = (9.0313, 0, 0)\)\,\AA{} and \(\mathbf{v}_2 = (3.6125, 4.4244, 0)\)\,\AA, while FCC Al (112) produces the swapped assignment \(\mathbf{v}_1 = (5.7119, 0, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-5.7119, 6.9956, 0)\)\,\AA. Because \(n\) is an integer, the operation \(\mathbf{v}_2 + n\mathbf{v}_1\) is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) followed by a small strain correction. The atomic periodicity is preserved, but the outcome depends on which vector is assigned as \(\mathbf{v}_1\) by ASE.
 \textbf{Pure Gram--Schmidt (GS) orthogonalization}~\cite{strang2016} projects \(\mathbf{v}_2\) perpendicular to \(\mathbf{v}_1\) via:
 \[
 \mathbf{v}_2' = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{v}_1}{\mathbf{v}_1 \cdot \mathbf{v}_1}\,\mathbf{v}_1.
@@ -538,19 +538,19 @@ A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is
 
 To characterise the conditions under which pure GS produces a correct orthogonal cell, we tested four FCC Al zone axes covering both integer and non-integer values of \(v_{2x}/v_{1x}\).
 
-\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} FCC Al (110) and (101) are symmetry-equivalent and naturally orthogonal. Since \(v_{2x}/v_{1x} = 0\) is integer, pure GS is an identity operation, and the results match abTEM's integer-\(n\) search (Figs.~\ref{fig:al_110}, \ref{fig:al_101}). Table~\ref{tab:mse} confirms a negligible MSE of \(5.7\times10^{-5}\).
+\emph{Already orthogonal: \(v_{2x} = 0\).} FCC Al (110) and (101) are symmetry-equivalent and naturally orthogonal. Since \(v_{2x}/v_{1x} = 0\) is integer, pure GS is an identity operation, and the results match abTEM's integer-\(n\) search (Figs.~\ref{fig:al_110}, \ref{fig:al_101}). Table~\ref{tab:mse} confirms a negligible MSE of \(5.7\times10^{-5}\).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
-\caption{FCC Al (110): \(v_{2x}/v_{1x} = 0\) (integer). All methods produce identical 12-atom cells.}
+\caption{FCC Al (110): \(v_{1} = (5.71, 0)\)\,\AA, \(v_{2} = (0, 4.04)\)\,\AA{} (already orthogonal, \(v_{2x}=0\)). All methods produce identical 12-atom cells.}
 \label{fig:al_110}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
-\caption{FCC Al (101): \(v_{2x}/v_{1x} = 0\) (integer). Same as Fig.~\ref{fig:al_110}.}
+\caption{FCC Al (101): same cell vectors as Fig.~\ref{fig:al_110} (already orthogonal).}
 \label{fig:al_101}
 \end{figure}
 
@@ -641,7 +641,7 @@ The equivalent (101) zone axis yields spot positions within 1~px of (110), confi
 
 To verify that the \(v_{2x}/v_{1x}\) criterion generalises beyond FCC Al, we repeated the analysis on HCP Zn.
 
-\emph{Integer case: \(v_{2x}/v_{1x} = 0\).} Zn (110) is naturally orthogonal. Pure GS, the hybrid method, and abTEM all produce identical 6-atom cells with identical SAED patterns (MSE = 0; Figs.~\ref{fig:zn_models}, \ref{fig:zn_saed}).
+\emph{Already orthogonal: \(v_{2x} = 0\).} Zn (110) has \(\mathbf{v}_1 = (4.53, 0)\)\,\AA{} and \(\mathbf{v}_2 = (0, 4.87)\)\,\AA, so \(v_{2x} = 0\) and the cell is naturally orthogonal. Pure GS, the hybrid method, and abTEM all produce identical 6-atom cells with identical SAED patterns (MSE = 0; Figs.~\ref{fig:zn_models}, \ref{fig:zn_saed}).
 
 \begin{figure}[H]
 \centering
@@ -657,9 +657,9 @@ To verify that the \(v_{2x}/v_{1x}\) criterion generalises beyond FCC Al, we rep
 \label{fig:zn_saed}
 \end{figure}
 
-\emph{Non-integer case confirming GS failure: \(v_{2x}/v_{1x} = -0.11\).} Zn (101) has \(v_{2x}/v_{1x} \approx -0.11\), which is non-integer. Pure GS produces only 6 atoms (\(b = 2.54\)~\AA) while the correct abTEM result yields 30 atoms (\(b = 12.70\)~\AA). The SAED patterns differ significantly (MSE = \(2.5\times10^{-3}\); Fig.~\ref{fig:zn_saed}). The (110) and (101) SAED patterns are clearly different, reflecting distinct crystallographic geometries in the hexagonal system. The hybrid method correctly selects abTEM's 30-atom result for this zone axis.
+\emph{Non-integer case: \(v_{2x}/v_{1x} = -0.11\).} Zn (101) has \(\mathbf{v}_1 = (5.53, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-0.62, 2.54)\)\,\AA, so \(v_{2x}/v_{1x} = -0.11\), which is non-integer. Pure GS produces only 6 atoms (\(b = 2.54\)~\AA) while the correct abTEM result yields 30 atoms (\(b = 12.70\)~\AA). The SAED patterns differ significantly (MSE = \(2.5\times10^{-3}\); Fig.~\ref{fig:zn_saed}). The (110) and (101) SAED patterns are clearly different, reflecting distinct crystallographic geometries in the hexagonal system. The hybrid method correctly selects abTEM's 30-atom result for this zone axis.
 
-\emph{Non-integer case confirming GS failure: \(v_{2x}/v_{1x} = -0.36\).} Zn (211) provides a direct test of pure GS on a non-integer ratio. Pure GS removes \(v_{2x}\) by a fractional projection, producing a 6-atom cell (\(b = 4.95\)~\AA), while the correct abTEM result (integer-\(n\) with \(n = 3\)) yields an 18-atom cell (\(b = 14.84\)~\AA). The SAED patterns differ significantly (MSE = \(1.8\times10^{-3}\); Supplementary Fig.~S3), confirming that pure GS fails when \(v_{2x}/v_{1x}\) is non-integer regardless of crystal system. The hybrid method correctly selects abTEM's 18-atom result.
+\emph{Non-integer case: \(v_{2x}/v_{1x} = -0.36\).} Zn (211) has \(\mathbf{v}_1 = (6.92, 0)\)\,\AA{} and \(\mathbf{v}_2 = (-2.47, 4.95)\)\,\AA, so \(v_{2x}/v_{1x} = -0.36\). This provides a direct test of pure GS on a non-integer ratio. Pure GS removes \(v_{2x}\) by a fractional projection, producing a 6-atom cell (\(b = 4.95\)~\AA), while the correct abTEM result (integer-\(n\) with \(n = 3\)) yields an 18-atom cell (\(b = 14.84\)~\AA). The SAED patterns differ significantly (MSE = \(1.8\times10^{-3}\); Supplementary Fig.~S3), confirming that pure GS fails when \(v_{2x}/v_{1x}\) is non-integer regardless of crystal system. The hybrid method correctly selects abTEM's 18-atom result.
 
 Table~\ref{tab:zn} reports the slab geometries for all tested Zn zone axes.
 
