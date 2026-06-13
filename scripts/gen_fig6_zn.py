@@ -27,9 +27,9 @@ def main():
                 fontweight="bold", color="white", va="top",
                 bbox=dict(boxstyle="round,pad=0.15", facecolor="black", alpha=0.6))
 
-    fig.savefig(os.path.join(RESULTS, "fig_6_zn.png"), dpi=300)
+    fig.savefig(os.path.join(RESULTS, "fig_6_zn_atomic.png"), dpi=300)
     plt.close(fig)
-    print("Saved: fig_6_zn.png")
+    print("Saved: fig_6_zn_atomic.png")
 
 if __name__ == "__main__":
     main()
