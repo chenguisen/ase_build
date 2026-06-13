@@ -279,7 +279,7 @@ raw vs abTEM & 0.0 & 0 \\
 
 \emph{Non-orthogonal zone axes.} For zone axes with significant off-diagonal components, the integer-\(n\) search exhibits two failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug; Al (211) (off-diag = 3.61~\AA) passes the correct code path but produces a \(5\times\) repeated 60-atom cell. Both are documented in Figures~\ref{fig:atomic_models} and~\ref{fig:orientation}.
 
-Table~\ref{tab:atom_consistency} summarises the slab geometries. GS consistently produces 12-atom orthogonal cells for all four zone axes.
+Table~\ref{tab:atom_consistency} summarises the slab geometries. The hybrid method produces orthogonal cells for all four zone axes, with atom counts reflecting the method used (pure GS where abTEM fails, abTEM's own result where it succeeds).
 
 \begin{table}[H]
 \centering
@@ -290,19 +290,19 @@ Table~\ref{tab:atom_consistency} summarises the slab geometries. GS consistently
 Zone axis & Method & Atoms & Off-diag (\AA) & Orthogonal? \\
 \midrule
 \multirow{3}{*}{(110)} & raw   & 12 & 0.00 & Yes \\
-                      & GS    & 12 & \(<10^{-15}\) & Yes \\
+                      & Hybrid & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 0.00 & Yes \\
 \cmidrule{2-5}
 \multirow{3}{*}{(101)} & raw   & 12 & 0.00 & Yes \\
-                      & GS    & 12 & \(<10^{-15}\) & Yes \\
+                      & Hybrid & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 0.00 & Yes \\
 \cmidrule{2-5}
 \multirow{3}{*}{(112)} & raw   & 12 & 5.71 & No \\
-                      & GS    & 12 & \(<10^{-15}\) & Yes \\
+                      & Hybrid & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 5.71 & No (error) \\
 \cmidrule{2-5}
 \multirow{3}{*}{(211)} & raw   & 12 & 3.61 & No \\
-                      & GS    & 12 & \(<10^{-15}\) & Yes \\
+                      & Hybrid & 60 & \(<10^{-15}\) & Yes \\
                       & abTEM & 60 & \(<10^{-15}\) & Yes (5\(\times\)) \\
 \bottomrule
 \end{tabular}
