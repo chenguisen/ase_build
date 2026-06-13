@@ -37,9 +37,10 @@ def main():
     al, _ = load_bulks()
     zones = [((1,1,2),"112"), ((1,2,1),"121"), ((2,1,1),"211")]
 
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+    fig.subplots_adjust(wspace=0.12, hspace=0.08, left=0.06, right=0.98, top=0.92, bottom=0.05)
     fig.suptitle("Atom models for FCC {112} family: abTEM (top) vs orthogonalize_gs (bottom)",
-                 fontsize=14, y=1.01)
+                 fontsize=14, y=0.98)
 
     for ci, (hkl, zl) in enumerate(zones):
         raw = ase_surface(al, hkl, layers=3, periodic=True)
@@ -71,7 +72,7 @@ def main():
                 va="top", color="white",
                 bbox=dict(boxstyle="round,pad=0.1", facecolor="black", alpha=0.6))
 
-    out = os.path.join(RESULTS, "fig_0_atomic_model.png")
+    out = os.path.join(RESULTS, "fig_1_atomic_model.png")
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"Saved: {out}")

@@ -59,9 +59,10 @@ def main():
         print(f"  {zl}: {ab_status} | {gs_status}")
 
     # ── Figure: 2 rows × 3 columns ──
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+    fig.subplots_adjust(wspace=0.12, hspace=0.08, left=0.06, right=0.98, top=0.92, bottom=0.05)
     fig.suptitle("Orientation dependence: abTEM (top) vs orthogonalize_gs (bottom) for FCC {112}",
-                 fontsize=14, y=1.01)
+                 fontsize=14, y=0.98)
 
     for ci, rz in enumerate(results):
         zl = rz["zone"]
@@ -106,7 +107,7 @@ def main():
                 va="top", color="white",
                 bbox=dict(boxstyle="round,pad=0.1", facecolor="black", alpha=0.6))
 
-    out = os.path.join(RESULTS, "fig_0_orientation_dependence.png")
+    out = os.path.join(RESULTS, "fig_2_orientation_dependence.png")
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print(f"\nSaved: {out}")

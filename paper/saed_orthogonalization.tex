@@ -224,14 +224,21 @@ The cell is returned unchanged by \texttt{Potential.get\_transformed\_atoms()}. 
 \subsection{Orientation dependence of the integer-\(n\) search}
 \label{sec:orientation}
 
-Figure~\ref{fig:orientation} demonstrates the orientation-dependence problem. The three zone axes (112), (121), and (211) are all members of the FCC {112} family---they are crystallographically equivalent and should produce identical slab geometries under an orientation-independent method. Under abTEM's native \texttt{orthogonalize\_cell}, however, (112) and (121) trigger the early-exit bug and fail, while (211) succeeds with a \(5\times\) repeated 60-atom cell. This inconsistency arises because \texttt{ase.build.surface()} assigns \(\mathbf{v}_1\) and \(\mathbf{v}_2\) based on the input Miller indices, and the integer-\(n\) search's outcome depends on this assignment.
-
-The bottom row of Fig.~\ref{fig:orientation} shows the same zone axes processed by \texttt{orthogonalize\_gs}. For (112) and (121), the integer-\(n\) search fails (early-exit) and pure GS restores a 12-atom orthogonal cell. For (211), the integer-\(n\) search succeeds directly with a 60-atom cell. All three produce valid SAED simulations. The ratio \(v_{2x}/v_{1x}\) is \(-1.0\) for (112) and (121) (where GS preserves periodicity), and 0.4 for (211) (where pure GS would disrupt it).
+Figure~\ref{fig:atomic_models} compares supercell geometries for the three equivalent {112} zone axes under abTEM's native \texttt{orthogonalize\_cell} and under \texttt{orthogonalize\_gs}. Under abTEM, (112) and (121) retain non-orthogonal cells (off-diag = 5.71~\AA), while (211) is orthogonalised via a \(5\times\) repetition (60 atoms). Under \texttt{orthogonalize\_gs}, all three produce orthogonal cells with consistent geometries.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../results/fig_0_orientation_dependence.png}
-\caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: \texttt{orthogonalize\_gs}---all three zone axes yield valid orthogonal cells. The hybrid method uses the integer-\(n\) search when possible and falls back to GS when it fails.}
+\includegraphics[width=0.85\textwidth]{../results/fig_1_atomic_model.png}
+\caption{Atom models for the FCC {112} family. Top row: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) remain non-orthogonal (red backgrounds); (211) is orthogonalised with \(5\times\) repetition (60 atoms). Bottom row: \texttt{orthogonalize\_gs}---all three zone axes yield orthogonal cells.}
+\label{fig:atomic_models}
+\end{figure}
+
+Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM, (112) and (121) fail with \texttt{RuntimeError} while (211) succeeds. Under \texttt{orthogonalize\_gs}, all three produce valid SAED simulations. The ratio \(v_{2x}/v_{1x}\) is \(-1.0\) for (112) and (121) and 0.4 for (211).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/fig_2_orientation_dependence.png}
+\caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: \texttt{orthogonalize\_gs}---all three zone axes yield valid orthogonal cells.}
 \label{fig:orientation}
 \end{figure}
 
@@ -242,14 +249,14 @@ FCC Al (110) and (101) are symmetry-equivalent in the cubic system. Under an ori
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../results/fig_1_al_110.png}
+\includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
 \caption{FCC Al (110): comparison of raw, Gram--Schmidt, and abTEM orthogonalization. Panel labels (a)---(c): supercell; (d)---(f): SAED patterns; (g)---(i): difference maps.}
 \label{fig:al_110}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../results/fig_2_al_101.png}
+\includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
 \caption{FCC Al (101): same layout as Fig.~\ref{fig:al_110}. The consistent GS results across the two equivalent zone axes confirm orientation independence.}
 \label{fig:al_101}
 \end{figure}
@@ -278,14 +285,14 @@ For zone axes where the raw slab has significant off-diagonal components, the in
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../results/fig_4_al_112.png}
+\includegraphics[width=0.85\textwidth]{../results/fig_6_al_112.png}
 \caption{FCC Al (112): Gram--Schmidt produces a valid 12-atom orthogonal cell. abTEM's \texttt{orthogonalize\_cell} triggers the early-exit bug, causing a \texttt{RuntimeError} in the multislice routine.}
 \label{fig:al_112}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../results/fig_5_al_211.png}
+\includegraphics[width=0.85\textwidth]{../results/fig_7_al_211.png}
 \caption{FCC Al (211): Gram--Schmidt produces a compact 12-atom cell. abTEM succeeds but repeats the cell \(5\times\) (60 atoms), inflating the computational cost of subsequent multislice steps without benefit.}
 \label{fig:al_211}
 \end{figure}
@@ -332,7 +339,7 @@ giving a theoretical ratio \(d^*_{[1\bar10]}/d^*_{[001]} = \sqrt{2} \approx 1.41
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{../results/fig_3_al_indexed.png}
+\includegraphics[width=0.95\textwidth]{../results/fig_5_al_indexed.png}
 \caption{FCC Al (110) indexed SAED under Gram--Schmidt. (a) Detected diffraction spots (red circles); (b) spot distances from the centre with coordinate labels. The measured dx/dy = 1.400 agrees with the FCC [110] zone axis theoretical value \(\sqrt2 \approx 1.414\) to within 1\%.}
 \label{fig:al_indexed}
 \end{figure}
@@ -370,7 +377,7 @@ HCP Zn tests whether GS preserves crystallographic distinctions between genuinel
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{../results/fig_6_zn.png}
+\includegraphics[width=0.95\textwidth]{../results/fig_8_zn.png}
 \caption{HCP Zn SAED under Gram--Schmidt. (a) Zn (110)---naturally orthogonal, 6 atoms; (b) Zn (101)---orthogonalized to 30 atoms. The distinct patterns confirm that GS does not suppress genuine zone-axis differences.}
 \label{fig:zn}
 \end{figure}
