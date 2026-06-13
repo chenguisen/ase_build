@@ -281,21 +281,7 @@ raw vs abTEM     & 0.0 & 0 \\
 \subsection{GS on non-orthogonal zone axes}
 \label{sec:nonortho}
 
-For zone axes where the raw slab has significant off-diagonal components, the integer-\(n\) search exhibits two distinct failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug: \texttt{orthogonalize\_cell} returns the unchanged cell, and \texttt{BaseSlicedAtoms} raises \texttt{RuntimeError}. Al (211) (off-diag = 3.61~\AA) passes through the correct code path and produces an orthogonal cell, but only after a \(5\times\) cell repetition (60 atoms vs.\ 12). Figure~\ref{fig:al_112} documents the complete failure of the abTEM method for (112), while Figure~\ref{fig:al_211} shows the inflated cell produced for (211).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{../results/fig_6_al_112.png}
-\caption{FCC Al (112): Gram--Schmidt produces a valid 12-atom orthogonal cell. abTEM's \texttt{orthogonalize\_cell} triggers the early-exit bug, causing a \texttt{RuntimeError} in the multislice routine.}
-\label{fig:al_112}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\textwidth]{../results/fig_7_al_211.png}
-\caption{FCC Al (211): Gram--Schmidt produces a compact 12-atom cell. abTEM succeeds but repeats the cell \(5\times\) (60 atoms), inflating the computational cost of subsequent multislice steps without benefit.}
-\label{fig:al_211}
-\end{figure}
+For zone axes where the raw slab has significant off-diagonal components, the integer-\(n\) search exhibits two distinct failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug: \texttt{orthogonalize\_cell} returns the unchanged cell, and \texttt{BaseSlicedAtoms} raises \texttt{RuntimeError}. Al (211) (off-diag = 3.61~\AA) passes through the correct code path and produces an orthogonal cell, but only after a \(5\times\) cell repetition (60 atoms vs.\ 12). These failure modes are documented in Figures~\ref{fig:atomic_models} and~\ref{fig:orientation}.
 
 Table~\ref{tab:atom_consistency} summarises the slab geometries for all four Al zone axes. GS consistently produces 12-atom orthogonal cells. The contrast between abTEM's inconsistent treatment of equivalent zone axes---especially between (112) (complete failure) and (211) (inflated cell)---highlights the orientation dependence of the integer-\(n\) search.
 
@@ -377,7 +363,7 @@ HCP Zn tests whether GS preserves crystallographic distinctions between genuinel
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{../results/fig_8_zn.png}
+\includegraphics[width=0.95\textwidth]{../results/fig_6_zn.png}
 \caption{HCP Zn SAED under Gram--Schmidt. (a) Zn (110)---naturally orthogonal, 6 atoms; (b) Zn (101)---orthogonalized to 30 atoms. The distinct patterns confirm that GS does not suppress genuine zone-axis differences.}
 \label{fig:zn}
 \end{figure}
