@@ -8,7 +8,13 @@ from ase.build import surface as ase_surface
 def main():
     al, _ = load_bulks()
     raw = ase_surface(al, (1,1,0), layers=3, periodic=True)
-    gs, ab = build_gs_abtem(raw)
+    gs = pure_gs(raw)
+    import abtem; ab_raw = raw
+    try:
+        import abtem; r = abtem.orthogonalize_cell(raw, max_repetitions=5)
+        if isinstance(r, tuple): ab = r[0]
+        else: ab = r
+    except: ab = raw
     slabs = {"raw": raw, "GS": gs, "abTEM": ab}
 
     fig, axes = plt.subplots(3, 3, figsize=(16, 12))

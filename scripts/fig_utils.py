@@ -113,6 +113,20 @@ def plot_atoms(ax, atoms, title):
     ax.set_ylabel("y (Å)", fontsize=11)
 
 
+
+def pure_gs(atoms_in):
+    """Pure Gram--Schmidt orthogonalization without abTEM fallback."""
+    from ase import Atoms
+    cell = np.array(atoms_in.cell, dtype=float)
+    v1, v2, v3 = cell[0], cell[1], cell[2]
+    v2_new = v2 - np.dot(v2, v1) / np.dot(v1, v1) * v1
+    result = Atoms(symbols=atoms_in.get_chemical_symbols(),
+                   positions=atoms_in.get_positions().copy(),
+                   cell=np.array([v1, v2_new, v3]), pbc=atoms_in.pbc)
+    result.wrap()
+    return result
+
+
 def build_gs_abtem(raw):
     """Build GS and abTEM orthogonalized slabs from raw slab."""
     from orthogonalize import orthogonalize_gs
