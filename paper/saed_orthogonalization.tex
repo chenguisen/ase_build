@@ -171,7 +171,7 @@ A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
-\caption{FCC Al (110): comparison of raw, Gram--Schmidt, and abTEM. (a)---(c): supercell; (d)---(f): SAED; (g)---(i): difference maps.}
+\caption{FCC Al (110): comparison of raw, the hybrid method, and abTEM. (a)---(c): supercell; (d)---(f): SAED; (g)---(i): difference maps.}
 \label{fig:al_110}
 \end{figure}
 \begin{figure}[H]
@@ -261,12 +261,12 @@ The equivalent (101) zone axis yields spot positions within 1~px of (110), confi
 \subsection{HCP Zn: preserving genuine differences}
 \label{sec:zn}
 
-HCP Zn tests whether GS preserves crystallographic distinctions between genuinely non-equivalent zone axes. In the hexagonal system, (110) and (101) are crystallographically distinct. Figure~\ref{fig:zn_models} compares the supercell structures produced by abTEM and GS for both zone axes. For (110), which is naturally orthogonal in HCP Zn, both methods produce identical 6-atom cells. For (101), both methods orthogonalize correctly to a 30-atom cell.
+HCP Zn tests whether the hybrid method preserves crystallographic distinctions between genuinely non-equivalent zone axes. In the hexagonal system, (110) and (101) are crystallographically distinct. Figure~\ref{fig:zn_models} compares the supercell structures produced by abTEM and GS for both zone axes. For (110), which is naturally orthogonal in HCP Zn, both methods produce identical 6-atom cells. For (101), both methods orthogonalize correctly to a 30-atom cell.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{../results/fig_6_zn_atomic.png}
-\caption{HCP Zn atom models: abTEM vs Gram--Schmidt. (a) abTEM (110)---6 atoms, naturally orthogonal; (b) abTEM (101)---30 atoms; (c) GS (110); (d) GS (101). GS reproduces abTEM's result for both zone axes.}
+\caption{HCP Zn atom models: abTEM vs the hybrid method. (a) abTEM (110)---6 atoms, naturally orthogonal; (b) abTEM (101)---30 atoms; (c) GS (110); (d) GS (101). abTEM and the hybrid method produce identical results for both zone axes.}
 \label{fig:zn_models}
 \end{figure}
 
@@ -275,7 +275,7 @@ Figure~\ref{fig:zn_saed} shows the corresponding SAED patterns. For both zone ax
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{../results/fig_7_zn_saed.png}
-\caption{HCP Zn SAED: abTEM vs Gram--Schmidt. (a) abTEM (110); (b) abTEM (101); (c) GS (110); (d) GS (101). MSE = 0 for both zone axes.}
+\caption{HCP Zn SAED: abTEM vs the hybrid method. (a) abTEM (110); (b) abTEM (101); (c) GS (110); (d) GS (101). Identical results (MSE = 0) for both zone axes.}
 \label{fig:zn_saed}
 \end{figure}
 Table~\ref{tab:zn} reports the slab geometries for all six Zn zone axes tested. Under GS, all yield orthogonal cells (off-diag \(<10^{-15}\)~\AA). Naturally orthogonal zone axes ((110), (100)) remain unchanged. The (101) and (112) zone axes require cell repetition under both methods, but GS's result is uniquely determined by the vector geometry, while the integer-\(n\) search can produce inconsistent results for zone axes within the same family.
