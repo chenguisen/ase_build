@@ -144,6 +144,8 @@ The behaviour is therefore zone-axis-dependent:
 
 Thus the early-exit bug is not a random failure---it is a deterministic consequence of the interaction between the \texttt{diag(cell) != box} check and abTEM's internal box-sizing logic. Zone axes where the optimal integer repetition does not change the cell diagonal are systematically blocked, while those requiring a different repetition succeed. This compounds the orientation-dependence problem: equivalent Miller indices from the same crystal-lographic family fall into different code paths depending on the lattice-vector assignment chosen by \texttt{ase.build.surface()}.
 
+A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
+
 \subsection{Pure Gram--Schmidt orthogonalization}
 \label{sec:gs}
 
@@ -418,6 +420,12 @@ We recommend adopting \texttt{orthogonalize\_gs} as the default slab-preparation
 We have shown that abTEM's integer-\(n\) orthogonalization has two shortcomings: (i) it is orientation-dependent, producing different outcomes for equivalent zone axes; and (ii) an early-exit bug causes complete simulation failure for slabs whose cell diagonal matches the potential box. Pure Gram--Schmidt orthogonalization resolves these issues but can disrupt atomic periodicity when \(v_{2x}/v_{1x}\) is non-integer.
 
 Our hybrid \texttt{orthogonalize\_gs} method applies the integer-\(n\) search by default and falls back to pure GS only when necessary. This guarantees a valid orthogonal cell for every zone axis while preserving the correct atomic periodicity whenever possible. Validated across ten zone axes in two crystal systems (FCC Al and HCP Zn), the hybrid approach always produces orthogonal cells with off-diagonal components below machine precision and preserves genuine crystallographic differences between non-equivalent zone axes. SAED patterns are visually indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). We recommend \texttt{orthogonalize\_gs} as the default orthogonalization strategy for abTEM-based multislice workflows.
+
+\section*{Supplementary Material}
+
+\textbf{Supplementary Figure S1:} Atomic model comparison before and after the \texttt{orthogonalize\_cell} bug fix. The early-exit bug in line~88 of \texttt{orthogonalize\_cell}---\texttt{if tuple(np.diag(atoms.cell)) == tuple(box): return atoms}---causes the function to return the input unchanged for zone axes where the optimal integer repetition \(n\) does not change the cell diagonal. This affects FCC Al (112) and (121), where \(v_{2x}/v_{1x} = \pm 1.0\). The \texttt{best\_orthogonal\_cell} function correctly finds \(n = \pm 1\), but the resulting orthogonalised cell has the same diagonal as the input, triggering the early-exit. Replacing this check with \texttt{if is\_cell\_orthogonal(atoms.cell)} restores the transformation. After the fix, (112) yields a 12-atom orthogonal cell (off-diag \(= 0\)), (121) yields a 10-atom cell, and (211) yields a 60-atom cell.
+
+\textbf{Supplementary Figure S2:} SAED patterns after the bug fix. All three zone axes produce valid SAED simulations. However, the atom count inconsistency (12 vs.~10 vs.~60 atoms for equivalent Miller indices) confirms that the integer-\(n\) search remains orientation-dependent even after the fix. This residual inconsistency is the primary motivation for the hybrid \texttt{orthogonalize\_gs} method, which applies the integer-\(n\) search when it works and falls back to pure Gram--Schmidt when it does not.
 
 \section*{Acknowledgments}
 
