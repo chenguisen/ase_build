@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{parskip}
+\setlength{\parskip}{1em}
+
+\title{Cover Letter and Highlights}
+\date{}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+% ===== Cover Letter =====
+\begin{flushright}
+\today
+\end{flushright}
+
+\begin{flushleft}
+Prof. Elena Mart{\'\i}nez\\
+Editor-in-Chief\\
+\textit{Micron}\\
+Elsevier
+\end{flushleft}
+
+\vspace{2em}
+
+Dear Prof. Mart{\'\i}nez,
+
+\vspace{1em}
+
+\textbf{Re: Submission of ``A hybrid integer-search and Gram--Schmidt orthogonalization strategy for abTEM slab construction in SAED simulation''}
+
+\vspace{1em}
+
+We are pleased to submit our manuscript entitled ``A hybrid integer-search and Gram--Schmidt orthogonalization strategy for abTEM slab construction in SAED simulation'' for consideration for publication in \textit{Micron}.
+
+\vspace{1em}
+
+\textbf{Summary of the work}
+
+Multislice SAED simulation with abTEM requires orthogonal unit cells. The default orthogonalization function uses an integer-\(n\) search to find a suitable cell repetition. In this work, we identify two problems with this approach: (i) an early-exit bug in \texttt{Potential.get\_transformed\_atoms()} causes complete simulation failure for specific zone axes, and (ii) the integer-\(n\) search produces inconsistent results for crystallographically equivalent Miller indices, posing a reproducibility risk.
+
+We show that pure Gram--Schmidt orthogonalization always produces a mathematically orthogonal cell but can alter the unit cell representation when the lattice-vector ratio is non-integer. We propose a hybrid strategy---\texttt{orthogonalize\_gs}---that applies the integer-\(n\) search by default and falls back to pure Gram--Schmidt when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis.
+
+The work is validated on ten zone axes across two crystal systems (FCC Al and HCP Zn) and includes a detailed root-cause analysis of the early-exit bug, with the corrected code provided in supplementary material.
+
+\vspace{1em}
+
+\textbf{Why Micron?}
+
+\textit{Micron} has a long-standing interest in electron microscopy methodology and simulation techniques. We believe our findings will be of practical value to the community of researchers using abTEM for multislice simulations, and that the reproducibility concern raised here aligns with the journal's commitment to rigorous computational methodology.
+
+\vspace{1em}
+
+\textbf{Statement}
+
+This manuscript has not been published elsewhere and is not under consideration by another journal. All authors have approved the submission.
+
+\vspace{1em}
+
+We look forward to your response.
+
+\vspace{2em}
+
+Sincerely,
+
+\vspace{1em}
+
+J. Yan, Y.T. He, and G.S. Chen
+
+\vspace{0.5em}
+\textit{Corresponding author:} G.S. Chen\\
+\textit{Affiliation:} AI for Science Institute, Beijing 100080, China
+
+\newpage
+
+% ===== Highlights =====
+\begin{center}
+\LARGE\textbf{Highlights}
+\end{center}
+
+\vspace{1em}
+
+\begin{enumerate}
+    \item[\textbf{$\bullet$}] \textbf{Early-exit bug identified.} abTEM's \texttt{orthogonalize\_cell} silently skips orthogonalisation for zone axes where the cell diagonal matches the potential box, causing a \texttt{RuntimeError} in the multislice routine. The root cause is a conditional check that compares diagonal elements rather than testing orthogonality.
+
+    \item[\textbf{$\bullet$}] \textbf{Orientation dependence demonstrated.} The integer-\(n\) search produces inconsistent slab geometries for crystallographically equivalent Miller indices. FCC Al (112), (121), and (211)---all members of the \{112\} family---are treated differently, with two failing completely and one producing a \(5\times\)-inflated cell.
+
+    \item[\textbf{$\bullet$}] \textbf{Hybrid strategy proposed.} \texttt{orthogonalize\_gs} applies the integer-\(n\) search by default and falls back to pure Gram--Schmidt when it fails, guaranteeing a valid orthogonal cell and successful SAED simulation for every zone axis.
+
+    \item[\textbf{$\bullet$}] \textbf{Validated on 10 zone axes.} Tested on FCC Al (4 zone axes) and HCP Zn (6 zone axes), the hybrid method preserves genuine crystallographic differences while producing SAED patterns indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)).
+\end{enumerate}
+
+\end{document}
