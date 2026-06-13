@@ -110,26 +110,7 @@ def __init__(self, atoms, slice_thickness):
         raise RuntimeError("atoms must have an orthogonal cell")
 \end{lstlisting}
 
-\subsection{Threshold dependence of the bug}
-\label{sec:threshold}
-
-The bug surfaces at intermediate off-diagonal magnitudes. Table~\ref{tab:threshold} shows the \texttt{is\_cell\_orthogonal} test across different tolerances for the two problematic Al slabs.
-
-\begin{table}[H]
-\centering
-\caption{\texttt{is\_cell\_orthogonal()} threshold test for FCC Al slabs.}
-\label{tab:threshold}
-\begin{tabular}{lcc}
-\toprule
-Zone axis & Off-diag (\AA) & Passes at default tol \(10^{-12}\)? \\
-\midrule
-(211) & 3.61 & No (needs tol \(>3.61\)) \\
-(112) & 5.71 & No (needs tol \(>5.71\)) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Root cause of the orientation-dependent early exit}
+\subsection{Root cause of the early-exit bug}
 \label{sec:root-cause}
 
 The early-exit bug is triggered when \texttt{diag(cell) == box}, but \texttt{self.box} is not simply the diagonal of the input cell. During \texttt{Potential.\_\_init\_\_()}, abTEM pre-computes the expected dimensions of the orthogonalised reconstruction grid and stores it as \texttt{self.box}. For non-orthogonal cells, this pre-computation calls the integer-\(n\) search internally to determine the optimal cell repetition, and \texttt{self.box} is set to the extent of the resulting orthogonalised cell.
@@ -143,8 +124,6 @@ The behaviour is therefore zone-axis-dependent:
 \end{itemize}
 
 Thus the early-exit bug is not a random failure---it is a deterministic consequence of the interaction between the \texttt{diag(cell) != box} check and abTEM's internal box-sizing logic. Zone axes where the optimal integer repetition does not change the cell diagonal are systematically blocked, while those requiring a different repetition succeed. This compounds the orientation-dependence problem: equivalent Miller indices from the same crystal-lographic family fall into different code paths depending on the lattice-vector assignment chosen by \texttt{ase.build.surface()}.
-
-A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Material, Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
 
 \subsection{Pure Gram--Schmidt orthogonalization}
 \label{sec:gs}
@@ -200,7 +179,7 @@ This hybrid ensures that: (i) the integer-\(n\) search is used whenever it works
 \subsection{Simulation details}
 \label{sec:sim}
 
-Bulk crystals were obtained from the Materials Project~\cite{jain2013}: FCC Al (mp-134) and HCP Zn (mp-79). Slabs were constructed via \texttt{ase.build.surface(bulk, hkl, layers=3, periodic=True)}. SAED simulations were performed with abTEM 1.0.9 at 300~keV, using a \(4\times4\times10\) supercell, 0.05~\AA{} sampling, 2.0~\AA{} slice thickness, and \(512\times512\) pixel output. Post-processing followed a standard pipeline: Gaussian blur (\(\sigma=4.0\)), power transform (0.4), background addition (0.02), and Gaussian noise (0.015). Spot detection used a 15-pixel maximum filter with a 0.05 threshold and 15-pixel centre exclusion radius.
+Bulk crystals were obtained from the Materials Project~\cite{jain2013}: FCC Al (mp-134) and HCP Zn (mp-79). Slabs were constructed via \texttt{ase.build.surface(bulk, hkl, layers=3, periodic=True)}. SAED simulations (used here as a representative multislice technique) were performed with abTEM 1.0.9 at 300~keV, using a \(4\times4\times10\) supercell, 0.05~\AA{} sampling, 2.0~\AA{} slice thickness, and \(512\times512\) pixel output. Post-processing followed a standard pipeline: Gaussian blur (\(\sigma=4.0\)), power transform (0.4), background addition (0.02), and Gaussian noise (0.015). Spot detection used a 15-pixel maximum filter with a 0.05 threshold and 15-pixel centre exclusion radius.
 
 \section{Results and Discussion}
 \label{sec:results}
@@ -208,7 +187,7 @@ Bulk crystals were obtained from the Materials Project~\cite{jain2013}: FCC Al (
 \subsection{The early-exit bug}
 \label{sec:bug-demo}
 
-The code path in Section~\ref{sec:bug} shows the mechanism: when \texttt{diag(cell) == box}, the \texttt{elif} condition is \texttt{False}, orthogonalization is skipped, and the non-orthogonal cell is returned. Table~\ref{tab:threshold} shows that both (112) and (211) fail the default orthogonality tolerance of \(10^{-12}\), but the early-exit bug is independent of tolerance---it fires based on the diagonal check, not the orthogonality test.
+The code path in Section~\ref{sec:hybrid}.
 
 Direct verification on the raw (112) slab confirms the early-exit path:
 
@@ -241,6 +220,8 @@ Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM,
 \caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: \texttt{orthogonalize\_gs}---all three zone axes yield valid orthogonal cells.}
 \label{fig:orientation}
 \end{figure}
+A direct fix---replacing the \texttt{diag(cell) == box} check with an \texttt{is\_cell\_orthogonal} test---restores orthogonalization for (112) and (121) (Supplementary Material, Figs.~S1, S2). However, the atom count after the fix remains orientation-dependent: (112) yields 12 atoms, (121) yields 10, and (211) yields 60. This residual inconsistency motivates the hybrid \texttt{orthogonalize\_gs} approach described in Section~\ref{sec:hybrid}.
+ef{sec:hybrid}.
 \subsection{FCC Al validation}
 \label{sec:al}
 
@@ -387,7 +368,7 @@ Zone axis & Method & Atoms & Off-diag (\AA) & Orthogonal? \\
 \subsection{Recommendation}
 \label{sec:rec}
 
-The hybrid \texttt{orthogonalize\_gs} method (Section~\ref{sec:hybrid}) offers the following advantages:
+The hybrid \texttt{orthogonalize\_gs} method (Section~\ref{sec:hybrid}.
 
 \begin{enumerate}
     \item \textbf{Universal coverage}---every zone axis produces a valid orthogonal cell and a successful SAED simulation, whether the integer-\(n\) search succeeds, produces an inflated cell, or fails.
