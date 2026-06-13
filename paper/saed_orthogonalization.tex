@@ -59,7 +59,7 @@ abTEM \sep SAED simulation \sep Gram--Schmidt \sep slab orthogonalization \sep A
 \section{Introduction}
 \label{sec:intro}
 
-Multislice SAED simulation~\cite{kirkland2010} with abTEM~\cite{madsen2021} and ASE~\cite{ase2017} requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()}, then orthognalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
+Multislice SAED simulation~\cite{kirkland2010} with abTEM~\cite{madsen2021} and ASE~\cite{ase2017} requires an orthogonal unit cell. The standard workflow constructs slabs with \texttt{ase.build.surface()}, then orthogonalizes the in-plane lattice vectors via \texttt{abtem.orthogonalize\_cell()}. Two fundamentally different orthogonalization strategies exist, each with distinct trade-offs.
 
 \textbf{Integer-\(n\) search} (abTEM's default) finds an integer \(n\) such that \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) is perpendicular to \(\mathbf{v}_1\). Because \(n\) is an integer, this is equivalent to repeating the slab \(n\) times along \(\mathbf{v}_1\) and applying a small strain correction. The atomic periodicity is preserved---the crystal structure in the new cell is identical to the original slab---but the method depends on how \texttt{ase.build.surface()} assigns \(\mathbf{v}_1\) and \(\mathbf{v}_2\), making the result sensitive to the choice of Miller indices.
 
@@ -241,49 +241,45 @@ Figure~\ref{fig:orientation} shows the corresponding SAED patterns. Under abTEM,
 \caption{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt{orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times\) repeated cell. Bottom: \texttt{orthogonalize\_gs}---all three zone axes yield valid orthogonal cells.}
 \label{fig:orientation}
 \end{figure}
+\subsection{FCC Al validation}
+\label{sec:al}
 
-\subsection{GS on equivalent zone axes}
-\label{sec:equiv}
-
-FCC Al (110) and (101) are symmetry-equivalent in the cubic system. Under an orientation-independent orthogonalization, they should produce identical slab geometries and SAED patterns. Figures~\ref{fig:al_110} and~\ref{fig:al_101} compare the raw, GS, and abTEM results for these two zone axes side by side. The SAED patterns and difference maps confirm that GS gives consistent results across both zone axes, while the integer-\(n\) search assigns different cell geometries to the equivalent Miller indices.
+\emph{Equivalent zone axes.} FCC Al (110) and (101) are symmetry-equivalent in the cubic system. Figures~\ref{fig:al_110} and~\ref{fig:al_101} compare the raw, GS, and abTEM results. GS gives consistent results across both zone axes, confirming orientation independence.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
-\caption{FCC Al (110): comparison of raw, Gram--Schmidt, and abTEM orthogonalization. Panel labels (a)---(c): supercell; (d)---(f): SAED patterns; (g)---(i): difference maps.}
+\caption{FCC Al (110): comparison of raw, Gram--Schmidt, and abTEM. (a)---(c): supercell; (d)---(f): SAED; (g)---(i): difference maps.}
 \label{fig:al_110}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
-\caption{FCC Al (101): same layout as Fig.~\ref{fig:al_110}. The consistent GS results across the two equivalent zone axes confirm orientation independence.}
+\caption{FCC Al (101): same layout as Fig.~\ref{fig:al_110}. GS gives consistent results.}
 \label{fig:al_101}
 \end{figure}
 
-Table~\ref{tab:mse} quantifies the similarity between the three methods. The MSE between GS and abTEM for naturally orthogonal zone axes is \(5.7\times10^{-5}\)---negligible and attributable to abTEM's internal lazy-evaluation dispatch rather than the orthogonalization method itself.
+Table~\ref{tab:mse} quantifies the similarity. The MSE between GS and abTEM is \(5.7\times10^{-5}\)---negligible and attributable to abTEM's lazy-evaluation dispatch.
 
 \begin{table}[H]
 \centering
-\caption{MSE between SAED patterns for Al (110) and (101) across three methods.}
+\caption{MSE between SAED patterns for Al (110) and (101).}
 \label{tab:mse}
 \begin{tabular}{lcc}
 \toprule
 Comparison & MSE & Max pixel diff \\
 \midrule
-raw vs GS        & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
-GS vs abTEM      & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
-raw vs abTEM     & 0.0 & 0 \\
+raw vs GS   & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
+GS vs abTEM & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
+raw vs abTEM & 0.0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{GS on non-orthogonal zone axes}
-\label{sec:nonortho}
+\emph{Non-orthogonal zone axes.} For zone axes with significant off-diagonal components, the integer-\(n\) search exhibits two failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug; Al (211) (off-diag = 3.61~\AA) passes the correct code path but produces a \(5\times\) repeated 60-atom cell. Both are documented in Figures~\ref{fig:atomic_models} and~\ref{fig:orientation}.
 
-For zone axes where the raw slab has significant off-diagonal components, the integer-\(n\) search exhibits two distinct failure modes. Al (112) (off-diag = 5.71~\AA) triggers the early-exit bug: \texttt{orthogonalize\_cell} returns the unchanged cell, and \texttt{BaseSlicedAtoms} raises \texttt{RuntimeError}. Al (211) (off-diag = 3.61~\AA) passes through the correct code path and produces an orthogonal cell, but only after a \(5\times\) cell repetition (60 atoms vs.\ 12). These failure modes are documented in Figures~\ref{fig:atomic_models} and~\ref{fig:orientation}.
-
-Table~\ref{tab:atom_consistency} summarises the slab geometries for all four Al zone axes. GS consistently produces 12-atom orthogonal cells. The contrast between abTEM's inconsistent treatment of equivalent zone axes---especially between (112) (complete failure) and (211) (inflated cell)---highlights the orientation dependence of the integer-\(n\) search.
+Table~\ref{tab:atom_consistency} summarises the slab geometries. GS consistently produces 12-atom orthogonal cells for all four zone axes.
 
 \begin{table}[H]
 \centering
@@ -293,40 +289,35 @@ Table~\ref{tab:atom_consistency} summarises the slab geometries for all four Al 
 \toprule
 Zone axis & Method & Atoms & Off-diag (\AA) & Orthogonal? \\
 \midrule
-\multirow{3}{*}{(110)} & raw  & 12 & 0.00 & Yes \\
-                      & GS   & 12 & \(<10^{-15}\) & Yes \\
+\multirow{3}{*}{(110)} & raw   & 12 & 0.00 & Yes \\
+                      & GS    & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 0.00 & Yes \\
 \cmidrule{2-5}
-\multirow{3}{*}{(101)} & raw  & 12 & 0.00 & Yes \\
-                      & GS   & 12 & \(<10^{-15}\) & Yes \\
+\multirow{3}{*}{(101)} & raw   & 12 & 0.00 & Yes \\
+                      & GS    & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 0.00 & Yes \\
 \cmidrule{2-5}
-\multirow{3}{*}{(112)} & raw  & 12 & 5.71 & No \\
-                      & GS   & 12 & \(<10^{-15}\) & Yes \\
+\multirow{3}{*}{(112)} & raw   & 12 & 5.71 & No \\
+                      & GS    & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 12 & 5.71 & No (error) \\
 \cmidrule{2-5}
-\multirow{3}{*}{(211)} & raw  & 12 & 3.61 & No \\
-                      & GS   & 12 & \(<10^{-15}\) & Yes \\
+\multirow{3}{*}{(211)} & raw   & 12 & 3.61 & No \\
+                      & GS    & 12 & \(<10^{-15}\) & Yes \\
                       & abTEM & 60 & \(<10^{-15}\) & Yes (5\(\times\)) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Spot indexing verification}
-\label{sec:spots}
-
-To verify the SAED indexing, we analysed the diffraction spots for Al (110) under GS (Figure~\ref{fig:al_indexed}). For the FCC [110] zone axis, the two principal directions \([001]\) and \([1\bar10]\) in reciprocal space satisfy:
-
-\begin{align*}
-d^*_{[001]}  &= 1/a, \qquad d^*_{[1\bar10]} = \sqrt{2}/a,
-\end{align*}
-
-giving a theoretical ratio \(d^*_{[1\bar10]}/d^*_{[001]} = \sqrt{2} \approx 1.414\). Spot detection yields first-order spots at \(\pm49\)~px along [\(1\bar10\)] and \(\pm35\)~px along [001], producing a measured ratio \(49/35 = 1.400\)---within 1\% of the theoretical value. Table~\ref{tab:spots} lists the first 12 detected spots with their coordinates, distances, and intensities.
+\emph{Spot indexing verification.} To confirm the SAED indexing, we analysed the diffraction spots for Al (110) under GS (Figure~\ref{fig:al_indexed}). For the FCC [110] zone axis:
+\[
+d^*_{[001]} = 1/a,\quad d^*_{[1\bar10]} = \sqrt{2}/a,
+\]
+giving a theoretical ratio \(\sqrt{2} \approx 1.414\). Spot detection yields first-order spots at \(\pm49\)~px along [\(1\bar10\)] and \(\pm35\)~px along [001], giving a measured ratio \(49/35 = 1.400\)---within 1\% of theory.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../results/fig_5_al_indexed.png}
-\caption{FCC Al (110) indexed SAED under Gram--Schmidt. (a) Detected diffraction spots (red circles); (b) spot distances from the centre with coordinate labels. The measured dx/dy = 1.400 agrees with the FCC [110] zone axis theoretical value \(\sqrt2 \approx 1.414\) to within 1\%.}
+\caption{FCC Al (110) indexed SAED. (a) Detected spots (red circles); (b) spot distances. dx/dy = 1.400 agrees with \(\sqrt2 \approx 1.414\) to within 1\%.}
 \label{fig:al_indexed}
 \end{figure}
 
@@ -354,7 +345,7 @@ Spot & Coordinates \((dx, dy)\) & Distance (px) & Intensity \\
 \end{tabular}
 \end{table}
 
-The equivalent (101) zone axis yields spot positions within 1~px of (110), confirming that GS produces orientation-independent results for symmetry-equivalent directions.
+The equivalent (101) zone axis yields spot positions within 1~px of (110), confirming orientation-independent results for symmetry-equivalent directions.
 
 \subsection{HCP Zn: preserving genuine differences}
 \label{sec:zn}
