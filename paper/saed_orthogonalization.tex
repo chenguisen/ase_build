@@ -337,6 +337,10 @@ We have shown that abTEM's integer-\(n\) orthogonalization has an early-exit bug
 Our hybrid \texttt{orthogonalize\_gs} method applies the integer-\(n\) search by default and falls back to pure GS when it fails. This guarantees a valid orthogonal cell and a successful SAED simulation for every zone axis---whether the integer-\(n\) search succeeds, inflates the cell, or fails entirely. The atom count may differ between equivalent zone axes (e.g., 12 atoms for (112) and 60 for (211) under the hybrid method), but these count differences reflect different unit cell representations of the same infinite crystal, not inconsistencies in the simulated diffraction patterns. Validated across ten zone axes in two crystal systems (FCC Al, HCP Zn), the hybrid approach always produces orthogonal cells with off-diagonal components below machine precision and preserves genuine crystallographic differences between non-equivalent zone axes. SAED patterns---used here as a representative validation---are indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). We recommend \texttt{orthogonalize\_gs} as the default slab-preparation strategy for abTEM-based multislice workflows.
 \section*{Supplementary Material}
 Supplementary material accompanying this article, including a detailed bug analysis, the corrected code, and validation figures (Figs.~S1--S3), is available in the separate document \texttt{supplementary.pdf}.
+\section*{Data and code availability}
+
+All scripts and data needed to reproduce the figures and simulations are available at 	exttt{https://github.com/chenguisen/ase_build}. The proposed bug fix will be submitted as a pull request to the abTEM repository (	exttt{https://github.com/abTEM/abTEM}).
+
 \section*{Acknowledgments}
 This work is supported by the National Natural Science Foundation of China (Grant No.~12304007) and the Hainan Provincial Natural Science Foundation of China (Grant No.~524RC471). Additional support from the Hunan Provincial Natural Science Foundation of China (No.~2026JJ90060).
 
