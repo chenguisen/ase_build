@@ -2,48 +2,93 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\emailauthor{chen1996@hnu.edu.cn}{G.S. Chen\corref {cor1}}
 \Newlabel{cor1}{1}
 \Newlabel{cor2}{2}
-\citation{kirkland2010}
 \citation{madsen2021}
 \citation{ase2017}
+\citation{kirkland2010}
 \citation{strang2016}
 \Newlabel{1}{a}
 \Newlabel{2}{b}
 \Newlabel{3}{c}
 \Newlabel{4}{d}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\citation{strang2016}
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{pr291}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Methods}{2}{section.2}\protected@file@percent }
 \newlabel{sec:methods}{{2}{2}{Methods}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}The early-exit bug in abTEM 1.0.9}{2}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Pure Gram--Schmidt orthogonalization}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}The early-exit bug in abTEM v1.0.9 and earlier}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:bug}{{2.1}{2}{The early-exit bug in abTEM v1.0.9 and earlier}{subsection.2.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces abTEM 1.0.9 code path in Potential.get\_transformed\_atoms()}}{2}{lstlisting.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces BaseSlicedAtoms orthogonal cell check}}{3}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Root cause of the early-exit bug}{3}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:root-cause}{{2.2}{3}{Root cause of the early-exit bug}{subsection.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Pure Gram--Schmidt orthogonalization}{4}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:gs}{{2.3}{4}{Pure Gram--Schmidt orthogonalization}{subsection.2.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces Pure Gram--Schmidt orthogonalization implementation}}{4}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Limitation of pure GS}{4}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:gs-limit}{{2.4}{4}{Limitation of pure GS}{subsection.2.4}{}}
 \citation{jain2013}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Simulation details}{3}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Results and Discussion}{3}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The early-exit bug}{3}{subsection.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Early-exit bug mechanism. (a) abTEM 1.0.9 code path; (b) off-diag threshold test: both (112) and (211) fail the default \(10^{-12}\) tolerance, but the \texttt  {elif} condition can skip orthogonalization when \texttt  {diag(cell) == box}; (c) atom model consistency: GS always produces orthogonal cells while abTEM fails for (112).}}{4}{figure.caption.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Hybrid \texttt  {orthogonalize\_gs}}{5}{subsection.2.5}\protected@file@percent }
+\newlabel{sec:hybrid}{{2.5}{5}{Hybrid \texttt {orthogonalize\_gs}}{subsection.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Simulation details}{5}{subsection.2.6}\protected@file@percent }
+\newlabel{sec:sim}{{2.6}{5}{Simulation details}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Results and Discussion}{5}{section.3}\protected@file@percent }
+\newlabel{sec:results}{{3}{5}{Results and Discussion}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The early-exit bug}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:bug-demo}{{3.1}{5}{The early-exit bug}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Orientation dependence of the integer-\(n\) search}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:orientation}{{3.2}{6}{Orientation dependence of the integer-\(n\) search}{subsection.3.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Atom models for the FCC {112} family. Top row: abTEM's \texttt  {orthogonalize\_cell}---(112) and (121) remain non-orthogonal (red backgrounds); (211) is orthogonalised with \(5\times \) repetition (60 atoms). Bottom: pure Gram--Schmidt---all three produce 12-atom orthogonal cells.}}{7}{figure.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:early_exit}{{1}{4}{Early-exit bug mechanism. (a) abTEM 1.0.9 code path; (b) off-diag threshold test: both (112) and (211) fail the default \(10^{-12}\) tolerance, but the \texttt {elif} condition can skip orthogonalization when \texttt {diag(cell) == box}; (c) atom model consistency: GS always produces orthogonal cells while abTEM fails for (112)}{figure.caption.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}FCC Al: validation on equivalent zone axes}{4}{subsection.3.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces FCC Al SAED under Gram--Schmidt. Top: SAED patterns with detected spots (red circles). Bottom: spot distance analysis shows identical distributions for (110) and (101). The measured \(dx/dy = 1.400\) agrees with the FCC [110] zone axis theoretical value \(\sqrt  2 \approx 1.414\) within 1\%, confirming correct indexing.}}{5}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:al_indexed}{{2}{5}{FCC Al SAED under Gram--Schmidt. Top: SAED patterns with detected spots (red circles). Bottom: spot distance analysis shows identical distributions for (110) and (101). The measured \(dx/dy = 1.400\) agrees with the FCC [110] zone axis theoretical value \(\sqrt 2 \approx 1.414\) within 1\%, confirming correct indexing}{figure.caption.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Slab geometries for FCC Al and HCP Zn.}}{5}{table.caption.3}\protected@file@percent }
-\newlabel{tab:comparison}{{1}{5}{Slab geometries for FCC Al and HCP Zn}{table.caption.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FCC Al (112)/(211): GS consistency}{5}{subsection.3.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Al (112) vs (211): abTEM failure and GS consistency. (a) Cell matrix comparison: GS gives 12 atoms for both, while abTEM fails for (112) and repeats (211) 5\(\times \); (b,c) SAED patterns under GS, confirming that pure GS always produces a valid orthogonal cell. The difference map confirms that the surface geometries differ as expected for distinct Miller indices.}}{6}{figure.caption.4}\protected@file@percent }
-\newlabel{fig:112_failure}{{3}{6}{Al (112) vs (211): abTEM failure and GS consistency. (a) Cell matrix comparison: GS gives 12 atoms for both, while abTEM fails for (112) and repeats (211) 5\(\times \); (b,c) SAED patterns under GS, confirming that pure GS always produces a valid orthogonal cell. The difference map confirms that the surface geometries differ as expected for distinct Miller indices}{figure.caption.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}HCP Zn: preserving genuine differences}{6}{subsection.3.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces HCP Zn verification. Top: SAED patterns for (110) and (101) under GS, showing clearly different diffraction patterns. Bottom: quantitative data confirming that all zone axes tested yield orthogonal cells (off \(<10^{-15}\)), and that GS preserves genuine zone-axis differences.}}{7}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:zn}{{4}{7}{HCP Zn verification. Top: SAED patterns for (110) and (101) under GS, showing clearly different diffraction patterns. Bottom: quantitative data confirming that all zone axes tested yield orthogonal cells (off \(<10^{-15}\)), and that GS preserves genuine zone-axis differences}{figure.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Recommendation}{7}{subsection.3.5}\protected@file@percent }
-\bibcite{kirkland2010}{{1}{}{{}}{{}}}
-\bibcite{madsen2021}{{2}{}{{}}{{}}}
-\bibcite{ase2017}{{3}{}{{}}{{}}}
-\bibcite{jain2013}{{4}{}{{}}{{}}}
-\bibcite{strang2016}{{5}{}{{}}{{}}}
-\bibcite{spence1992}{{6}{}{{}}{{}}}
-\bibcite{loffler2017}{{7}{}{{}}{{}}}
+\newlabel{fig:atomic_models}{{1}{7}{Atom models for the FCC {112} family. Top row: abTEM's \texttt {orthogonalize\_cell}---(112) and (121) remain non-orthogonal (red backgrounds); (211) is orthogonalised with \(5\times \) repetition (60 atoms). Bottom: pure Gram--Schmidt---all three produce 12-atom orthogonal cells}{figure.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt  {orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times \) repeated cell. Bottom: pure Gram--Schmidt---all three produce valid SAED patterns (12-atom cells).}}{8}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:orientation}{{2}{8}{Orientation dependence of the integer-\(n\) search for the FCC {112} family. Top: abTEM's \texttt {orthogonalize\_cell}---(112) and (121) fail (early-exit bug), while (211) succeeds with a \(5\times \) repeated cell. Bottom: pure Gram--Schmidt---all three produce valid SAED patterns (12-atom cells)}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FCC Al: validation of pure Gram--Schmidt}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:al}{{3.3}{8}{FCC Al: validation of pure Gram--Schmidt}{subsection.3.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces FCC Al (110): \(v_{2x}/v_{1x} = 0\) (integer). All methods produce identical 12-atom cells.}}{9}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:al_110}{{3}{9}{FCC Al (110): \(v_{2x}/v_{1x} = 0\) (integer). All methods produce identical 12-atom cells}{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces FCC Al (101): \(v_{2x}/v_{1x} = 0\) (integer). Same as Fig.~\ref {fig:al_110}.}}{10}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:al_101}{{4}{10}{FCC Al (101): \(v_{2x}/v_{1x} = 0\) (integer). Same as Fig.~\ref {fig:al_110}}{figure.caption.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces MSE between SAED patterns for Al (110) and (101).}}{10}{table.caption.5}\protected@file@percent }
+\newlabel{tab:mse}{{1}{10}{MSE between SAED patterns for Al (110) and (101)}{table.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Atom model consistency for FCC Al slabs.}}{11}{table.caption.6}\protected@file@percent }
+\newlabel{tab:atom_consistency}{{2}{11}{Atom model consistency for FCC Al slabs}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces FCC Al (110) indexed SAED. (a) Detected spots (red circles); (b) spot distances. dx/dy = 1.400 agrees with \(\sqrt  2 \approx 1.414\) to within 1\%.}}{12}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:al_indexed}{{5}{12}{FCC Al (110) indexed SAED. (a) Detected spots (red circles); (b) spot distances. dx/dy = 1.400 agrees with \(\sqrt 2 \approx 1.414\) to within 1\%}{figure.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Detected diffraction spots for Al (110) SAED under GS.}}{12}{table.caption.8}\protected@file@percent }
+\newlabel{tab:spots}{{3}{12}{Detected diffraction spots for Al (110) SAED under GS}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}HCP Zn: validation of pure Gram--Schmidt limitations}{12}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:zn}{{3.4}{12}{HCP Zn: validation of pure Gram--Schmidt limitations}{subsection.3.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces HCP Zn atom models: abTEM vs the hybrid method. (a) abTEM (110)---6 atoms; (b) abTEM (101)---30 atoms; (c) hybrid (110); (d) hybrid (101).}}{13}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:zn_models}{{6}{13}{HCP Zn atom models: abTEM vs the hybrid method. (a) abTEM (110)---6 atoms; (b) abTEM (101)---30 atoms; (c) hybrid (110); (d) hybrid (101)}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces HCP Zn SAED: abTEM vs the hybrid method. (a) abTEM (110); (b) abTEM (101); (c) hybrid (110); (d) hybrid (101). MSE = 0 for both.}}{14}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:zn_saed}{{7}{14}{HCP Zn SAED: abTEM vs the hybrid method. (a) abTEM (110); (b) abTEM (101); (c) hybrid (110); (d) hybrid (101). MSE = 0 for both}{figure.caption.10}{}}
+\citation{pr291}
+\citation{pr345}
+\citation{lobato2015}
+\citation{barthel2018}
+\citation{ophus2019}
+\citation{pr282}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Atom model consistency for HCP Zn slabs.}}{15}{table.caption.11}\protected@file@percent }
+\newlabel{tab:zn}{{4}{15}{Atom model consistency for HCP Zn slabs}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Recommendation}{15}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:rec}{{3.5}{15}{Recommendation}{subsection.3.5}{}}
+\citation{pr291}
+\citation{pr345}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusion}{16}{section.4}\protected@file@percent }
+\newlabel{sec:conc}{{4}{16}{Conclusion}{section.4}{}}
+\bibcite{madsen2021}{{1}{}{{}}{{}}}
+\bibcite{ase2017}{{2}{}{{}}{{}}}
+\bibcite{kirkland2010}{{3}{}{{}}{{}}}
+\bibcite{strang2016}{{4}{}{{}}{{}}}
+\bibcite{pr291}{{5}{}{{}}{{}}}
+\bibcite{jain2013}{{6}{}{{}}{{}}}
+\bibcite{pr345}{{7}{}{{}}{{}}}
+\bibcite{lobato2015}{{8}{}{{}}{{}}}
+\bibcite{barthel2018}{{9}{}{{}}{{}}}
+\bibcite{ophus2019}{{10}{}{{}}{{}}}
+\bibcite{pr282}{{11}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusion}{8}{section.4}\protected@file@percent }
-\gdef \@abspage@last{8}
+\gdef \@abspage@last{18}

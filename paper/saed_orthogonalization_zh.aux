@@ -1,0 +1,86 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{madsen2021}
+\citation{ase2017}
+\citation{kirkland2010}
+\HyPL@Entry{0<</S/D>>}
+\citation{strang2016}
+\citation{pr291}
+\@writefile{toc}{\contentsline {section}{\numberline {1}引言}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{引言}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}方法}{3}{section.2}\protected@file@percent }
+\newlabel{sec:methods}{{2}{3}{方法}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}abTEM v1.0.9 及更早版本中的 early-exit 缺陷}{3}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:bug}{{2.1}{3}{abTEM v1.0.9 及更早版本中的 early-exit 缺陷}{subsection.2.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces abTEM 1.0.9 中 \texttt  {Potential.get\_transformed\_atoms()} 的代码路径}}{3}{lstlisting.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces BaseSlicedAtoms 的正交晶胞检查}}{3}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}early-exit 缺陷的根因}{4}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:root-cause}{{2.2}{4}{early-exit 缺陷的根因}{subsection.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}纯 Gram--Schmidt 正交化}{4}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:gs}{{2.3}{4}{纯 Gram--Schmidt 正交化}{subsection.2.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces 纯 Gram--Schmidt 正交化实现}}{5}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}纯 GS 的局限性}{5}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:gs-limit}{{2.4}{5}{纯 GS 的局限性}{subsection.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}混合方法 \texttt  {orthogonalize\_gs}}{5}{subsection.2.5}\protected@file@percent }
+\newlabel{sec:hybrid}{{2.5}{5}{混合方法 \texttt {orthogonalize\_gs}}{subsection.2.5}{}}
+\citation{jain2013}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}模拟细节}{6}{subsection.2.6}\protected@file@percent }
+\newlabel{sec:sim}{{2.6}{6}{模拟细节}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}结果与讨论}{6}{section.3}\protected@file@percent }
+\newlabel{sec:results}{{3}{6}{结果与讨论}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}early-exit 缺陷}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:bug-demo}{{3.1}{6}{early-exit 缺陷}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}整数 \(n\) 搜索的取向依赖性}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:orientation}{{3.2}{6}{整数 \(n\) 搜索的取向依赖性}{subsection.3.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces FCC {112} 族的原子模型。上排：abTEM 的 \texttt  {orthogonalize\_cell}——(112) 与 (121) 保持非正交（红色背景）；(211) 以 \(5\times \) 重复完成正交化（60 原子）。下排：纯 Gram--Schmidt——三者均产生 12 原子正交晶胞。}}{7}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:atomic_models}{{1}{7}{FCC {112} 族的原子模型。上排：abTEM 的 \texttt {orthogonalize\_cell}——(112) 与 (121) 保持非正交（红色背景）；(211) 以 \(5\times \) 重复完成正交化（60 原子）。下排：纯 Gram--Schmidt——三者均产生 12 原子正交晶胞。}{figure.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces FCC {112} 族上整数 \(n\) 搜索的取向依赖性。上排：abTEM 的 \texttt  {orthogonalize\_cell}——(112) 与 (121) 失败（early-exit 缺陷），(211) 以 \(5\times \) 重复晶胞成功。下排：纯 Gram--Schmidt——三者均产生有效 SAED 图样（12 原子晶胞）。}}{8}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:orientation}{{2}{8}{FCC {112} 族上整数 \(n\) 搜索的取向依赖性。上排：abTEM 的 \texttt {orthogonalize\_cell}——(112) 与 (121) 失败（early-exit 缺陷），(211) 以 \(5\times \) 重复晶胞成功。下排：纯 Gram--Schmidt——三者均产生有效 SAED 图样（12 原子晶胞）。}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FCC Al：对纯 Gram--Schmidt 有效性的验证}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:al}{{3.3}{8}{FCC Al：对纯 Gram--Schmidt 有效性的验证}{subsection.3.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces FCC Al (110)：\(v_{2x}/v_{1x} = 0\)（整数）。所有方法均产生相同的 12 原子晶胞。}}{9}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:al_110}{{3}{9}{FCC Al (110)：\(v_{2x}/v_{1x} = 0\)（整数）。所有方法均产生相同的 12 原子晶胞。}{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces FCC Al (101)：\(v_{2x}/v_{1x} = 0\)（整数）。与图~\ref {fig:al_110} 相同。}}{9}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:al_101}{{4}{9}{FCC Al (101)：\(v_{2x}/v_{1x} = 0\)（整数）。与图~\ref {fig:al_110} 相同。}{figure.caption.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Al (110) 与 (101) 的 SAED 图样间 MSE。}}{10}{table.caption.5}\protected@file@percent }
+\newlabel{tab:mse}{{1}{10}{Al (110) 与 (101) 的 SAED 图样间 MSE。}{table.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces FCC Al 板层的原子模型一致性。}}{11}{table.caption.6}\protected@file@percent }
+\newlabel{tab:atom_consistency}{{2}{11}{FCC Al 板层的原子模型一致性。}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces FCC Al (110) 指标化 SAED。(a) 检测到的衍射斑（红圈）；(b) 斑点间距。dx/dy = 1.400，与 \(\sqrt  2 \approx 1.414\) 在 1\% 内吻合。}}{11}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:al_indexed}{{5}{11}{FCC Al (110) 指标化 SAED。(a) 检测到的衍射斑（红圈）；(b) 斑点间距。dx/dy = 1.400，与 \(\sqrt 2 \approx 1.414\) 在 1\% 内吻合。}{figure.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces GS 下 Al (110) SAED 的检测衍射斑。}}{12}{table.caption.8}\protected@file@percent }
+\newlabel{tab:spots}{{3}{12}{GS 下 Al (110) SAED 的检测衍射斑。}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}HCP Zn：对纯 Gram--Schmidt 局限性的验证}{12}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:zn}{{3.4}{12}{HCP Zn：对纯 Gram--Schmidt 局限性的验证}{subsection.3.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces HCP Zn 原子模型：abTEM 与混合方法对照。(a) abTEM (110)——6 原子；(b) abTEM (101)——30 原子；(c) 混合 (110)；(d) 混合 (101)。}}{13}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:zn_models}{{6}{13}{HCP Zn 原子模型：abTEM 与混合方法对照。(a) abTEM (110)——6 原子；(b) abTEM (101)——30 原子；(c) 混合 (110)；(d) 混合 (101)。}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces HCP Zn SAED：abTEM 与混合方法对照。(a) abTEM (110)；(b) abTEM (101)；(c) 混合 (110)；(d) 混合 (101)。两者 MSE = 0。}}{14}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:zn_saed}{{7}{14}{HCP Zn SAED：abTEM 与混合方法对照。(a) abTEM (110)；(b) abTEM (101)；(c) 混合 (110)；(d) 混合 (101)。两者 MSE = 0。}{figure.caption.10}{}}
+\citation{pr291}
+\citation{pr345}
+\citation{lobato2015}
+\citation{barthel2018}
+\citation{ophus2019}
+\citation{pr282}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces HCP Zn 板层的原子模型一致性。}}{15}{table.caption.11}\protected@file@percent }
+\newlabel{tab:zn}{{4}{15}{HCP Zn 板层的原子模型一致性。}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}建议}{15}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:rec}{{3.5}{15}{建议}{subsection.3.5}{}}
+\citation{pr291}
+\citation{pr345}
+\@writefile{toc}{\contentsline {section}{\numberline {4}结论}{16}{section.4}\protected@file@percent }
+\newlabel{sec:conc}{{4}{16}{结论}{section.4}{}}
+\bibcite{madsen2021}{1}
+\bibcite{ase2017}{2}
+\bibcite{kirkland2010}{3}
+\bibcite{strang2016}{4}
+\bibcite{pr291}{5}
+\bibcite{jain2013}{6}
+\bibcite{pr345}{7}
+\bibcite{lobato2015}{8}
+\bibcite{barthel2018}{9}
+\bibcite{ophus2019}{10}
+\bibcite{pr282}{11}
+\gdef \@abspage@last{18}

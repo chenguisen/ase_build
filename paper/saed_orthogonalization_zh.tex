@@ -1,0 +1,419 @@
+% 中文版本 —— 对应英文原稿 saed_orthogonalization.tex（已同步最新修订）
+% 编译方式：xelatex saed_orthogonalization_zh.tex（连续编译两次以解析交叉引用）
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\definecolor{codebg}{gray}{0.95}
+\definecolor{codeframe}{gray}{0.85}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    xleftmargin=2em,
+    framexleftmargin=2em,
+}
+
+\setlength{\emergencystretch}{6em}
+
+\title{abTEM 多层法模拟中取向依赖的晶胞\\正交化失败及其混合整数搜索与\\Gram--Schmidt 解决策略}
+
+\author{%
+J. Yan\textsuperscript{1}\quad
+Y.T. He\textsuperscript{2,3}\quad
+G.S. Chen\textsuperscript{4}\\[0.8em]
+\small\textsuperscript{1}湖南工学院智能制造与机械工程学院，湖南衡阳 421000\\
+\small\textsuperscript{2}海南大学精密仪器高等研究中心\\
+\small 热带海洋工程材料与材料评价国家重点实验室（D-II），海南海口 570228\\
+\small\textsuperscript{3}海南省皮米电子显微学重点实验室，海南海口 570228\\
+\small\textsuperscript{4}北京科学智能研究院，北京 100080%
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}\small
+说明：本文为英文原稿（\texttt{saed\_orthogonalization.tex}）的中文版本；图表、代码与参考文献均与英文版一致。作者分属：\textsuperscript{1}~J.~Yan，\textsuperscript{2,3}~Y.T.~He（共同通讯作者），\textsuperscript{4}~G.S.~Chen（通讯作者，chen1996@hnu.edu.cn）。
+\end{center}
+
+\begin{abstract}
+abTEM 的多层法模拟要求晶胞必须正交。其默认函数 \texttt{orthogonalize\_cell} 采用整数 \(n\) 搜索，但在 v1.0.9 及更早版本中，当晶胞对角线恰好与势场盒（potential box）尺寸相等时，early-exit（提前退出）缺陷会导致模拟完全失败——例如 FCC Al 的 (112) 与 (121) 晶带轴。纯 Gram--Schmidt（GS）正交化总能产生数学上严格正交的晶胞，但仅当面内晶格矢量 \(x\) 分量之比 \(v_{2x}/v_{1x}\) 为整数时才是合法的晶格变换；否则它将改变晶体的表示。本文提出一种混合策略——\texttt{orthogonalize\_gs}：默认执行整数 \(n\) 搜索，失败时回退到纯 GS。该策略保证任意晶带轴都能获得有效正交晶胞并成功完成多层法模拟。以 SAED 作为代表性验证手段，在两种晶体体系（FCC Al 与 HCP Zn）的十个晶带轴上测试，混合方法恢复了所有此前失败的晶带轴，所得 SAED 图样与正常工作的整数 \(n\) 路径无法区分（MSE \(<5\times10^{-4}\)）。由本分析推动的回退方案已被上游合并，并随 abTEM v1.0.10 发布。
+\end{abstract}
+
+\noindent\textbf{关键词：}abTEM；SAED 模拟；Gram--Schmidt 正交化；板层正交化；ASE
+
+\section{引言}
+\label{sec:intro}
+abTEM 的多层法模拟~\cite{madsen2021}——包括 SAED、CBED 与 HRTEM——要求正交晶胞。标准流程先用 \texttt{ase.build.surface()}~\cite{ase2017} 构建板层（slab），再通过 \texttt{abtem.orthogonalize\_cell()} 对面内晶格矢量进行正交化。本文以 SAED~\cite{kirkland2010} 作为代表性模拟手段。存在两种本质不同、各有取舍的正交化策略。
+
+\textbf{整数 \(n\) 搜索}（abTEM 默认）：寻找整数 \(n\)，使 \(\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1\) 垂直于 \(\mathbf{v}_1\)。由于 \(n\) 为整数，该操作等价于沿 \(\mathbf{v}_1\) 方向重复板层 \(n\) 次并施加小应变修正。原子周期性得以保持——新晶胞中的晶体结构与原始板层一致——但结果依赖于 \texttt{ase.build.surface()} 对 \(\mathbf{v}_1\) 与 \(\mathbf{v}_2\) 的赋值方式，因此对 Miller 指数的选择敏感。
+
+\textbf{纯 Gram--Schmidt（GS）正交化}~\cite{strang2016}：通过下式将 \(\mathbf{v}_2\) 投影至与 \(\mathbf{v}_1\) 垂直：
+\[
+\mathbf{v}_2' = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{v}_1}{\mathbf{v}_1 \cdot \mathbf{v}_1}\,\mathbf{v}_1.
+\]
+该方法对任意板层几何都能一步产生严格正交的晶胞，无需迭代、阈值或整数约束。然而，当比值 \(v_{2x}/v_{1x}\) 非整数时，GS 投影对应于非整数重复，改变了周期晶胞的形状却没有相应调整原子位置。通过周期性边界条件将原子折叠进新晶胞后，所得构型不再复现原晶体。
+
+我们指出当前整数 \(n\) 搜索的两个问题。其一，搜索具有取向依赖性：等价的 Miller 指数可能被 \texttt{ase.build.surface()} 赋予不同的晶格矢量顺序，导致不同的正交化结果，这是计算 SAED 工作流的可复现性隐患。其二，\texttt{Potential.get\_transformed\_atoms()} 中的 early-exit 缺陷会在晶胞对角线恰好等于势场盒尺寸时完全跳过正交化，引发硬性 \texttt{RuntimeError}。
+
+我们提出混合策略——\texttt{orthogonalize\_gs}：默认执行整数 \(n\) 搜索，仅在其失败时（early-exit 缺陷或不可恢复的晶胞几何）回退到纯 GS。该策略保证每个晶带轴都能获得有效正交晶胞，同时在整数搜索成功的场合保持正确的原子周期性。由本分析推动的回退方案已被 abTEM 维护者审查并合并（PR \#291~\cite{pr291}）。
+
+\section{方法}
+\label{sec:methods}
+\subsection{abTEM v1.0.9 及更早版本中的 early-exit 缺陷}
+\label{sec:bug}
+abTEM 的 \texttt{Potential.get\_transformed\_atoms()} 通过以下逻辑决定是否调用 \texttt{orthogonalize\_cell}：
+\begin{lstlisting}[language=Python, caption=abTEM 1.0.9 中 \texttt{Potential.get\_transformed\_atoms()} 的代码路径]
+def get_transformed_atoms(self):
+    atoms = self.frozen_phonons.atoms
+    if is_cell_orthogonal(atoms.cell) and self.plane != "xy":
+        atoms = rotate_atoms_to_plane(atoms, self.plane)
+    elif tuple(np.diag(atoms.cell)) != self.box:
+        if self.periodic:
+            atoms = orthogonalize_cell(atoms, box=self.box,
+                plane=self.plane, origin=self.origin,
+                return_transform=False, allow_transform=True)
+            return atoms
+    return atoms  # EARLY EXIT: non-orthogonal cell returned
+\end{lstlisting}
+关键缺陷路径在以下两个条件同时满足时被触发：
+\begin{enumerate}
+    \item \texttt{is\_cell\_orthogonal(atoms.cell)} 返回 \texttt{False}（非对角分量超过默认容差 \(10^{-12}\)），且
+    \item \texttt{tuple(np.diag(atoms.cell)) == self.box} 求值为 \texttt{True}——晶胞对角线恰好与势场盒尺寸相等。
+\end{enumerate}
+此时 \texttt{elif} 分支被整体跳过，函数直接落在 \texttt{return atoms} 上，返回未经处理的非正交晶胞。随后 \texttt{BaseSlicedAtoms.\_\_init\_\_()} 以容差 \(10^{-12}\) 调用 \texttt{is\_cell\_orthogonal(atoms)} 并抛出：
+\begin{lstlisting}[language=Python, caption=BaseSlicedAtoms 的正交晶胞检查]
+def __init__(self, atoms, slice_thickness):
+    if not is_cell_orthogonal(atoms):
+        raise RuntimeError("atoms must have an orthogonal cell")
+\end{lstlisting}
+
+\subsection{early-exit 缺陷的根因}
+\label{sec:root-cause}
+early-exit 缺陷在 \texttt{diag(cell) == box} 但 \texttt{self.box} 并不简单等于输入晶胞对角线时被触发。在 \texttt{Potential.\_\_init\_\_()} 期间，abTEM 会预先计算正交化重构网格的期望尺寸并保存为 \texttt{self.box}。对于非正交晶胞，该预计算内部会调用整数 \(n\) 搜索以确定最佳晶胞重复，\texttt{self.box} 被设为所得正交晶胞的范围。
+
+因此该行为依赖于晶带轴：
+\begin{itemize}
+    \item 对 FCC Al (112)，\(v_{2x}/v_{1x} = -5.7119 / 5.7119 = -1.0\)。整数 \(n\) 搜索找到最优重复 \(n = 1\)。由于所得正交晶胞的对角线与原始板层相同（\(n = 1\) 仅改变 \(\mathbf{v}_2\) 的 \(x\) 分量，不改变 \(y\) 分量），\texttt{self.box} 与 \texttt{diag(cell)} 完全一致。\texttt{elif} 条件为 \texttt{False}，正交化被跳过，未改变的非正交晶胞在下游触发 \texttt{RuntimeError}。
+    \item 对 FCC Al (121)，同样的几何关系成立（\(v_{2x}/v_{1x} = 1.0\)），触发相同的提前退出。
+    \item 对 FCC Al (211)，\(v_{2x}/v_{1x} = 3.6125 / 9.0313 = 0.4\)。最优整数重复为 \(n = 5\)，正交化后晶胞的 \(y\) 范围是原始对角线的 5 倍。因此 \texttt{self.box} 与 \texttt{diag(cell)} 不同（\texttt{box[1] = 5 \(\cdot\) cell[1,1]}），\texttt{elif} 求值为 \texttt{True}，\texttt{orthogonalize\_cell} 被正确调用。
+\end{itemize}
+因此 early-exit 缺陷并非随机失效——它是 \texttt{diag(cell) != box} 判断与 abTEM 内部盒子尺寸计算相互作用的确定性结果。最优整数重复不改变晶胞对角线的晶带轴被系统性阻塞，而需要不同重复数的晶带轴则正常工作。这进一步加剧了取向依赖问题：同一晶体学等同族的 Miller 指数因 \texttt{ase.build.surface()} 的晶格矢量赋值不同而落入不同的代码路径。
+
+\subsection{纯 Gram--Schmidt 正交化}
+\label{sec:gs}
+所提出的修复以 Gram--Schmidt 正交化替代整数 \(n\) 搜索：
+\[
+\mathbf{v}_2' = \mathbf{v}_2 - \frac{\langle\mathbf{v}_2,\mathbf{v}_1\rangle}{\langle\mathbf{v}_1,\mathbf{v}_1\rangle}\,\mathbf{v}_1,
+\]
+一步即得严格正交的矢量对——无迭代、无应变阈值、无容差依赖。关键在于，实现中\textbf{不得}再次委托 \texttt{abtem.orthogonalize\_cell}，从而在构造上避开 early-exit 缺陷：
+\begin{lstlisting}[language=Python, caption=纯 Gram--Schmidt 正交化实现]
+import numpy as np
+from ase import Atoms
+cell = np.array(slab.cell, dtype=float)
+v1, v2, v3 = cell[0], cell[1], cell[2]
+v2_new = v2 - np.dot(v2, v1) / np.dot(v1, v1) * v1
+result = Atoms(symbols=slab.get_chemical_symbols(),
+    positions=slab.get_positions().copy(),
+    cell=[v1, v2_new, v3], pbc=slab.pbc)
+result.wrap()
+\end{lstlisting}
+对本身已正交的晶胞（非对角项为 0），GS 为恒等操作：\(\mathbf{v}_2 \cdot \mathbf{v}_1 = 0 \implies \mathbf{v}_2' = \mathbf{v}_2\)。该方法不引入任何虚假形变。
+
+\subsection{纯 GS 的局限性}
+\label{sec:gs-limit}
+纯 GS 虽总能产生数学上正交的晶胞，但仅当 \(v_{2x}/v_{1x}\) 为整数时该投影才等价于整数倍晶胞重复。关键量是面内晶格矢量 \(x\) 分量之比 \(v_{2x}/v_{1x}\)。当该比值为整数时，GS 与整数 \(n\) 重复等价：
+\[
+\mathbf{v}_2' = \mathbf{v}_2 + n\mathbf{v}_1, \qquad n = -\frac{v_{2x}}{v_{1x}},
+\]
+且晶体结构在同一晶胞中得以保持。当比值非整数时，分数投影无法表示为任何整数重复：将原子折叠进新晶胞后，周期构型不再对应原晶体。总体密度与成分虽保持不变，但晶格的平移周期性遭到破坏。
+
+例如，FCC Al (112) 的 \(v_{2x}/v_{1x} = -1.0\)，GS 等价于单次整数重复并保持结构；FCC Al (211) 的 \(v_{2x}/v_{1x} = 0.4\)，GS 晶胞不是晶体的晶格胞（图~\ref{fig:atomic_models}）。这促使我们采用混合策略：整数 \(n\) 搜索可行时优先使用，仅在 GS 为合法晶格变换的场合才使用 GS。
+
+\subsection{混合方法 \texttt{orthogonalize\_gs}}
+\label{sec:hybrid}
+我们推荐的方法 \texttt{orthogonalize\_gs} 组合两种策略：
+\begin{enumerate}
+    \item 优先尝试 \texttt{abtem.orthogonalize\_cell}（整数 \(n\) 搜索 + 应变）。
+    \item 若成功且晶胞发生变化（非提前退出），返回其结果。
+    \item 若失败（early-exit 缺陷、\texttt{RuntimeError} 或晶胞未改变），回退到纯 GS。
+\end{enumerate}
+该混合策略确保：(i) 整数 \(n\) 搜索可用时总是优先使用，保持正确的原子周期性；(ii) GS 补救整数搜索无法处理的晶带轴；(iii) 无论 Miller 指数如何，每个输入板层都能得到有效正交晶胞。
+
+\subsection{模拟细节}
+\label{sec:sim}
+体相晶体取自 Materials Project~\cite{jain2013}：FCC Al（mp-134）与 HCP Zn（mp-79）。板层通过 \texttt{ase.build.surface(bulk, hkl, layers=3, periodic=True)} 构建。SAED 模拟（此处作为代表性多层法技术）使用 abTEM 1.0.9（最后一个存在 early-exit 缺陷的版本）在 300~keV 下完成，采用 \(4\times4\times10\) 超胞、0.05~\AA{} 采样、2.0~\AA{} 切片厚度与 \(512\times512\) 像素输出。后处理采用标准流程：高斯模糊（\(\sigma=4.0\)）、幂变换（0.4）、背景叠加（0.02）与高斯噪声（0.015）。衍射斑检测采用 15 像素最大值滤波、0.05 阈值与 15 像素中心排除半径。
+
+\section{结果与讨论}
+\label{sec:results}
+\subsection{early-exit 缺陷}
+\label{sec:bug-demo}
+对原始 (112) 板层的直接验证确认了第~\ref{sec:bug} 节所述的提前退出路径：
+\begin{verbatim}
+    Raw cell off-diag: 22.8476   (before *4 supercell: 5.71)
+    After orthogonalize_cell:     22.8476   (unchanged!)
+    Cell changed?                 False
+    Cell orthogonal?              False
+\end{verbatim}
+\texttt{Potential.get\_transformed\_atoms()} 原样返回了该晶胞。随后 \texttt{BaseSlicedAtoms} 的检查抛出 \texttt{RuntimeError}。对 (211)（非对角 3.61~\AA），\texttt{elif} 条件求值为 \texttt{True}——对角线与 \texttt{self.box} 不相等——正交化正常进行，模拟成功，但晶胞被重复 \(5\times\)，原子数从 12 膨胀至 60。
+
+\subsection{整数 \(n\) 搜索的取向依赖性}
+\label{sec:orientation}
+图~\ref{fig:atomic_models} 比较了三个等价 {112} 晶带轴在 abTEM 原生 \texttt{orthogonalize\_cell} 与纯 GS 下的超胞几何。abTEM 下 (112) 与 (121) 保持非正交（非对角 5.71~\AA，红色背景），(211) 经 \(5\times\) 重复完成正交化（60 原子）。整数 \(n\) 搜索产生不同结果，是因为 \texttt{ase.build.surface()} 为每个 Miller 指数赋予了不同的晶格矢量顺序。
+
+纯 GS 对三个晶带轴均产生 12 原子正交晶胞，但对 (211) 其晶胞几何与正确的 abTEM 结果不同。GS 晶胞 \(b = 4.42\)~\AA{}（12 原子），而 abTEM 结果为 \(b = 22.12\)~\AA{}（60 原子，\(5\times\)）。该差异的根源是 (211) 的 \(v_{2x}/v_{1x} = 0.4\) 非整数：GS 以分数投影移除 \(x\) 分量，不对应任何整数晶胞重复，从而从根本上改变原子结构：正确的周期性丧失，折叠后的原子模型不再代表正确的晶体几何，由此模拟得到的 SAED 图样随之失真。对 (112) 与 (121)，\(v_{2x}/v_{1x} = \pm 1.0\) 为精确整数，GS 与整数重复等价，结构得以保持。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/fig_1_atomic_model.png}
+\caption{FCC {112} 族的原子模型。上排：abTEM 的 \texttt{orthogonalize\_cell}——(112) 与 (121) 保持非正交（红色背景）；(211) 以 \(5\times\) 重复完成正交化（60 原子）。下排：纯 Gram--Schmidt——三者均产生 12 原子正交晶胞。}
+\label{fig:atomic_models}
+\end{figure}
+
+图~\ref{fig:orientation} 给出对应的 SAED 图样。abTEM 下 (112) 与 (121) 以 \texttt{RuntimeError} 失败，(211) 成功；纯 Gram--Schmidt 下三者均产生有效 SAED 模拟，尽管 (211) 的晶胞形状与 abTEM 不同（图 1）。比值 \(v_{2x}/v_{1x}\) 对 (112) 与 (121) 为 \(-1.0\)，对 (211) 为 0.4。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/fig_2_orientation_dependence.png}
+\caption{FCC {112} 族上整数 \(n\) 搜索的取向依赖性。上排：abTEM 的 \texttt{orthogonalize\_cell}——(112) 与 (121) 失败（early-exit 缺陷），(211) 以 \(5\times\) 重复晶胞成功。下排：纯 Gram--Schmidt——三者均产生有效 SAED 图样（12 原子晶胞）。}
+\label{fig:orientation}
+\end{figure}
+
+一种直接修复（将 \texttt{diag(cell) == box} 判断替换为 \texttt{is\_cell\_orthogonal} 测试）可恢复 (112) 与 (121) 的正交化（补充材料图 S1、S2）。但修复后原子数仍具取向依赖性：(112) 为 12、(121) 为 10、(211) 为 60。这一残余不一致正是第~\ref{sec:hybrid} 节所述混合 \texttt{orthogonalize\_gs} 方法的动机。
+
+\subsection{FCC Al：对纯 Gram--Schmidt 有效性的验证}
+\label{sec:al}
+
+为刻画纯 GS 产生正确正交晶胞的条件，我们测试了覆盖整数与非整数 \(v_{2x}/v_{1x}\) 的四个 FCC Al 晶带轴。
+
+\emph{整数情形 \(v_{2x}/v_{1x} = 0\)。} FCC Al (110) 与 (101) 对称等价且天然正交。因 \(v_{2x}/v_{1x} = 0\) 为整数，纯 GS 为恒等操作，结果与 abTEM 的整数 \(n\) 搜索一致（图~\ref{fig:al_110}、图~\ref{fig:al_101}）。表~\ref{tab:mse} 给出的 MSE 可忽略，为 \(5.7\times10^{-5}\)。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/fig_3_al_110.png}
+\caption{FCC Al (110)：\(v_{2x}/v_{1x} = 0\)（整数）。所有方法均产生相同的 12 原子晶胞。}
+\label{fig:al_110}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../results/fig_4_al_101.png}
+\caption{FCC Al (101)：\(v_{2x}/v_{1x} = 0\)（整数）。与图~\ref{fig:al_110} 相同。}
+\label{fig:al_101}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Al (110) 与 (101) 的 SAED 图样间 MSE。}
+\label{tab:mse}
+\begin{tabular}{lcc}
+\toprule
+比较 & MSE & 最大像素差 \\
+\midrule
+原始 vs GS   & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
+GS vs abTEM & \(5.74\times10^{-5}\) & \(6.26\times10^{-2}\) \\
+原始 vs abTEM & 0.0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{整数情形 \(v_{2x}/v_{1x} = -1.0\)。} FCC Al (112) 的 \(v_{2x}/v_{1x} = -1.0\)。因 \(-1\) 为整数，纯 GS 等价于沿 \(\mathbf{v}_1\) 的单次晶胞重复，保持原子周期性。GS 结果（12 原子）与正确的 abTEM 结果一致（图~\ref{fig:atomic_models}、图~\ref{fig:orientation}）。相比之下，abTEM 原生 \texttt{orthogonalize\_cell} 因 early-exit 缺陷在该晶带轴失败，体现了 GS 作为回退方案的实际价值。
+
+\emph{非整数情形 \(v_{2x}/v_{1x} = 0.4\)。} FCC Al (211) 的 \(v_{2x}/v_{1x} = 0.4\)。因 0.4 非整数，纯 GS 的分数投影破坏原子周期性（图~\ref{fig:atomic_models}）：GS 晶胞 \(b = 4.42\)~\AA{}（12 原子），而正确的 abTEM 结果为 \(b = 22.12\)~\AA{}（60 原子，\(5\times\) 重复）。折叠后原子模型不再代表正确的晶体几何，SAED 图样偏离（MSE \(=6.7\times10^{-4}\)，整数情形为 \(5.7\times10^{-5}\)）。这证实纯 GS 仅在 \(v_{2x}/v_{1x}\) 为整数时正确，构成混合方法的动机。
+
+表~\ref{tab:atom_consistency} 汇总了板层几何。混合方法对所有情形给出正交晶胞：在 abTEM 失败的场合使用纯 GS，在 abTEM 成功的场合采用其结果。
+
+\begin{table}[H]
+\centering
+\caption{FCC Al 板层的原子模型一致性。}
+\label{tab:atom_consistency}
+\begin{tabular}{lccccc}
+\toprule
+晶带轴 & 方法 & 原子数 & 非对角 (\AA) & 正交？ \\
+\midrule
+\multirow{3}{*}{(110)} & 原始   & 12 & 0.00 & 是 \\
+                      & 混合 & 12 & \(<10^{-15}\) & 是 \\
+                      & abTEM & 12 & 0.00 & 是 \\
+\cmidrule{2-5}
+\multirow{3}{*}{(101)} & 原始   & 12 & 0.00 & 是 \\
+                      & 混合 & 12 & \(<10^{-15}\) & 是 \\
+                      & abTEM & 12 & 0.00 & 是 \\
+\cmidrule{2-5}
+\multirow{3}{*}{(112)} & 原始   & 12 & 5.71 & 否 \\
+                      & 混合 & 12 & \(<10^{-15}\) & 是 \\
+                      & abTEM & 12 & 5.71 & 否（报错） \\
+\cmidrule{2-5}
+\multirow{3}{*}{(211)} & 原始   & 12 & 3.61 & 否 \\
+                      & 混合 & 60 & \(<10^{-15}\) & 是 \\
+                      & abTEM & 60 & \(<10^{-15}\) & 是（5\(\times\)） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{衍射斑指标化验证。} 为确认 SAED 指标化，我们在 GS 下分析了 Al (110) 的衍射斑（图~\ref{fig:al_indexed}）。对 FCC [110] 晶带轴，\(d^*_{[001]} = 1/a\)、\(d^*_{[1\bar10]} = \sqrt{2}/a\)，理论比值 \(\sqrt{2} \approx 1.414\)。斑检测给出一级斑位于 \(\pm49\)~px 与 \(\pm35\)~px，实测比值 \(49/35 = 1.400\)，与理论在 1\% 内吻合。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/fig_5_al_indexed.png}
+\caption{FCC Al (110) 指标化 SAED。(a) 检测到的衍射斑（红圈）；(b) 斑点间距。dx/dy = 1.400，与 \(\sqrt2 \approx 1.414\) 在 1\% 内吻合。}
+\label{fig:al_indexed}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{GS 下 Al (110) SAED 的检测衍射斑。}
+\label{tab:spots}
+\begin{tabular}{clcc}
+\toprule
+斑点 & 坐标 \((dx, dy)\) & 距离 (px) & 强度 \\
+\midrule
+1 & (+49, +35) & 60 & 0.234 \\
+2 & (+49, \(-36\)) & 61 & 0.234 \\
+3 & (\(-50\), +35) & 61 & 0.234 \\
+4 & (\(-50\), \(-36\)) & 62 & 0.234 \\
+5 & (\(-1\), +70) & 70 & 0.208 \\
+6 & (\(-1\), \(-71\)) & 71 & 0.208 \\
+7 & (+99, 0) & 99 & 0.157 \\
+8 & (\(-100\), 0) & 100 & 0.157 \\
+9 & (+49, +105) & 116 & 0.135 \\
+10 & (\(-50\), +105) & 116 & 0.135 \\
+11 & (+49, \(-106\)) & 117 & 0.135 \\
+12 & (\(-50\), \(-106\)) & 117 & 0.135 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+等价的 (101) 晶带轴的斑点位置与 (110) 相差在 1~px 以内，证实对称等价方向的结果与取向无关。
+
+\subsection{HCP Zn：对纯 Gram--Schmidt 局限性的验证}
+\label{sec:zn}
+
+为验证 \(v_{2x}/v_{1x}\) 判据不限于 FCC Al，我们在 HCP Zn 上重复了上述分析。
+
+\emph{整数情形 \(v_{2x}/v_{1x} = 0\)。} Zn (110) 天然正交。纯 GS、混合方法与 abTEM 均产生相同的 6 原子晶胞与相同的 SAED 图样（MSE = 0；图~\ref{fig:zn_models}、图~\ref{fig:zn_saed}）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{../results/fig_6_zn_atomic.png}
+\caption{HCP Zn 原子模型：abTEM 与混合方法对照。(a) abTEM (110)——6 原子；(b) abTEM (101)——30 原子；(c) 混合 (110)；(d) 混合 (101)。}
+\label{fig:zn_models}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{../results/fig_7_zn_saed.png}
+\caption{HCP Zn SAED：abTEM 与混合方法对照。(a) abTEM (110)；(b) abTEM (101)；(c) 混合 (110)；(d) 混合 (101)。两者 MSE = 0。}
+\label{fig:zn_saed}
+\end{figure}
+
+\emph{abTEM 可正常工作的非整数情形 \(v_{2x}/v_{1x} = -0.11\)。} Zn (101) 的 \(v_{2x}/v_{1x} \approx -0.11\)，为非整数。此处 abTEM 的整数 \(n\) 搜索成功（30 原子晶胞），混合方法直接采用该结果（MSE = 0；图~\ref{fig:zn_saed}）。(110) 与 (101) 的 SAED 图样明显不同，反映六方晶系中不同的晶体学几何。
+
+\emph{证实 GS 失败的非整数情形 \(v_{2x}/v_{1x} = -0.36\)。} Zn (211) 提供了在非整数比下检验纯 GS 的直接案例。纯 GS 以分数投影移除 \(v_{2x}\)，产生 6 原子晶胞（\(b = 4.95\)~\AA），而正确结果（整数 \(n\) 搜索，\(n = 3\)）为 18 原子晶胞（\(b = 14.84\)~\AA）。两者 SAED 图样差异显著（MSE = \(1.8\times10^{-3}\)；补充材料图 S3），证实无论晶系如何，纯 GS 在 \(v_{2x}/v_{1x}\) 非整数时均失败。混合方法正确选择了 abTEM 的 18 原子结果。
+
+表~\ref{tab:zn} 汇总了所有测试过的 Zn 晶带轴的板层几何。
+
+\begin{table}[H]
+\centering
+\caption{HCP Zn 板层的原子模型一致性。}
+\label{tab:zn}
+\begin{tabular}{lcccc}
+\toprule
+晶带轴 & 方法 & 原子数 & 非对角 (\AA) & 正交？ \\
+\midrule
+\multirow{2}{*}{(110)} & 原始  & 6 & 0.00 & 是 \\
+                      & 混合   & 6 & \(<10^{-15}\) & 是 \\
+\cmidrule{2-5}
+\multirow{2}{*}{(101)} & 原始  & 6 & 0.62 & 否 \\
+                      & 混合   & 30 & \(<10^{-15}\) & 是 \\
+\cmidrule{2-5}
+\multirow{2}{*}{(001)} & 原始 & 6 & 1.31 & 否 \\
+                      & 混合  & 12 & \(<10^{-15}\) & 是 \\
+\cmidrule{2-5}
+\multirow{2}{*}{(100)} & 原始 & 6 & 0.00 & 是 \\
+                      & 混合  & 6 & \(<10^{-15}\) & 是 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{建议}
+\label{sec:rec}
+混合 \texttt{orthogonalize\_gs} 方法（第~\ref{sec:hybrid} 节）提供以下保证：
+\begin{enumerate}
+    \item \textbf{全覆盖}——每个晶带轴都能产生有效正交晶胞并成功完成 SAED 模拟，无论整数 \(n\) 搜索成功、晶胞膨胀还是完全失败。
+    \item \textbf{尽可能保持周期性}——优先尝试整数 \(n\) 搜索，只要板层几何允许就保留原始晶胞。
+    \item \textbf{补救失败晶带轴}——整数搜索失败时，GS 无需迭代或阈值检查即可给出正交晶胞。
+    \item \textbf{极小侵入性}——约 15 行 Python 代码，无额外依赖。
+\end{enumerate}
+我们建议将 \texttt{orthogonalize\_gs} 作为基于 abTEM 的多层法模拟工作流的默认板层制备策略。
+
+\emph{上游采纳。} 由本分析推动的回退方案已获 abTEM 维护者审查并合并（PR \#291~\cite{pr291}），包含于 abTEM v1.0.10 及后续版本；其后上游变更进一步加固了该回退，并修复了 \texttt{orthogonalize\_cell} 中一处相关的非确定性原子丢失问题（PR \#345~\cite{pr345}）。第~\ref{sec:gs-limit} 节建立的判据仍是这类回退方案的关键正确性条件：仅当面内比值为整数时投影才是合法的晶格变换，否则会改变晶体表示。类似的约束同样适用于其他在规则正交网格上离散样品的多层法实现（如 MULTEM~\cite{lobato2015}、Dr.~Probe~\cite{barthel2018}、PRISM~\cite{ophus2019}）。abTEM 开发者也在推进对非正交（斜）模拟网格的原生支持~\cite{pr282}；该支持将在未来版本中放宽正交晶胞要求，但本文所述策略可确保当前正交网格引擎下的正确板层制备。
+
+\section{结论}
+\label{sec:conc}
+我们证明了 abTEM 的整数 \(n\) 正交化存在 early-exit 缺陷（存在至 v1.0.9），当板层晶胞对角线与势场盒匹配时会导致模拟完全失败，影响 FCC Al (112)、(121) 等晶带轴；对触发正确代码路径的晶带轴，整数搜索还会产生膨胀晶胞（如 (211) 的 60 原子 vs.\ 12 原子）。
+
+我们的混合 \texttt{orthogonalize\_gs} 方法默认执行整数 \(n\) 搜索、失败时回退纯 GS，保证每个晶带轴都获得有效正交晶胞并成功完成 SAED 模拟——无论整数搜索成功、膨胀还是失败。等价晶带轴间原子数可能不同（如混合方法下 (112) 为 12 原子、(211) 为 60 原子），但这些差异反映的是同一无限晶体的不同晶胞表示，而非模拟衍射图样的不一致。在两种晶系（FCC Al、HCP Zn）十个晶带轴上的验证表明，混合方法总能给出非对角分量低于机器精度的正交晶胞，并保留非等价晶带轴间的真实晶体学差异。SAED 图样（此处作为代表性验证）与正常工作的整数 \(n\) 路径无法区分（MSE \(<5\times10^{-4}\)）。由本分析推动的回退方案已被上游合并并随 abTEM v1.0.10 发布，印证了本文所识别失效类别的实际意义。我们建议将 \texttt{orthogonalize\_gs} 作为基于 abTEM 的多层法工作流的默认板层制备策略。
+
+\section*{补充材料}
+随本文提供的补充材料（含详细的缺陷分析、修正代码与验证图 图 S1--S3）见单独的文档 \texttt{supplementary.pdf}。
+
+\section*{数据与代码可用性}
+所有代码与数据见 \texttt{https://github.com/chenguisen/ase\_build}。本文提出的 GS 回退方案已合并入 abTEM（PR \#291~\cite{pr291}）并自 v1.0.10 起包含于发布版本；相关的上游加固与原子丢失修复见 PR \#345~\cite{pr345}。
+
+\section*{利益冲突声明}
+作者声明，他们没有可能影响本文工作的已知经济利益冲突或个人关系。
+
+\section*{致谢}
+本工作得到国家自然科学基金（批准号 12304007）、海南省自然科学基金（批准号 524RC471）以及湖南省自然科学基金（批准号 2026JJ90060）的资助。
+
+\section*{CRediT 作者贡献声明}
+\textbf{J. Yan}：概念构思、调查研究、形式分析、初稿撰写、经费获取。\quad
+\textbf{Y.T. He}：监督指导、资源、经费获取、审稿与编辑。\quad
+\textbf{G.S. Chen}：方法学、调查研究、可视化、审稿与编辑。
+
+\section*{生成式 AI 与 AI 辅助技术在稿件准备过程中的使用声明}
+
+在本文准备过程中，作者使用 Deepseek 辅助进行代码开发（含分析与绘图脚本）、LaTeX 排版、翻译校对、文献检索与语言润色。使用该工具后，作者对内容进行了必要的审查与编辑，并对本文内容承担全部责任。
+
+\begin{thebibliography}{99}
+\bibitem{madsen2021}
+J. Madsen, T. Susi, The abTEM code: transmission electron microscopy from first principles, Open Research Europe 1 (2021) 13015. \href{https://doi.org/10.12688/openreseurope.13015.1}{10.12688/openreseurope.13015.1}
+\bibitem{ase2017}
+A. Hjorth Larsen, J.J. Mortensen, J. Blomqvist, I.E. Castelli, R. Christensen, et al., The atomic simulation environment---a Python library for working with atoms, J. Phys.: Condens. Matter 29 (2017) 273002. \href{https://doi.org/10.1088/1361-648X/aa68e0}{10.1088/1361-648X/aa68e0}
+\bibitem{kirkland2010}
+E.J. Kirkland, Advanced Computing in Electron Microscopy, 2nd ed., Springer, New York, 2010.
+\bibitem{strang2016}
+G. Strang, Introduction to Linear Algebra, 5th ed., Wellesley-Cambridge Press, 2016.
+\bibitem{pr291}
+G.S. Chen, Add Gram--Schmidt fallback to orthogonalize\_cell, abTEM pull request \#291, 2026. \url{https://github.com/abTEM/abTEM/pull/291} (accessed 16 September 2026).
+\bibitem{jain2013}
+A. Jain, S.P. Ong, G. Hautier, W. Chen, W.D. Richards, S. Dacek, et al., Commentary: The Materials Project: A materials genome approach to accelerating materials innovation, APL Mater. 1 (2013) 011002. \href{https://doi.org/10.1063/1.4812323}{10.1063/1.4812323}
+\bibitem{pr345}
+T. Susi, Fix nondeterministic atom loss in orthogonalize\_cell; harden the Gram--Schmidt fallback, abTEM pull request \#345, 2026. \url{https://github.com/abTEM/abTEM/pull/345} (accessed 16 September 2026).
+\bibitem{lobato2015}
+I. Lobato, D. Van Dyck, MULTEM: A new multislice program to perform accurate and fast electron diffraction and imaging simulations using Graphics Processing Units with CUDA, Ultramicroscopy 156 (2015) 9--17. \href{https://doi.org/10.1016/j.ultramic.2015.04.016}{10.1016/j.ultramic.2015.04.016}
+\bibitem{barthel2018}
+J. Barthel, Dr. Probe: A software for high-resolution STEM image simulation, Ultramicroscopy 193 (2018) 1--11. \href{https://doi.org/10.1016/j.ultramic.2018.06.003}{10.1016/j.ultramic.2018.06.003}
+\bibitem{ophus2019}
+C. Ophus, A fast image simulation algorithm for scanning transmission electron microscopy, Adv. Struct. Chem. Imaging 5 (2019) 13. \href{https://doi.org/10.1186/s40679-019-0067-z}{10.1186/s40679-019-0067-z}
+\bibitem{pr282}
+T. Susi, Non-orthogonal (skewed) simulation grids, abTEM pull request \#282 (draft), 2026. \url{https://github.com/abTEM/abTEM/pull/282} (accessed 16 September 2026).
+\end{thebibliography}
+
+\end{document}

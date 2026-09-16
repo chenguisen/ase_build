@@ -2,6 +2,9 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -39,7 +42,7 @@ This supplementary document provides a detailed analysis of the early-exit bug i
 
 \section{Bug location and root cause}
 
-The early-exit bug exists in two locations within abTEM 1.0.9:
+The early-exit bug exists in two locations within abTEM v1.0.9 (and earlier):
 
 \subsection{Bug location 1: \texttt{Potential.get\_transformed\_atoms()}}
 
@@ -139,6 +142,8 @@ def get_transformed_atoms(self):
     return atoms
 \end{lstlisting}
 
+\noindent\emph{Note.} An alternative implementation of this fix, which routes the early-exit case to a pure Gram--Schmidt fallback instead of proceeding with the integer-\(n\) search, has been reviewed and merged by the abTEM maintainers (PR \#291) and is included in abTEM v1.0.10 and later releases; a subsequent upstream change further hardened that fallback and fixed a related nondeterministic atom-loss path in \texttt{orthogonalize\_cell} (PR \#345). See the main text for the strategy recommended there.
+
 \section{Validation}
 
 \subsection{Atomic models (Supplementary Figure S1)}
@@ -161,6 +166,17 @@ Figure~S2 shows the SAED patterns corresponding to the atomic models in Fig.~S1.
 \includegraphics[width=0.95\textwidth]{../results/fig_S2_fix_saed.png}
 \caption{SAED patterns before and after the bug fix. Top row: (112) and (121) fail with \texttt{RuntimeError} (red labels); (211) simulates successfully. Bottom row: after the fix, all three zone axes produce valid SAED patterns, but the patterns are not identical due to the orientation-dependent atom counts.}
 \label{fig:S2}
+\end{figure}
+
+\subsection{GS limitation on HCP Zn (211) (Supplementary Figure S3)}
+
+Figure~S3 compares the atomic models for HCP Zn (211), where \(v_{2x}/v_{1x} = -0.36\) is non-integer. Pure Gram--Schmidt removes the \(x\)-component of \(\mathbf{v}_2\) by a fractional projection, producing a 6-atom cell, whereas the correct integer-\(n\) result (with \(n = 3\)) is an 18-atom cell. The corresponding SAED patterns differ (MSE = \(1.8\times10^{-3}\); main text), confirming that pure Gram--Schmidt is not a valid lattice transformation when the ratio is non-integer, independent of the crystal system.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../results/fig_S3_zn211_gs_limitation.png}
+\caption{HCP Zn (211) atomic models: (a) the integer-\(n\) result (18 atoms) and (b) pure Gram--Schmidt (6 atoms).}
+\label{fig:S3}
 \end{figure}
 
 \subsection{Summary of results}
