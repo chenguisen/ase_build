@@ -2,11 +2,8 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\emailauthor{heyutao@hainanu.edu.cn}{Y.T. He\corref {cor2}}
 \emailauthor{chen1996@hnu.edu.cn}{G.S. Chen\corref {cor1}}
-\Newlabel{1}{a}
-\Newlabel{2}{b}
-\Newlabel{3}{c}
-\Newlabel{4}{d}
 \Newlabel{cor1}{1}
 \Newlabel{cor2}{2}
 \citation{kirkland2010}
@@ -15,6 +12,10 @@
 \citation{abtemtutorial}
 \citation{barthel2018,drprobealn}
 \citation{pr282}
+\Newlabel{1}{a}
+\Newlabel{2}{b}
+\Newlabel{3}{c}
+\Newlabel{4}{d}
 \citation{abtemtutorial}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
@@ -23,15 +24,15 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Slab geometry and the meaning of a lattice transformation}{3}{subsection.2.1}\protected@file@percent }
 \newlabel{sec:geometry}{{2.1}{3}{Slab geometry and the meaning of a lattice transformation}{subsection.2.1}{}}
 \newlabel{eq:gauge}{{1}{3}{Slab geometry and the meaning of a lattice transformation}{equation.1}{}}
+\newlabel{eq:transform}{{2}{3}{Slab geometry and the meaning of a lattice transformation}{equation.2}{}}
 \citation{strang2016}
-\newlabel{eq:transform}{{2}{4}{Slab geometry and the meaning of a lattice transformation}{equation.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Gram--Schmidt is not a general fallback}{4}{subsection.2.2}\protected@file@percent }
 \newlabel{sec:gs}{{2.2}{4}{Gram--Schmidt is not a general fallback}{subsection.2.2}{}}
 \newlabel{eq:gs}{{3}{4}{Gram--Schmidt is not a general fallback}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}What abTEM's axis-aligned search does}{4}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:abtem}{{2.3}{4}{What abTEM's axis-aligned search does}{subsection.2.3}{}}
 \citation{pr291}
 \citation{pr345}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}What abTEM's axis-aligned search does}{5}{subsection.2.3}\protected@file@percent }
-\newlabel{sec:abtem}{{2.3}{5}{What abTEM's axis-aligned search does}{subsection.2.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Rotation-aware exact orthogonalization (RAEO)}{5}{subsection.2.4}\protected@file@percent }
 \newlabel{sec:raeo}{{2.4}{5}{Rotation-aware exact orthogonalization (RAEO)}{subsection.2.4}{}}
 \newlabel{eq:raeo-search}{{5}{5}{Rotation-aware exact orthogonalization (RAEO)}{equation.5}{}}
@@ -41,7 +42,7 @@
 \citation{ase2017}
 \citation{lobato2015}
 \citation{barthel2018}
-\citation{ophus2019}
+\citation{ophus2017}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Structural audit}{7}{subsection.2.6}\protected@file@percent }
 \newlabel{sec:audit}{{2.6}{7}{Structural audit}{subsection.2.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Raw SAED simulation and comparison}{8}{subsection.2.7}\protected@file@percent }
@@ -53,11 +54,11 @@
 \newlabel{sec:results}{{3}{9}{Results}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Outcome map of the 98-slab survey}{9}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:survey}{{3.1}{9}{Outcome map of the 98-slab survey}{subsection.3.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Survey counts. ``Non-orth.'' denotes a returned cell with a non-zero off-diagonal component; ``refused'' denotes a raised exception; ``strained'' denotes an orthogonal cell that is not an exact integer supercell. Each crystal has 49 slabs.}}{9}{table.caption.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Survey counts. ``Non-orth.'' denotes a returned cell with a non-zero off-diagonal component; ``refused'' denotes a raised exception; ``strained'' denotes an orthogonal cell that is not an exact integer supercell; ``loss'' denotes an orthogonal cell with too few atoms relative to its integer cut index. Each crystal has 49 slabs.}}{9}{table.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:survey}{{1}{9}{Survey counts. ``Non-orth.'' denotes a returned cell with a non-zero off-diagonal component; ``refused'' denotes a raised exception; ``strained'' denotes an orthogonal cell that is not an exact integer supercell. Each crystal has 49 slabs}{table.caption.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Outcome of orthogonalization on 98 low-index slabs (49 per crystal). Left: counts of exact integer cells, non-orthogonal returns, explicit refusals, and orthogonal cells obtained by strain. Right: atomic density relative to the parent crystal for the 22 Zn slabs that abTEM 1.0.9 returns orthogonal but non-exact; the dashed line is the parent density. The worst case is Zn (1,$-$2,2) at 0.833 of the parent density. RAEO is exact for all 98 slabs within $N\le 14$.}}{10}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:survey}{{1}{10}{Outcome of orthogonalization on 98 low-index slabs (49 per crystal). Left: counts of exact integer cells, non-orthogonal returns, explicit refusals, and orthogonal cells obtained by strain. Right: atomic density relative to the parent crystal for the 22 Zn slabs that abTEM 1.0.9 returns orthogonal but non-exact; the dashed line is the parent density. The worst case is Zn (1,$-$2,2) at 0.833 of the parent density. RAEO is exact for all 98 slabs within $N\le 14$}{figure.caption.2}{}}
+\newlabel{tab:survey}{{1}{9}{Survey counts. ``Non-orth.'' denotes a returned cell with a non-zero off-diagonal component; ``refused'' denotes a raised exception; ``strained'' denotes an orthogonal cell that is not an exact integer supercell; ``loss'' denotes an orthogonal cell with too few atoms relative to its integer cut index. Each crystal has 49 slabs}{table.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Outcome of orthogonalization on 98 low-index slabs (49 per crystal). Left: counts of exact integer cells, non-orthogonal returns, explicit refusals, orthogonal cells obtained by strain, and orthogonal cells with atom loss. Right: atomic density relative to the parent crystal for the 22 Zn slabs that abTEM 1.0.9 returns orthogonal but non-exact: 21 full-atom strained cells and one atom-loss cell, Zn (1,$-$2,2) (25 of 30 atoms). The worst full-atom strain is Zn (2,2,$\pm $1) at 0.897 of the parent density; the atom-loss cell is at 0.833. RAEO is exact for all 98 slabs within $N\le 14$.}}{10}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:survey}{{1}{10}{Outcome of orthogonalization on 98 low-index slabs (49 per crystal). Left: counts of exact integer cells, non-orthogonal returns, explicit refusals, orthogonal cells obtained by strain, and orthogonal cells with atom loss. Right: atomic density relative to the parent crystal for the 22 Zn slabs that abTEM 1.0.9 returns orthogonal but non-exact: 21 full-atom strained cells and one atom-loss cell, Zn (1,$-$2,2) (25 of 30 atoms). The worst full-atom strain is Zn (2,2,$\pm $1) at 0.897 of the parent density; the atom-loss cell is at 0.833. RAEO is exact for all 98 slabs within $N\le 14$}{figure.caption.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Atomic models, cell sizes, and the fate of the ten-atom Al (121) result}{10}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:atomic}{{3.2}{10}{Atomic models, cell sizes, and the fate of the ten-atom Al (121) result}{subsection.3.2}{}}
 \newlabel{eq:matrices}{{6}{10}{Atomic models, cell sizes, and the fate of the ten-atom Al (121) result}{equation.6}{}}
@@ -65,14 +66,13 @@
 \newlabel{fig:atomic}{{2}{11}{FCC Al \{112\} slabs from abTEM 1.0.9 (top) and RAEO (bottom). The abTEM (112) and (121) cells are non-orthogonal (red), while its (211) cell is an exact 60-atom, five-repetition cell. RAEO gives 12-atom orthogonal cells for all three; the (211) cell is an exact rotated basis with $M$ from Eq.~\eqref {eq:matrices}. Each panel shows one supercell: the abTEM (211) panel contains five parent cells (60 atoms), while the other panels contain one parent cell (12 atoms). No atoms are added or removed beyond the indicated index}{figure.caption.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Selected slabs. abTEM values are for v1.0.9 with the default \texttt  {max\_repetitions=5}. $\alpha $ is the GS projection coefficient $(b_x/a_x)$; $M=(p,q;r,s)$ is the RAEO integer matrix; $D$ is its determinant and $N_{\rm  out}$ the RAEO atom count. Zn (211) uses $N=14$; all other RAEO rows use $N=5$.}}{12}{table.caption.4}\protected@file@percent }
 \newlabel{tab:key}{{2}{12}{Selected slabs. abTEM values are for v1.0.9 with the default \texttt {max\_repetitions=5}. $\alpha $ is the GS projection coefficient $(b_x/a_x)$; $M=(p,q;r,s)$ is the RAEO integer matrix; $D$ is its determinant and $N_{\rm out}$ the RAEO atom count. Zn (211) uses $N=14$; all other RAEO rows use $N=5$}{table.caption.4}{}}
-\citation{pr345}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces HCP Zn (101). Left: abTEM 1.0.9 returns a 30-atom orthogonal cell by strain; its density is 0.916 of the parent. Right: RAEO returns a 12-atom exact index-2 supercell with parent density. Both cells are shown in their own Cartesian frames; the RAEO cell is rotated relative to the input by 103.7$^\circ $.}}{13}{figure.caption.5}\protected@file@percent }
 \newlabel{fig:zn}{{3}{13}{HCP Zn (101). Left: abTEM 1.0.9 returns a 30-atom orthogonal cell by strain; its density is 0.916 of the parent. Right: RAEO returns a 12-atom exact index-2 supercell with parent density. Both cells are shown in their own Cartesian frames; the RAEO cell is rotated relative to the input by 103.7$^\circ $}{figure.caption.5}{}}
 \newlabel{sec:artifact}{{3.2}{13}{Atomic models, cell sizes, and the fate of the ten-atom Al (121) result}{figure.caption.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Raw SAED patterns on a common scale}{13}{subsection.3.3}\protected@file@percent }
 \newlabel{sec:rawsaed}{{3.3}{13}{Raw SAED patterns on a common scale}{subsection.3.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Raw SAED patterns of the three symmetry-equivalent Al \{112\} RAEO cells, each 12 atoms with identical cell dimensions. All three are repeated $4\times 4\times 10$ and cropped to 35~mrad. The greyscale is a common logarithmic display of abTEM's native raw intensities (\texttt  {renormalize=False}) with a floor at $10^{7}$ and a $\pm 22$~mrad display window; no blur, power transform, background, noise, or per-pattern min--max rescaling was applied. Bottom: azimuthal means of the raw linear intensities; they share dominant peaks but differ at low radius and between some peaks. Full-image relative $L_2$ differences are at most 0.44\%, but are dominated by the direct beam; excluding the central 5~px the range is 1.79--5.98\% (Table~\ref {tab:raw}).}}{14}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:rawsaed}{{4}{14}{Raw SAED patterns of the three symmetry-equivalent Al \{112\} RAEO cells, each 12 atoms with identical cell dimensions. All three are repeated $4\times 4\times 10$ and cropped to 35~mrad. The greyscale is a common logarithmic display of abTEM's native raw intensities (\texttt {renormalize=False}) with a floor at $10^{7}$ and a $\pm 22$~mrad display window; no blur, power transform, background, noise, or per-pattern min--max rescaling was applied. Bottom: azimuthal means of the raw linear intensities; they share dominant peaks but differ at low radius and between some peaks. Full-image relative $L_2$ differences are at most 0.44\%, but are dominated by the direct beam; excluding the central 5~px the range is 1.79--5.98\% (Table~\ref {tab:raw})}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Raw SAED patterns of three Al \{112\}-family RAEO cells, each 12 atoms with identical cell dimensions. All three are repeated $4\times 4\times 10$ and cropped to 35~mrad. The greyscale is a common logarithmic display of abTEM's native raw intensities (\texttt  {renormalize=False}) with a floor at $10^{7}$ and a $\pm 22$~mrad display window; no blur, power transform, background, noise, or per-pattern min--max rescaling was applied. Bottom: azimuthal means of the raw linear intensities; they share dominant peaks but differ at low radius and between some peaks. Full-image relative $L_2$ differences are at most 0.44\%, but are dominated by the direct beam; excluding the central 5~px the range is 1.79--5.98\% (Table~\ref {tab:raw}).}}{14}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:rawsaed}{{4}{14}{Raw SAED patterns of three Al \{112\}-family RAEO cells, each 12 atoms with identical cell dimensions. All three are repeated $4\times 4\times 10$ and cropped to 35~mrad. The greyscale is a common logarithmic display of abTEM's native raw intensities (\texttt {renormalize=False}) with a floor at $10^{7}$ and a $\pm 22$~mrad display window; no blur, power transform, background, noise, or per-pattern min--max rescaling was applied. Bottom: azimuthal means of the raw linear intensities; they share dominant peaks but differ at low radius and between some peaks. Full-image relative $L_2$ differences are at most 0.44\%, but are dominated by the direct beam; excluding the central 5~px the range is 1.79--5.98\% (Table~\ref {tab:raw})}{figure.caption.6}{}}
 \citation{pr291,pr345}
 \citation{pr291,pr345}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Raw-intensity comparison of the three Al \{112\} RAEO cells. All metrics are computed on the unprocessed linear arrays of Fig.~\ref {fig:rawsaed}; no normalization or alignment was applied. ``Central-masked'' excludes pixels within 5~px of the direct beam.}}{15}{table.caption.7}\protected@file@percent }
@@ -81,8 +81,8 @@
 \newlabel{sec:upstream}{{3.4}{15}{The upstream release history}{subsection.3.4}{}}
 \citation{abtemtutorial,drprobealn}
 \citation{abtemtutorial,drprobestructmod}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces abTEM release history relevant to this work. PR status and dates were read from the public GitHub repository on 27 December 2026~\cite  {pr291,pr345}.}}{16}{table.caption.8}\protected@file@percent }
-\newlabel{tab:upstream}{{4}{16}{abTEM release history relevant to this work. PR status and dates were read from the public GitHub repository on 27 December 2026~\cite {pr291,pr345}}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces abTEM release history relevant to this work. PR status and dates were read from the public GitHub repository on 27 December 2026~\cite  {pr291,pr345}. The last column counts Zn cells that are orthogonal but non-exact; in 1.0.9 and 1.0.10 one of the 22 is the atom-loss cell Zn (1,$-$2,2) (25 of 30 atoms), while in 1.0.11--1.1.0 all 22 are full-atom strained cells.}}{16}{table.caption.8}\protected@file@percent }
+\newlabel{tab:upstream}{{4}{16}{abTEM release history relevant to this work. PR status and dates were read from the public GitHub repository on 27 December 2026~\cite {pr291,pr345}. The last column counts Zn cells that are orthogonal but non-exact; in 1.0.9 and 1.0.10 one of the 22 is the atom-loss cell Zn (1,$-$2,2) (25 of 30 atoms), while in 1.0.11--1.1.0 all 22 are full-atom strained cells}{table.caption.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Discussion}{16}{section.4}\protected@file@percent }
 \newlabel{sec:discussion}{{4}{16}{Discussion}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}What is and is not new}{16}{subsection.4.1}\protected@file@percent }
@@ -90,28 +90,29 @@
 \citation{abtemtutorial}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Supercell size, strain, and the practical choice}{17}{subsection.4.2}\protected@file@percent }
 \newlabel{sec:tradeoff}{{4.2}{17}{Supercell size, strain, and the practical choice}{subsection.4.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Relation to upstream's guarded cleanup}{17}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:upstream-cleanup}{{4.3}{17}{Relation to upstream's guarded cleanup}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Relation to upstream's guarded cleanup}{18}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:upstream-cleanup}{{4.3}{18}{Relation to upstream's guarded cleanup}{subsection.4.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Why raw pattern comparisons must use comparable cells}{18}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:patternscope}{{4.4}{18}{Why raw pattern comparisons must use comparable cells}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Limitations}{19}{subsection.4.5}\protected@file@percent }
 \newlabel{sec:limitations}{{4.5}{19}{Limitations}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{19}{section.5}\protected@file@percent }
 \newlabel{sec:conc}{{5}{19}{Conclusion}{section.5}{}}
+\citation{pr282}
 \citation{pr291}
 \citation{pr345}
-\bibcite{madsen2021}{{1}{}{{}}{{}}}
-\bibcite{ase2017}{{2}{}{{}}{{}}}
-\bibcite{kirkland2010}{{3}{}{{}}{{}}}
-\bibcite{strang2016}{{4}{}{{}}{{}}}
-\bibcite{abtemtutorial}{{5}{}{{}}{{}}}
-\bibcite{barthel2018}{{6}{}{{}}{{}}}
-\bibcite{drprobealn}{{7}{}{{}}{{}}}
-\bibcite{drprobestructmod}{{8}{}{{}}{{}}}
-\bibcite{lobato2015}{{9}{}{{}}{{}}}
-\bibcite{ophus2019}{{10}{}{{}}{{}}}
-\bibcite{pr291}{{11}{}{{}}{{}}}
-\bibcite{pr345}{{12}{}{{}}{{}}}
-\bibcite{pr282}{{13}{}{{}}{{}}}
+\bibcite{kirkland2010}{{1}{}{{}}{{}}}
+\bibcite{madsen2021}{{2}{}{{}}{{}}}
+\bibcite{ase2017}{{3}{}{{}}{{}}}
+\bibcite{abtemtutorial}{{4}{}{{}}{{}}}
+\bibcite{barthel2018}{{5}{}{{}}{{}}}
+\bibcite{drprobealn}{{6}{}{{}}{{}}}
+\bibcite{pr282}{{7}{}{{}}{{}}}
+\bibcite{strang2016}{{8}{}{{}}{{}}}
+\bibcite{pr291}{{9}{}{{}}{{}}}
+\bibcite{pr345}{{10}{}{{}}{{}}}
+\bibcite{lobato2015}{{11}{}{{}}{{}}}
+\bibcite{ophus2017}{{12}{}{{}}{{}}}
+\bibcite{drprobestructmod}{{13}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
 \gdef \@abspage@last{22}

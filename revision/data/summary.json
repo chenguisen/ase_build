@@ -8,7 +8,8 @@
       "Zn": {
         "exact": 19,
         "nonorthogonal": 8,
-        "strained": 22
+        "strained": 21,
+        "atom_loss": 1
       }
     },
     "1.0.10": {
@@ -17,7 +18,8 @@
       },
       "Zn": {
         "exact": 27,
-        "strained": 22
+        "strained": 21,
+        "atom_loss": 1
       }
     },
     "1.0.11": {
@@ -297,7 +299,7 @@
       "raw_atoms": 6,
       "alpha_gs": 0.11246583297424155,
       "gs_valid": false,
-      "abtem_status": "strained_or_atom_loss",
+      "abtem_status": "strained",
       "abtem_atoms": 30,
       "abtem_density_ratio": 0.9160998558846015,
       "abtem_integer_residual": 0.43767083512879223,
@@ -355,7 +357,7 @@
       "raw_atoms": 6,
       "alpha_gs": -0.3571428571428571,
       "gs_valid": false,
-      "abtem_status": "strained_or_atom_loss",
+      "abtem_status": "strained",
       "abtem_atoms": 18,
       "abtem_density_ratio": 0.9974586998307355,
       "abtem_integer_residual": 0.07142857142857162,
@@ -390,7 +392,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.9998940202380082,
-      "integer_residual": 0.014559987083624826
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -400,7 +403,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9999256797973392,
-      "integer_residual": 0.012192496768174799
+      "integer_residual": 0.012192496768174799,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -410,17 +414,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9999256797973392,
-      "integer_residual": 0.012192496768174799
-    },
-    {
-      "hkl": [
-        1,
-        -2,
-        2
-      ],
-      "atoms": 25,
-      "density_ratio": 0.8332450168650068,
-      "integer_residual": 0.014559987083624826
+      "integer_residual": 0.012192496768174799,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -430,7 +425,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.9500575041185734,
-      "integer_residual": 0.3284800043054589
+      "integer_residual": 0.3284800043054589,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -440,7 +436,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.9160998558846015,
-      "integer_residual": 0.43767083512879223
+      "integer_residual": 0.43767083512879223,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -450,7 +447,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.9160998558846015,
-      "integer_residual": 0.43767083512879223
+      "integer_residual": 0.43767083512879223,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -460,7 +458,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.9500575041185734,
-      "integer_residual": 0.3284800043054589
+      "integer_residual": 0.3284800043054589,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -470,7 +469,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9998940202380089,
-      "integer_residual": 0.014559987083624826
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -480,7 +480,8 @@
       ],
       "atoms": 12,
       "density_ratio": 0.9923195493066201,
-      "integer_residual": 0.12465832974241664
+      "integer_residual": 0.12465832974241664,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -490,7 +491,8 @@
       ],
       "atoms": 12,
       "density_ratio": 0.9923195493066201,
-      "integer_residual": 0.12465832974241664
+      "integer_residual": 0.12465832974241664,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -500,7 +502,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9998940202380089,
-      "integer_residual": 0.014559987083624826
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -510,7 +513,8 @@
       ],
       "atoms": 6,
       "density_ratio": 0.999428518795312,
-      "integer_residual": 0.03382222536696833
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -520,7 +524,8 @@
       ],
       "atoms": 6,
       "density_ratio": 0.999428518795312,
-      "integer_residual": 0.03382222536696833
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -530,7 +535,8 @@
       ],
       "atoms": 6,
       "density_ratio": 0.999428518795312,
-      "integer_residual": 0.03382222536696833
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -540,7 +546,8 @@
       ],
       "atoms": 6,
       "density_ratio": 0.999428518795312,
-      "integer_residual": 0.03382222536696833
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -550,7 +557,8 @@
       ],
       "atoms": 24,
       "density_ratio": 0.9899494936611665,
-      "integer_residual": 0.14285714285714235
+      "integer_residual": 0.14285714285714235,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -560,7 +568,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9974586998307353,
-      "integer_residual": 0.07142857142857162
+      "integer_residual": 0.07142857142857162,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -570,7 +579,8 @@
       ],
       "atoms": 18,
       "density_ratio": 0.9974586998307355,
-      "integer_residual": 0.07142857142857162
+      "integer_residual": 0.07142857142857162,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -580,7 +590,8 @@
       ],
       "atoms": 24,
       "density_ratio": 0.9899494936611672,
-      "integer_residual": 0.14285714285714235
+      "integer_residual": 0.14285714285714235,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -590,7 +601,8 @@
       ],
       "atoms": 30,
       "density_ratio": 0.8970430516153974,
-      "integer_residual": 0.4926666194954752
+      "integer_residual": 0.4926666194954752,
+      "kind": "strained"
     },
     {
       "hkl": [
@@ -600,7 +612,265 @@
       ],
       "atoms": 30,
       "density_ratio": 0.8970430516153974,
-      "integer_residual": 0.4926666194954752
+      "integer_residual": 0.4926666194954752,
+      "kind": "strained"
+    }
+  ],
+  "atom_loss_zn": [
+    {
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "atoms": 25,
+      "density_ratio": 0.8332450168650068,
+      "integer_residual": 0.014559987083624826,
+      "kind": "atom_loss"
+    }
+  ],
+  "nonexact_zn": [
+    {
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "atoms": 30,
+      "density_ratio": 0.9998940202380082,
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9999256797973392,
+      "integer_residual": 0.012192496768174799,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9999256797973392,
+      "integer_residual": 0.012192496768174799,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "atoms": 30,
+      "density_ratio": 0.9500575041185734,
+      "integer_residual": 0.3284800043054589,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "atoms": 30,
+      "density_ratio": 0.9160998558846015,
+      "integer_residual": 0.43767083512879223,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "atoms": 30,
+      "density_ratio": 0.9160998558846015,
+      "integer_residual": 0.43767083512879223,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "atoms": 30,
+      "density_ratio": 0.9500575041185734,
+      "integer_residual": 0.3284800043054589,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9998940202380089,
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "atoms": 12,
+      "density_ratio": 0.9923195493066201,
+      "integer_residual": 0.12465832974241664,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "atoms": 12,
+      "density_ratio": 0.9923195493066201,
+      "integer_residual": 0.12465832974241664,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9998940202380089,
+      "integer_residual": 0.014559987083624826,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "atoms": 6,
+      "density_ratio": 0.999428518795312,
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "atoms": 6,
+      "density_ratio": 0.999428518795312,
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "atoms": 6,
+      "density_ratio": 0.999428518795312,
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "atoms": 6,
+      "density_ratio": 0.999428518795312,
+      "integer_residual": 0.03382222536696833,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "atoms": 24,
+      "density_ratio": 0.9899494936611665,
+      "integer_residual": 0.14285714285714235,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9974586998307353,
+      "integer_residual": 0.07142857142857162,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "atoms": 18,
+      "density_ratio": 0.9974586998307355,
+      "integer_residual": 0.07142857142857162,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "atoms": 24,
+      "density_ratio": 0.9899494936611672,
+      "integer_residual": 0.14285714285714235,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "atoms": 30,
+      "density_ratio": 0.8970430516153974,
+      "integer_residual": 0.4926666194954752,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "atoms": 30,
+      "density_ratio": 0.8970430516153974,
+      "integer_residual": 0.4926666194954752,
+      "kind": "strained"
+    },
+    {
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "atoms": 25,
+      "density_ratio": 0.8332450168650068,
+      "integer_residual": 0.014559987083624826,
+      "kind": "atom_loss"
     }
   ],
   "raeo_totals": {

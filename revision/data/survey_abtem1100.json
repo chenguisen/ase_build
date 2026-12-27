@@ -3555,7 +3555,9 @@
           "transform_det": 5.00052995497446,
           "integer_residual": 0.014559987083624826,
           "atom_count_expected": 30.003179729846757,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3621,7 +3623,9 @@
           "transform_det": 3.000222977179693,
           "integer_residual": 0.012192496768174799,
           "atom_count_expected": 18.00133786307816,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3753,7 +3757,9 @@
           "transform_det": 3.000222977179693,
           "integer_residual": 0.012192496768174799,
           "atom_count_expected": 18.00133786307816,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3819,7 +3825,9 @@
           "transform_det": 5.00052995497446,
           "integer_residual": 0.014559987083624826,
           "atom_count_expected": 30.003179729846757,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4163,7 +4171,9 @@
           "transform_det": 5.262839331645309,
           "integer_residual": 0.3284800043054589,
           "atom_count_expected": 31.577035989871852,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4229,7 +4239,9 @@
           "transform_det": 5.4579202997165845,
           "integer_residual": 0.43767083512879223,
           "atom_count_expected": 32.74752179829951,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4361,7 +4373,9 @@
           "transform_det": 5.4579202997165845,
           "integer_residual": 0.43767083512879223,
           "atom_count_expected": 32.74752179829951,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4427,7 +4441,9 @@
           "transform_det": 5.262839331645309,
           "integer_residual": 0.3284800043054589,
           "atom_count_expected": 31.577035989871852,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4771,7 +4787,9 @@
           "transform_det": 3.0003179729846767,
           "integer_residual": 0.014559987083624826,
           "atom_count_expected": 18.00190783790806,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4837,7 +4855,9 @@
           "transform_det": 2.015479793174984,
           "integer_residual": 0.12465832974241664,
           "atom_count_expected": 12.092878759049903,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 2,
+          "integer_cut_expected_atoms": 12,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4969,7 +4989,9 @@
           "transform_det": 2.015479793174984,
           "integer_residual": 0.12465832974241664,
           "atom_count_expected": 12.092878759049903,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 2,
+          "integer_cut_expected_atoms": 12,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5035,7 +5057,9 @@
           "transform_det": 3.0003179729846767,
           "integer_residual": 0.014559987083624826,
           "atom_count_expected": 18.00190783790806,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5101,7 +5125,9 @@
           "transform_det": 1.0005718079822028,
           "integer_residual": 0.03382222536696833,
           "atom_count_expected": 6.003430847893217,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 1,
+          "integer_cut_expected_atoms": 6,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5167,7 +5193,9 @@
           "transform_det": 1.0005718079822028,
           "integer_residual": 0.03382222536696833,
           "atom_count_expected": 6.003430847893217,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 1,
+          "integer_cut_expected_atoms": 6,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5511,7 +5539,9 @@
           "transform_det": 1.0005718079822028,
           "integer_residual": 0.03382222536696833,
           "atom_count_expected": 6.003430847893217,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 1,
+          "integer_cut_expected_atoms": 6,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5577,7 +5607,9 @@
           "transform_det": 1.0005718079822028,
           "integer_residual": 0.03382222536696833,
           "atom_count_expected": 6.003430847893217,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 1,
+          "integer_cut_expected_atoms": 6,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5643,7 +5675,9 @@
           "transform_det": 4.040610178208844,
           "integer_residual": 0.14285714285714235,
           "atom_count_expected": 24.243661069253065,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 4,
+          "integer_cut_expected_atoms": 24,
+          "status": "strained"
         },
         "raeo": {
           "status": "no_exact_pair_within_bound"
@@ -5709,7 +5743,9 @@
           "transform_det": 3.0076433244896146,
           "integer_residual": 0.07142857142857162,
           "atom_count_expected": 18.04585994693769,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "no_exact_pair_within_bound"
@@ -5841,7 +5877,9 @@
           "transform_det": 3.0076433244896146,
           "integer_residual": 0.07142857142857162,
           "atom_count_expected": 18.04585994693769,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 3,
+          "integer_cut_expected_atoms": 18,
+          "status": "strained"
         },
         "raeo": {
           "status": "no_exact_pair_within_bound"
@@ -5907,7 +5945,9 @@
           "transform_det": 4.040610178208844,
           "integer_residual": 0.14285714285714235,
           "atom_count_expected": 24.243661069253065,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 4,
+          "integer_cut_expected_atoms": 24,
+          "status": "strained"
         },
         "raeo": {
           "status": "no_exact_pair_within_bound"
@@ -5973,7 +6013,9 @@
           "transform_det": 5.573868490476563,
           "integer_residual": 0.4926666194954752,
           "atom_count_expected": 33.44321094285938,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -6039,7 +6081,9 @@
           "transform_det": 5.573868490476563,
           "integer_residual": 0.4926666194954752,
           "atom_count_expected": 33.44321094285938,
-          "status": "strained_or_atom_loss"
+          "integer_cut_index": 5,
+          "integer_cut_expected_atoms": 30,
+          "status": "strained"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -6059,5 +6103,5 @@
       }
     ]
   },
-  "elapsed_s": 12.23938250541687
+  "elapsed_s": 6.639291763305664
 }

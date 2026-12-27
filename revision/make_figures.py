@@ -207,13 +207,16 @@ def build_survey_figure(summary, out):
         "nonorthogonal": "#dd6b20",
         "error": "#c53030",
         "strained": "#805ad5",
+        "atom_loss": "#b7791f",
     }
     labels = {
         "exact": "exact integer cell",
         "nonorthogonal": "returned non-orthogonal",
         "error": "refused / error",
         "strained": "orthogonal by strain",
+        "atom_loss": "orthogonal, atom loss",
     }
+    categories = ["exact", "nonorthogonal", "error", "strained", "atom_loss"]
     y_positions = []
     ylabels = []
     idx = 0
@@ -224,7 +227,7 @@ def build_survey_figure(summary, out):
             else:
                 c = counts[key][crystal]
             left = 0
-            for cat in ["exact", "nonorthogonal", "error", "strained"]:
+            for cat in categories:
                 value = c.get(cat, 0)
                 if value:
                     ax.barh(idx, value, left=left, color=colors[cat], height=0.67)
@@ -240,19 +243,26 @@ def build_survey_figure(summary, out):
     ax.set_xlim(0, 49)
     ax.set_xlabel("number of slabs (49 per crystal)")
     ax.set_title("Outcome of orthogonalization on 98 low-index slabs")
-    handles = [Patch(facecolor=colors[k], label=labels[k]) for k in ["exact", "nonorthogonal", "error", "strained"]]
-    ax.legend(handles=handles, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.52), ncol=2)
+    handles = [Patch(facecolor=colors[k], label=labels[k]) for k in categories]
+    ax.legend(handles=handles, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.55), ncol=3)
 
-    strained = sorted(summary["strained_zn"], key=lambda r: r["density_ratio"])
-    xs = np.arange(len(strained))
-    ys = [r["density_ratio"] for r in strained]
-    ax2.scatter(xs, ys, s=28, color="#805ad5", zorder=3)
+    nonexact = sorted(summary["nonexact_zn"], key=lambda r: r["density_ratio"])
+    xs = np.arange(len(nonexact))
+    ys = [r["density_ratio"] for r in nonexact]
+    point_colors = [
+        colors["atom_loss"] if r.get("kind") == "atom_loss" else colors["strained"]
+        for r in nonexact
+    ]
+    ax2.scatter(xs, ys, s=28, color=point_colors, zorder=3)
     ax2.axhline(1.0, color="#2d3748", lw=0.8, ls="--")
     ax2.set_ylim(0.80, 1.02)
     ax2.set_xlabel("Zn slab index (sorted by density deficit)")
     ax2.set_ylabel("atomic density / parent density")
-    ax2.set_title("abTEM 1.0.9: 22 Zn cells made orthogonal by strain")
-    for i, rec in enumerate(strained):
+    ax2.set_title(
+        f"abTEM 1.0.9: {len(summary['strained_zn'])} strained + "
+        f"{len(summary['atom_loss_zn'])} atom-loss Zn cells"
+    )
+    for i, rec in enumerate(nonexact):
         if tuple(rec["hkl"]) in {(1, 0, 1), (2, 2, 1), (1, 0, 2)}:
             ax2.annotate(
                 "(" + "".join(str(v) for v in rec["hkl"]) + ")",
@@ -262,15 +272,20 @@ def build_survey_figure(summary, out):
                 ha="center",
                 fontsize=7,
             )
-    ax2.annotate(
-        "(1,-2,2)",
-        (0, strained[0]["density_ratio"]),
-        textcoords="offset points",
-        xytext=(10, 0),
-        va="center",
-        fontsize=7,
+        if rec.get("kind") == "atom_loss":
+            ax2.annotate(
+                "(1,-2,2) atom loss",
+                (i, rec["density_ratio"]),
+                textcoords="offset points",
+                xytext=(10, 0),
+                va="center",
+                fontsize=7,
+            )
+    ax2.text(
+        0.42, 0.10,
+        "purple: strained; gold: atom loss; dashed: parent density",
+        transform=ax2.transAxes, fontsize=7,
     )
-    ax2.text(0.55, 0.10, "dashed line: exact parent density", transform=ax2.transAxes, fontsize=8)
     fig.tight_layout()
     fig.savefig(out / "fig3_survey.png")
     plt.close(fig)

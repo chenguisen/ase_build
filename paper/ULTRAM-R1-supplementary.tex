@@ -90,17 +90,17 @@ Table~\ref{tab:S-release} restates the release history with the exact dates read
 
 \begin{table}[H]
 \centering
-\caption{Released abTEM versions and the behaviour observed in the 98-slab survey.}
+\caption{Released abTEM versions and the behaviour observed in the 98-slab survey. Zn non-exact cells are full-atom strained cells except in 1.0.9 and 1.0.10, where one of the 22 is the atom-loss cell Zn (1,$-$2,2) (25 of 30 atoms).}
 \label{tab:S-release}
 \begin{tabular}{lllc}
 \toprule
-Release & Release date & Behaviour on Al (112)/(121) & Zn strained cells \\
+Release & Release date & Behaviour on Al (112)/(121) & Zn non-exact cells \\
 \midrule
-1.0.9 & 29 Jan 2026 & returned non-orthogonal & 22/49 \\
-1.0.10 & 6 Jul 2026 & GS fallback (PR \#291) & 22/49 \\
-1.0.11 & 22 Oct 2026 & explicit refusal (PR \#345) & 22/49 \\
-1.0.12 & 2 Dec 2026 & same as 1.0.11 & 22/49 \\
-1.1.0 & 14 Dec 2026 & explicit refusal & 22/49 \\
+1.0.9 & 29 Jan 2026 & returned non-orthogonal & 21 + 1 loss \\
+1.0.10 & 6 Jul 2026 & GS fallback (PR \#291) & 21 + 1 loss \\
+1.0.11 & 22 Oct 2026 & explicit refusal (PR \#345) & 22 strained \\
+1.0.12 & 2 Dec 2026 & same as 1.0.11 & 22 strained \\
+1.1.0 & 14 Dec 2026 & explicit refusal & 22 strained \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -128,29 +128,30 @@ The construction is independent of abTEM. Let $L=\mathbb{Z}\mathbf{a}\oplus\math
 
 \section{Additional structural results}
 \label{sec:S-results}
-Table~\ref{tab:S-counts} gives the complete outcome counts; they are the source of Fig.~1 and Table~1 of the main text. Four Zn slabs require $N=14$ rather than $N=5$ to find an exact pair: (2,1,$-$2), (2,1,$-$1), (2,1,1), and (2,1,2). Their exact cells have 42, 84, 84, and 42 atoms, respectively. The remaining 45 Zn slabs and all 49 Al slabs are exact at $N=5$.
+Table~\ref{tab:S-counts} gives the complete outcome counts; they are the source of Fig.~1 and Table~1 of the main text. Four Zn slabs are not found at $N=5$: (2,1,$-$2) and (2,1,2) first appear at $N=7$ (index 7, 42 atoms each), whereas (2,1,$-$1) and (2,1,1) require $N=14$ (index 14, 84 atoms each). The remaining 45 Zn slabs and all 49 Al slabs are exact at $N=5$; the survey uses $N=14$ as a fallback.
 
 \begin{table}[H]
 \centering
-\caption{Complete outcome counts for 49 slabs per crystal. ``Non-orth.'' and ``refused'' are distinct failure modes; ``strained'' cells are orthogonal but not exact integer supercells.}
+\caption{Complete outcome counts for 49 slabs per crystal. ``Non-orth.'' and ``refused'' are distinct failure modes; ``strained'' cells are orthogonal but not exact integer supercells. ``Loss'' denotes an orthogonal cell with too few atoms relative to its integer cut index; in 1.0.9/1.0.10 this is Zn (1,$-$2,2), with 25 of 30 atoms.}
 \label{tab:S-counts}
 \small
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
 \toprule
-Version & Crystal & Exact & Non-orth. & Refused & Strained \\
+Version & Crystal & Exact & Non-orth. & Refused & Strained & Loss \\
 \midrule
-1.0.9 & Al & 41 & 8 & 0 & 0 \\
-1.0.9 & Zn & 19 & 8 & 0 & 22 \\
-1.0.10 & Al & 49 & 0 & 0 & 0 \\
-1.0.10 & Zn & 27 & 0 & 0 & 22 \\
-1.0.11 & Al & 41 & 0 & 8 & 0 \\
-1.0.11 & Zn & 19 & 0 & 8 & 22 \\
-1.0.12 & Al & 41 & 0 & 8 & 0 \\
-1.0.12 & Zn & 19 & 0 & 8 & 22 \\
-1.1.0 & Al & 41 & 0 & 8 & 0 \\
-1.1.0 & Zn & 19 & 0 & 8 & 22 \\
-RAEO, $N\le14$ & Al & 49 & 0 & 0 & 0 \\
-RAEO, $N\le14$ & Zn & 49 & 0 & 0 & 0 \\
+1.0.9 & Al & 41 & 8 & 0 & 0 & 0 \\
+1.0.9 & Zn & 19 & 8 & 0 & 21 & 1 \\
+1.0.10 & Al & 49 & 0 & 0 & 0 & 0 \\
+1.0.10 & Zn & 27 & 0 & 0 & 21 & 1 \\
+1.0.11 & Al & 41 & 0 & 8 & 0 & 0 \\
+1.0.11 & Zn & 19 & 0 & 8 & 22 & 0 \\
+1.0.12 & Al & 41 & 0 & 8 & 0 & 0 \\
+1.0.12 & Zn & 19 & 0 & 8 & 22 & 0 \\
+1.1.0 & Al & 41 & 0 & 8 & 0 & 0 \\
+1.1.0 & Zn & 19 & 0 & 8 & 22 & 0 \\
+RAEO, $N\le14$ & Al & 49 & 0 & 0 & 0 & 0 \\
+RAEO, $N\le14$ & Zn & 49 & 0 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -164,13 +165,13 @@ Figure~\ref{fig:S-zn211} compares the 18-atom strained abTEM cell and the 84-ato
 \label{fig:S-zn211}
 \end{figure}
 
-The 22 strained Zn cells have density ratios between 0.8332 and 0.9999. The largest deviations include Zn (1,$-$2,2) at 0.8332 (25 atoms), Zn (2,2,1) and (2,2,$-$1) at 0.8970 (30 atoms), and Zn (1,0,1) and (1,0,$-$1) at 0.9161 (30 atoms). For Zn (1,0,1), the exact RAEO cell has 12 atoms and density ratio 1.0000. For Zn (211), the exact cell has 84 atoms; for Al (211), the exact cell has 12 atoms whereas the abTEM axis-aligned cell has 60. These are the representative cases in Table~2 of the main text.
+The 22 non-exact orthogonal Zn cells of abTEM 1.0.9 and 1.0.10 comprise 21 full-atom strained cells and one atom-loss cell, Zn (1,$-$2,2), which has 25 of 30 atoms and density ratio 0.8332. For the 21 strained cells the density ratios range from 0.8970 to 0.9999; the largest deviations are Zn (2,2,1) and (2,2,$-$1) at 0.8970 (30 atoms), followed by Zn (1,0,1) and (1,0,$-$1) at 0.9161 (30 atoms). In 1.0.11--1.1.0 all 22 are full-atom strained cells with density ratios 0.8970--0.9999. For Zn (1,0,1), the exact RAEO cell has 12 atoms and density ratio 1.0000. For Zn (211), the exact cell has 84 atoms; for Al (211), the exact cell has 12 atoms whereas the abTEM axis-aligned cell has 60. These are the representative cases in Table~2 of the main text.
 
 \section{The ten-atom Al (121) artifact}
 \label{sec:S-artifact}
-The originally submitted supplementary figure (its old Fig.~S1) showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. We attribute the missing atoms to boundary handling in the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}. The boxed (121) panel in the original figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
+The originally submitted supplementary figure (its old Fig.~S1) showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. The missing atoms are most likely a boundary-handling artifact of the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}; the historical count is not reproduced by the current pipeline, so we do not assign a definitive cause. The boxed (121) panel in the original figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
 
-We do not use the ten-atom model in any comparison. A model with missing atoms is not a valid reference for a diffraction pattern, and an ``orientation-dependent atom count'' inferred from it is not meaningful. RAEO's atom-count invariant ($N_{\rm out}=D N_{\rm in}$) would reject the ten-atom result for (121), where the expected count is 12. Under current ASE 3.30.0 the same integer vectors used by the earlier direct repair produce 12 atoms in our reproduction; the historical 10-atom count is therefore sensitive to the boundary implementation and should not be treated as a crystallographic result. The corrected statement is that Al (112) and (121) both have 12-atom exact cells; the genuine size difference is the 60-atom axis-aligned (211) cell.
+We do not use the ten-atom model in any comparison. A model with missing atoms is not a valid reference for a diffraction pattern, and an ``orientation-dependent atom count'' inferred from it is not meaningful. RAEO's atom-count invariant ($N_{\rm out}=D N_{\rm in}$) would reject the ten-atom result for (121), where the expected count is 12. Under current ASE 3.30.0, a direct \texttt{cut} of the parent with the corresponding integer vectors yields 12 atoms for (121); the historical 10-atom count is therefore sensitive to the boundary implementation and should not be treated as a crystallographic result. The corrected statement is that Al (112) and (121) both have 12-atom exact cells; the genuine size difference is the 60-atom axis-aligned (211) cell.
 
 \section{Raw SAED data and commands}
 \label{sec:S-saed}
@@ -182,20 +183,36 @@ waves.compute()
 dp = waves.diffraction_patterns(renormalize=False).copy()
 array = dp.crop(max_angle=35.0).array
 \end{lstlisting}
-No further operation is applied to \texttt{array} before the metrics. The display uses a common logarithmic greyscale; the pairwise relative $L_2$ values and Pearson correlations in the main text are computed on the raw linear arrays. The raw arrays are saved as \texttt{revision/data/saed\_Al\_*\_raeo.npz}; the sampling and crop metadata are stored alongside each array. The radial profiles are azimuthal means of the raw arrays; binning is used only for plotting the profile, not for the metrics.
+No further operation is applied to \texttt{array} before the metrics. The display uses a common logarithmic greyscale; the pairwise relative $L_2$ values and Pearson correlations in the main text are computed on the raw linear arrays. The raw arrays are saved as \path{revision/data/saed_Al_*_raeo.npz}; the angular sampling is stored alongside each array, while the 35~mrad crop is applied in \path{revision/run_saed.py}. The radial profiles are azimuthal means of the raw arrays; binning is used only for plotting the profile, not for the metrics.
 
-The structural survey uses \texttt{max\_repetitions=5} for abTEM and $N=5$ for RAEO, with a fallback to $N=14$ for the four Zn slabs listed above. The exact commands are:
+The structural survey uses \texttt{max\_repetitions=5} for abTEM and $N=5$ for RAEO, with a fallback to $N=14$ for the four Zn slabs not found at $N=5$ (two of which first appear at $N=7$). The complete ordered pipeline, including installation of the isolated abTEM environments, is in \texttt{README.md}; the analysis sequence is:
 \begin{lstlisting}[language=bash]
+# 1. structural surveys (one isolated environment per release)
 python revision/survey.py --abtem-site <abtem-1.0.9-site> --out revision/data/survey_abtem109.json
 python revision/survey.py --abtem-site <abtem-1.0.10-site> --out revision/data/survey_abtem110.json
-python revision/run_saed.py --abtem-site <abtem-1.0.9-site>
-python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
+python revision/survey.py --abtem-site <abtem-1.0.11-site> --out revision/data/survey_abtem111.json
+python revision/survey.py --abtem-site <abtem-1.0.12-site> --out revision/data/survey_abtem112.json
+python revision/survey.py --abtem-site <abtem-1.1.0-site> --out revision/data/survey_abtem1100.json
 python revision/summarize.py
+# 2. raw SAED arrays and metrics
+python revision/run_saed.py --abtem-site <abtem-1.0.9-site>
+# 3. near-orthogonal noise tests
+python revision/noise_test.py --abtem-site <abtem-1.0.9-site> --out revision/data/noise_abtem109.json
+python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
 python revision/noise_test.py --abtem-site <abtem-1.0.11-site> --out revision/data/noise_abtem111.json
 python revision/noise_test.py --abtem-site <abtem-1.0.12-site> --out revision/data/noise_abtem112.json
-python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
+# 4. pre-rotation controls (38 slabs, then all 98 for 1.0.11)
+python revision/prerotation_test.py --abtem-site <abtem-1.0.9-site> --out revision/data/prerotation_abtem109.json
+python revision/prerotation_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/prerotation_abtem110.json
+python revision/prerotation_test.py --abtem-site <abtem-1.0.11-site> --out revision/data/prerotation_abtem111.json
+python revision/prerotation_test.py --abtem-site <abtem-1.0.12-site> --out revision/data/prerotation_abtem112.json
+python revision/prerotation_test.py --abtem-site <abtem-1.1.0-site> --out revision/data/prerotation_abtem1100.json
+python revision/summarize_prerotation.py
+python revision/prerotation_test.py --abtem-site <abtem-1.0.11-site> --all-slabs --out revision/data/prerotation_all_abtem111.json
+# 5. figures
+python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
 \end{lstlisting}
-The 1.0.11, 1.0.12 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.
+{\sloppy The 1.0.11, 1.0.12 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.\par}
 
 The repository also contains the original submitted LaTeX files under \texttt{revision/original/} and the revised analysis under \texttt{revision/}. The revision-tracking HTML describes each change, its location, the reason for it, and the verification result.
 
@@ -205,7 +222,7 @@ The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a 
 
 \begin{table}[H]
 \centering
-\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Values are for abTEM 1.0.10, abTEM 1.0.11, and RAEO. $\rho/\rho_0$ is the atomic density relative to the parent slab; ``--'' denotes a refusal. The RAEO guard accepts up to $10^{-6}$ relative noise and refuses above it.}
+\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Values are for abTEM 1.0.10, abTEM 1.0.11, and RAEO. $\rho/\rho_0$ is the atomic density relative to the parent slab; ``--'' denotes a refusal. For this combined-noise case abTEM 1.0.9 gives the same values as 1.0.10; the full data are in \texttt{noise\_abtem109.json}. The RAEO guard accepts up to $10^{-6}$ relative noise and refuses above it.}
 \label{tab:S-noise}
 \small
 \setlength{\tabcolsep}{3.5pt}
@@ -215,6 +232,8 @@ The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a 
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
 Noise & $N$ & $\rho/\rho_0$ & $N$ & $\rho/\rho_0$ & outcome & $N$ & $\rho/\rho_0$ \\
 \midrule
+$10^{-10}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
+$10^{-9}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
 $10^{-8}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
 $10^{-7}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
 $10^{-6}$ & 8 & 0.6667 & 12 & 1.0000 & clean & 12 & 1.0000 \\
@@ -240,30 +259,32 @@ The v1.0.12 test gives the same pattern as v1.0.11: 12 atoms at every level and 
 
 \section{Pre-rotation control: does the tutorial rotation suffice?}
 \label{sec:S-prerot}
-The main text notes that the abTEM tutorial describes rotating a crystal before calling \texttt{orthogonalize\_cell}. To quantify that route, we selected the 38 slabs that the default call refuses or strains in abTEM 1.0.11: 16 early-exit slabs (8 Al and 8 Zn) and 22 strained Zn slabs. For each slab, the RAEO exact pair $(\mathbf{u},\mathbf{w})$ from $N=5$ (or $N=14$ for the four Zn (2,1,$\pm$1) and (2,1,$\pm$2) slabs) defines the rigid rotation angle $\theta=-\operatorname{atan2}(u_y,u_x)$ about $z$. We rotated the raw \texttt{ase.build.surface} slab by $\theta$ with \texttt{rotate\_cell=True}, then called \texttt{abtem.orthogonalize\_cell} on the rotated slab with $N=5$ and $N=14$. We classified a returned cell as exact when it was orthogonal, its transformation relative to the rotated parent was integer within $10^{-6}$, its atom count matched $DN_{\mathrm{in}}$, and its density ratio was 1 within $10^{-6}$. The script is \texttt{revision/prerotation\_test.py}; the per-slab records are in \texttt{revision/data/prerotation\_abtem109.json} through \texttt{prerotation\_abtem1100.json}, with a compact summary in \texttt{prerotation\_summary.json}. Table~\ref{tab:S-prerot} reports the counts.
+{\sloppy The main text notes that the abTEM tutorial describes rotating a crystal before calling \path{orthogonalize_cell}. To quantify that route, we selected the 38 slabs that the default call refuses or strains in abTEM 1.0.11: 16 early-exit slabs (8 Al and 8 Zn) and 22 strained Zn slabs. For each slab, the RAEO exact pair $(\mathbf{u},\mathbf{w})$ from $N=5$ (or $N=14$ for the four Zn (2,1,$\pm$1) and (2,1,$\pm$2) slabs) defines the rigid rotation angle $\theta=-\operatorname{atan2}(u_y,u_x)$ about $z$. We rotated the raw \path{ase.build.surface} slab by $\theta$ with \texttt{rotate\_cell=True}, then called \path{abtem.orthogonalize_cell} on the rotated slab with $N=5$ and $N=14$. We classified a returned cell as exact when it was orthogonal, its transformation relative to the rotated parent was integer within $10^{-6}$, its atom count matched $DN_{\mathrm{in}}$, and its density ratio was 1 within $10^{-6}$. The script is \path{revision/prerotation_test.py}; the per-slab records are in \path{revision/data/prerotation_abtem109.json} through \path{revision/data/prerotation_abtem1100.json}, with a compact summary in \path{revision/data/prerotation_summary.json}. Table~\ref{tab:S-prerot} reports the counts.\par}
 
-At $N=14$, abTEM 1.0.11, 1.0.12 and 1.1.0 return exact cells for all 38 slabs. At their default $N=5$, all 16 refused slabs are exact, as are 18 of the 22 strained slabs; the remaining four are Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2), which require $N=14$ (84 and 42 atoms, respectively). Versions 1.0.9 and 1.0.10 give 36/38 exact at $N=14$: in Zn (1,$-$2,2) and Zn (2,$-$1,2) they return five atoms instead of six, with density ratio 0.833, although the cell is orthogonal and the integer transformation is correct. This is the boundary atom loss fixed in v1.0.11 (PR \#345), not a rotation or bound issue. At $N=5$, both old versions give 32/38 exact: the four Zn slabs that require $N=14$ are strained, and the two five-atom outputs remain.
+At $N=14$, abTEM 1.0.11, 1.0.12 and 1.1.0 return exact cells for all 38 slabs. At their default $N=5$, all 16 refused slabs are exact, as are 18 of the 22 strained slabs; the remaining four are Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2), which are not found at $N=5$ (the (2,1,$\pm$2) cases first appear at $N=7$ with 42 atoms, and the (2,1,$\pm$1) cases at $N=14$ with 84 atoms). Versions 1.0.9 and 1.0.10 give 36/38 exact at $N=14$: in Zn (1,$-$2,2) and Zn (2,$-$1,2) they return five atoms instead of six, with density ratio 0.833, although the cell is orthogonal and the integer transformation is correct. This is the boundary atom loss fixed in v1.0.11 (PR \#345), not a rotation or bound issue. At $N=5$, both old versions give 32/38 exact: the four Zn slabs not found at $N=5$ are strained, and the two five-atom outputs remain.
 
 These results make two points. First, the default counts in Table 1 of the main text are relative to the axis-aligned frame and the default $N=5$: once the correct rotation is supplied, current abTEM releases find the same exact cells that RAEO finds. Second, abTEM does not search for that rotation, and the old releases can lose atoms; RAEO automates the search, and its atom-count and density checks reject the five-atom outputs. The pre-rotation control therefore supports the interpretation of the contribution as a correctness audit and a certificate-returning procedure, not as the invention of orthogonal-supercell construction or of rotation-aware search.
 
 \begin{table}[H]
 \centering
-\caption{Pre-rotation control on the 38 slabs that the default abTEM 1.0.11 call refuses (16 early-exit: 8 Al, 8 Zn) or strains (22 Zn). ``Aligned'' means rotated by the RAEO angle so that the exact orthogonal pair lies on the $x$ and $y$ axes, then passed to abTEM's \texttt{orthogonalize\_cell}. Exact: orthogonal, integer transformation, correct atom count and density. For 1.0.9 and 1.0.10 the 16 early-exit slabs are non-orthogonal and exact (via the GS fallback), respectively, instead of refused.}
+\caption{Pre-rotation control on the 38 slabs that the default abTEM 1.0.11 call refuses (16 early-exit: 8 Al, 8 Zn) or strains (22 Zn). ``Aligned'' means rotated by the RAEO angle so that the exact orthogonal pair lies on the $x$ and $y$ axes, then passed to abTEM's \texttt{orthogonalize\_cell}. Exact: orthogonal, integer transformation, correct atom count and density. For 1.0.9 and 1.0.10 the 16 early-exit slabs are non-orthogonal and exact (via the GS fallback), respectively, instead of refused; among their 22 Zn non-exact cells, 21 are strained and Zn (1,$-$2,2) is atom-loss.}
 \label{tab:S-prerot}
 \small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcccc}
 \toprule
-Version & Default (early-exit / strained) & Aligned $N=5$ exact & Aligned $N=14$ exact \\
+Version & Default (early-exit / Zn non-exact) & Aligned $N=5$ exact & Aligned $N=14$ exact \\
 \midrule
-1.0.9 & 16 non-orth. / 22 strained & 32/38 & 36/38 \\
-1.0.10 & 16 exact / 22 strained & 32/38 & 36/38 \\
+1.0.9 & 16 non-orth. / 21 strained + 1 loss & 32/38 & 36/38 \\
+1.0.10 & 16 exact / 21 strained + 1 loss & 32/38 & 36/38 \\
 1.0.11 / 1.0.12 / 1.1.0 & 16 refused / 22 strained & 34/38 & 38/38 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 For 1.0.9 and 1.0.10 at $N=14$ the two non-exact cases are Zn (1,$-$2,2) and Zn (2,$-$1,2), each with five atoms instead of six. At $N=5$ the four additional non-exact cases in those versions, and the four non-exact cases in 1.0.11--1.1.0, are Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2), which are strained until $N=14$. No call in this control raised an exception.
+
+As a further check, we applied the same RAEO-angle procedure to all 98 slabs at abTEM 1.0.11, not only the 38 default failures (data: \texttt{revision/data/prerotation\_all\_abtem111.json}). It gives 94/98 exact cells at $N=5$ and 98/98 at $N=14$; the four $N=5$ failures are again Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2). In particular, the 16 Al slabs for which RAEO returns a smaller exact cell than the default call (12 or 24 atoms instead of 60) are returned at the same smaller size by abTEM at $N=5$ once the RAEO angle is supplied. This confirms that the size advantage of RAEO over the default call is a property of the searched frame, not a cell that abTEM cannot construct when given the angle.
 
 \begin{thebibliography}{9}
 \bibitem{pr291}

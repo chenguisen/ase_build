@@ -54,6 +54,12 @@ def metrics(atoms, raw):
     }
 
 
+def integer_cut_index(m):
+    """Integer supercell index used by abTEM's cut, ignoring affine strain."""
+    transform = np.asarray(m["transform"], dtype=float)
+    return int(round(abs(float(np.linalg.det(np.round(transform))))))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--abtem-site", default=None, help="directory prepended before importing abtem")
@@ -99,7 +105,18 @@ def main():
                     elif m["integer_residual"] <= 1e-6 and abs(m["n_atoms"] - m["atom_count_expected"]) < 0.5:
                         m["status"] = "exact_integer_supercell"
                     else:
-                        m["status"] = "strained_or_atom_loss"
+                        # A strained result still has an integer cut index.  Compare the
+                        # returned atom count with that integer cut, not with det(A),
+                        # which is non-integer under strain.  A count shortfall is atom
+                        # loss, not strain.
+                        cut_index = integer_cut_index(m)
+                        expected_cut = cut_index * len(raw)
+                        m["integer_cut_index"] = cut_index
+                        m["integer_cut_expected_atoms"] = expected_cut
+                        if abs(m["n_atoms"] - expected_cut) > 0.5:
+                            m["status"] = "orthogonal_atom_loss"
+                        else:
+                            m["status"] = "strained"
                     rec["abtem"] = m
                 except Exception as exc:  # noqa: BLE001
                     rec["abtem"] = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}

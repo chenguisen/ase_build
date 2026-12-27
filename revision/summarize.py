@@ -23,6 +23,10 @@ def counts(data):
                 counter["nonorthogonal"] += 1
             elif status == "error":
                 counter["error"] += 1
+            elif status == "strained":
+                counter["strained"] += 1
+            elif status == "orthogonal_atom_loss":
+                counter["atom_loss"] += 1
             elif status == "strained_or_atom_loss":
                 counter["strained"] += 1
             else:
@@ -81,10 +85,23 @@ def main():
             "atoms": r["abtem"]["n_atoms"],
             "density_ratio": r["abtem"]["density_ratio"],
             "integer_residual": r["abtem"]["integer_residual"],
+            "kind": "strained",
         }
         for r in z
-        if r.get("abtem", {}).get("status") == "strained_or_atom_loss"
+        if r.get("abtem", {}).get("status") == "strained"
     ]
+    summary["atom_loss_zn"] = [
+        {
+            "hkl": r["hkl"],
+            "atoms": r["abtem"]["n_atoms"],
+            "density_ratio": r["abtem"]["density_ratio"],
+            "integer_residual": r["abtem"]["integer_residual"],
+            "kind": "atom_loss",
+        }
+        for r in z
+        if r.get("abtem", {}).get("status") == "orthogonal_atom_loss"
+    ]
+    summary["nonexact_zn"] = summary["strained_zn"] + summary["atom_loss_zn"]
     summary["raeo_totals"] = {
         "exact_at_n5": sum(
             1

@@ -27,7 +27,7 @@
 ## 三、利益冲突（COI）核查结论
 
 - **回避名单（不推荐为审稿人）**：
-  - **Toma Susi** 与 **Jacob Madsen**——abTEM 项目维护者（University of Vienna），且稿件正文讨论了由他们合并的 PR #291/#345 及 draft PR #282，存在直接利益关联。
+- **Toma Susi** 与 **Jacob Madsen**——abTEM 项目维护者（University of Vienna），且稿件正文讨论了由他们合并的 PR #291/#345 及 open PR #282，存在直接利益关联。
 - 7 位候选人均**不是** abTEM 维护者（其中 Lobato 为 MULTEM、Ophus 为 py4DSTEM、De Graef 为 EMsoft 开发者，均为同类但独立的软件）。
 - 候选人与作者（J. Yan / Y.T. He / G.S. Chen）**未检索到**近期合作发表记录；但公开检索无法穷尽，建议投稿前由作者对近 3–5 年合著情况做最后把关。
   - 提示：检索到 2026 M&M 会议摘要中 Stanford 的 C. Ophus 与某海南大学作者出现在相近条目，无法确认是否为本文作者 Y.T. He；如确认无关即可放心。

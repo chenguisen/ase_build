@@ -201,7 +201,7 @@ def orthogonalize_raeo(
     # level is cleaned by removing its off-diagonal residual.  No lattice
     # search, projection, or strain is involved.  Larger deviations go to the
     # exact integer search below.
-    if rel_off <= 1e-12:
+    if rel_off == 0.0:
         return RAEOResult(
             atoms=raw,
             matrix=(1, 0, 0, 1),

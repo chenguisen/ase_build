@@ -10,11 +10,11 @@
 |---|---|---|
 | 修订主稿 PDF | `paper/ULTRAM-R1-manuscript.pdf` | 22 页 |
 | 修订主稿 LaTeX | `paper/saed_orthogonalization.tex` | 已更新 |
-| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 7 页，Table S1–S5、Fig. S1–S2 |
+| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 8 页，Table S1–S5、Fig. S1–S2 |
 | 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C17、第二轮复核、预旋转对照、前后对照、验证清单；本地维护，不进入公开仓库（含审稿意见原文） |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C17、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
 | 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、CIF、JSON、图 |
 
 ## B. 稿件声明核对
@@ -28,21 +28,25 @@
 | 利益冲突声明 | 已保留 | 无已知竞争性利益 |
 | 基金致谢 | 已保留 | NSFC 12304007；海南 524RC471；湖南 2026JJ90060 |
 | CRediT | 已保留 | J. Yan / Y.T. He / G.S. Chen |
-| 生成式 AI 声明 | 已保留 | Deepseek 用于代码、排版、语言等；作者负责 |
-| 预旋转对照 | 已补充 | §4.1 L352（p.17）+ 补充材料 §8（p.6–7）/Table S5；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；5 版本 × 38 slab × N=5/14 |
-| 补充材料引用 | 已更新 | 正文引用 Table S5/Section S8；原 Table S4、Fig. S2 保持一致 |
+| 生成式 AI 声明 | 已保留 | DeepSeek 用于代码、排版、语言等；作者负责 |
+| 预旋转对照 | 已补充 | §4.1 L355（p.17）+ 补充材料 §8（p.7–8）/Table S5（p.8）；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；5 版本 × 38 slab × N=5/14，另 1.0.11 全 98 slab × N=5/14 |
+| Zn 应变/原子丢失分类 | 已修正 | 1.0.9/1.0.10：21 全原子应变 + 1 atom-loss（Zn (1,−2,2)，25/30，密度 0.833）；1.0.11+：22 全原子应变（最差 0.897）；图 1/表 1/表 S2/S3/表 4 已同步 |
+| 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8；Table S4、Fig. S2 保持一致 |
+| 期刊格式合规 | 已核对 | 摘要 246 词（Ultramicroscopy 上限 250）；highlights 5 条（54/68/76/66/63 字符）；参考文献按正文首次引用顺序编号；两位通讯作者邮箱均已列出；LaTeX 无 overfull box、无 undefined reference/citation |
+| 参考文献元数据 | 已核对 | ASE DOI `10.1088/1361-648X/aa680e`；Ophus 为 Adv. Struct. Chem. Imaging 3 (2017) 13, DOI `10.1186/s40679-017-0046-1`；Madsen 为 Open Research Europe 1 (2021) 24；PR #282 标为 open |
 
 ## C. 投稿系统需人工完成
 
 - [ ] 选择文章类型（Research Paper）
 - [ ] 说明此前 Micron 投稿情况（JMIC-D-26-00205）
-- [ ] 上传 cover letter、主稿、补充材料、highlights
+- [ ] 上传 cover letter、主稿、补充材料、highlights（PDF；同时准备可编辑 LaTeX：主稿、补充材料、cover letter、`highlights.tex`）
+- [ ] 如投稿系统要求，另行上传英文 point-by-point response（当前 cover letter 已逐条回应；本地 HTML 不作提交附件）
 - [ ] 确认所有作者同意投稿
 - [ ] 确认利益冲突政策
-- [ ] 确认公开仓库包含修订 commit（或按数据可用性声明调整）
+- [ ] 确认公开仓库包含修订 commit（推送前已核对；最终 hash 见收尾记录）
 
 ## D. 历史文件说明
 
 - `paper/chinese_abstract.txt` 已按修订版重写。
 - `paper/paper_creation_process.md`、`paper/reviewer_candidates.md`、旧 `cover_letter.tex` 历史记录与旧 PDF 仅作过程留档，不作为本次投稿依据。
-- 旧版 `supplementary.tex`、旧 `ULTRAM-S-26-00235.pdf`、`manuscript.pdf` 为历史版本，不再作为修订版交付。
+- 旧版 `supplementary.tex`、旧 `ULTRAM-S-26-00235.pdf`、`manuscript.pdf`、旧中文稿 `saed_orthogonalization_zh.tex/.pdf`、`JMIC-D-26-00205.pdf`、`manuscript_micron.pdf` 等仅作历史留档，不再作为修订版交付。

@@ -25,6 +25,7 @@ Usage (from the repository root)::
 
     python revision/prerotation_test.py --out revision/data/prerotation_abtem111.json
     python revision/prerotation_test.py --abtem-site <site> --out revision/data/prerotation_abtem109.json
+    python revision/prerotation_test.py --all-slabs --out revision/data/prerotation_all_abtem111.json
 """
 
 from __future__ import annotations
@@ -82,6 +83,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--abtem-site", default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument(
+        "--all-slabs",
+        action="store_true",
+        help="run all 98 slabs instead of only the 38 default failures",
+    )
     args = ap.parse_args()
 
     if args.abtem_site:
@@ -104,9 +110,14 @@ def main():
             hkl = rec109["hkl"]
             rec111 = next(r for r in status111[cry] if r["hkl"] == hkl)
             st111 = rec111["abtem"]["status"]
-            if st111 not in ("error", "strained_or_atom_loss"):
+            if not args.all_slabs and st111 not in ("error", "strained", "strained_or_atom_loss"):
                 continue
-            group = "early_exit" if st111 == "error" else "strained"
+            if st111 == "error":
+                group = "early_exit"
+            elif st111 in ("strained", "strained_or_atom_loss"):
+                group = "strained"
+            else:
+                group = "default_exact"
 
             if rec109.get("raeo", {}).get("status") == "exact_integer_supercell":
                 matrix = rec109["raeo"]["matrix"]
@@ -163,16 +174,18 @@ def main():
                     "dens=", round(entry.get("density_ratio", float("nan")), 6),
                 )
 
+    groups = ("early_exit", "strained", "default_exact") if args.all_slabs else ("early_exit", "strained")
     summary = {}
     for N in (5, 14):
         summary[str(N)] = {}
-        for group in ("early_exit", "strained"):
+        for group in groups:
             rs = [r for r in records if r["group"] == group and r["max_repetitions"] == N]
             summary[str(N)][group] = dict(Counter(r["status"] for r in rs))
 
     payload = {
         "abtem_version": abtem.__version__,
         "experiment": "rotate raw slab by RAEO angle, then call abtem.orthogonalize_cell",
+        "all_slabs": bool(args.all_slabs),
         "n_records": len(records),
         "summary": summary,
         "records": records,
