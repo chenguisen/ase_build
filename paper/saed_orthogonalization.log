@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 13:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 14:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -770,10 +770,10 @@ Package rerunfilecheck Info: File `saed_orthogonalization.out' has not changed.
 (rerunfilecheck)             Checksum: 7B5846B6D542B69AB0E2C830FEB05E71;4852.
  ) 
 Here is how much of TeX's memory you used:
- 15576 strings out of 469411
- 242628 string characters out of 5459244
- 893533 words of memory out of 5000000
- 44256 multiletter control sequences out of 15000+600000
+ 15580 strings out of 469411
+ 242721 string characters out of 5459244
+ 893550 words of memory out of 5000000
+ 44259 multiletter control sequences out of 15000+600000
  716804 words of font info for 105 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  74i,9n,79p,2866b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -801,9 +801,9 @@ install/fonts/type1/public/lm/lmsy9.pfb><D:/miniconda3/Library/miktex/texmfs/in
 stall/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/texmfs/ins
 tall/fonts/type1/public/lm/lmtt8.pfb><D:/miniconda3/Library/miktex/texmfs/insta
 ll/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on saed_orthogonalization.pdf (21 pages, 1061447 bytes).
+Output written on saed_orthogonalization.pdf (21 pages, 1063551 bytes).
 PDF statistics:
- 474 PDF objects out of 1000 (max. 8388607)
- 93 named destinations out of 1000 (max. 500000)
+ 478 PDF objects out of 1000 (max. 8388607)
+ 94 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
 

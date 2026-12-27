@@ -7,6 +7,10 @@ name = "ase_build"
 version = "0.1.0"
 description = "ASE Surface Orthogonalization Investigation"
 requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+]
 dependencies = [
     "numpy",
     "ase",

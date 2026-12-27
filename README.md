@@ -4,7 +4,7 @@ This repository accompanies the revised manuscript *Certified orthogonal slabs f
 
 The original submission proposed a hybrid integer-search / Gram--Schmidt fallback. That fallback was removed in this revision because Gram--Schmidt preserves the lattice only when its projection coefficient is an integer. The revised method, rotation-aware exact orthogonalization (RAEO), searches for an exact orthogonal integer pair, builds the supercell, and rigidly rotates it onto the Cartesian axes. It never applies strain or an unguarded projection.
 
-The construction is library-independent: it uses only integer lattice algebra and a rigid rotation. abTEM is used as the programming and SAED validation platform, not as a premise of the method.
+The construction is library-independent: it uses only integer lattice algebra and a rigid rotation. abTEM is used as the programming and SAED validation platform, not as a premise of the method. This is not a claim of priority for rotation-aware orthogonalization: the abTEM tutorial and Dr. Probe's structure-modification dialog (`Auto Orient & Size`) already provide related capabilities; see Section 4.1 of the manuscript for the prior art and for what RAEO adds.
 
 ## Revised analysis
 
@@ -18,7 +18,7 @@ The construction is library-independent: it uses only integer lattice algebra an
 - `revision/original/` — submitted LaTeX files, kept for comparison.
 - `paper/ULTRAM-R1-manuscript.pdf` — revised manuscript.
 - `paper/ULTRAM-R1-supplementary.pdf` — revised supplementary material.
-- `revision_changes.html` — change-tracking record (location, reason, result).
+- `revision_changes.html` — change-tracking record (location, reason, result); maintained locally and not included in the public repository because it quotes reviewer comments.
 
 ## Quick reproduction
 
@@ -41,3 +41,7 @@ The abTEM 1.0.10, 1.0.11, 1.0.12, and 1.1.0 surveys used isolated installs of th
 The top-level `orthogonalize.py` now provides `orthogonalize_raeo`. The old `orthogonalize_gs` name remains only as a deprecated compatibility alias and delegates to RAEO. `orthogonalize_original` is retained for comparison with abTEM and may apply strain.
 
 RAEO also applies a guarded numerical-noise cleanup for off-diagonal components at most `1e-6` relative to the largest cell length, matching the scale of the upstream v1.0.11 guard. Above that threshold it performs the exact integer search and refuses if no exact pair exists; it does not return a strained cell.
+
+## License
+
+The analysis code in this repository is released under the GNU General Public License, version 3 or later (GPL-3.0-or-later); see [LICENSE](LICENSE). abTEM, which the analysis imports, is GPL-3.0. The manuscript text and figures are not covered by this license and remain the copyright of their authors.
