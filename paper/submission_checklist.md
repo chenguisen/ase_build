@@ -14,7 +14,7 @@
 | 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C17、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C18、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
 | 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、CIF、JSON、图 |
 
 ## B. 稿件声明核对
@@ -25,7 +25,8 @@
 | 方法库无关性 | 已补强 | §2.5 Proposition 1 + 证明；abTEM 仅为实现与验证平台 |
 | 数据与代码可用性 | 已更新 | 指向 `revision/` 及公开仓库；代码以 GPL-3.0-or-later 发布；仓库主分支已包含修订与许可 |
 | 开源许可 | 已补充 | 根目录 `LICENSE`（GPL-3.0-or-later，与依赖 abTEM 的 GPL-3.0 兼容）；README、`pyproject.toml` 与正文 Data availability 同步；论文文字与图不在代码许可范围 |
-| 利益冲突声明 | 已保留 | 无已知竞争性利益 |
+| 作者单位 | 已更新 | G.S. Chen：Materials and Structural Analysis, Thermo Fisher Scientific, Shanghai 201203, China；主稿标题页、cover letter、PDF 与修改记录同步；邮箱暂保留 `chen1996@hnu.edu.cn` |
+| 利益冲突声明 | 已更新 | G.S. Chen 与 Thermo Fisher Scientific 的关联（电子显微镜制造商）已披露；其余作者声明无已知竞争性利益；PR #291 作者身份继续披露 |
 | 基金致谢 | 已保留 | NSFC 12304007；海南 524RC471；湖南 2026JJ90060 |
 | CRediT | 已保留 | J. Yan / Y.T. He / G.S. Chen |
 | 生成式 AI 声明 | 已保留 | DeepSeek 用于代码、排版、语言等；作者负责 |
