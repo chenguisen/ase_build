@@ -1,4 +1,6 @@
-# 论文创作过程记录
+# 论文创作过程记录（历史文件）
+
+> 说明：本文件记录 2026-09-16 前后的早期创作过程，标题、方法（hybrid GS）和图表均已被 Revision R1 取代。当前版本请以 `paper/ULTRAM-R1-manuscript.pdf` 和 `revision_changes.html` 为准。
 
 ## 论文信息
 

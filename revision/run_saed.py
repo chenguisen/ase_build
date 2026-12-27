@@ -69,8 +69,12 @@ def main():
         metrics[f"Al_{key}_raeo"] = np.load(out / f"saed_Al_{key}_raeo.npz")["pattern"]
 
     pair_metrics = {}
+    pair_metrics_masked = {}
     for a, b in [("112", "121"), ("112", "211"), ("121", "211")]:
         pair_metrics[f"{a}_vs_{b}"] = compare_images(metrics[f"Al_{a}_raeo"], metrics[f"Al_{b}_raeo"])
+        pair_metrics_masked[f"{a}_vs_{b}"] = compare_images(
+            metrics[f"Al_{a}_raeo"], metrics[f"Al_{b}_raeo"], r_inner=5.0
+        )
         print("pair", a, b, pair_metrics[f"{a}_vs_{b}"], flush=True)
 
     # Same-atom-count (60) comparison: abTEM's exact 60-atom cell and a 5x
@@ -89,6 +93,7 @@ def main():
     summary = {
         "abtem_version": abtem.__version__,
         "al_112_121_211_raeo": pair_metrics,
+        "al_112_121_211_raeo_central_masked_r5": pair_metrics_masked,
         "al_211_60_atoms": same_n,
         "grid": {"n": n, "extent_mrad": 70.0},
     }

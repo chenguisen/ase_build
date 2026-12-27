@@ -188,7 +188,7 @@ def build_saed_figures(out, data_dir):
     fig.text(
         0.5,
         0.005,
-        "Display: common logarithmic greyscale of raw intensities (no blur, power transform, background, noise, or clipping).",
+        "Display: common logarithmic greyscale (floor 1e7) of unprocessed raw intensities, central +/-22 mrad view; metrics use the full raw arrays.",
         ha="center",
         fontsize=8,
     )

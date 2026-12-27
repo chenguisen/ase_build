@@ -34,7 +34,7 @@ python revision/summarize.py
 python revision/noise_test.py --abtem-site .envs/abtem111 --out revision/data/noise_abtem111.json
 ```
 
-The abTEM 1.0.10, 1.0.11, and 1.1.0 surveys used isolated installs of the released wheels. The outputs are in `revision/data/survey_abtem110.json`, `survey_abtem111.json`, and `survey_abtem1100.json`.
+The abTEM 1.0.10, 1.0.11, 1.0.12, and 1.1.0 surveys used isolated installs of the released wheels. The outputs are in `revision/data/survey_abtem110.json`, `survey_abtem111.json`, `survey_abtem112.json`, and `survey_abtem1100.json`.
 
 ## Compatibility note
 

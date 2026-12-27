@@ -48,6 +48,15 @@ def orthogonalize_raeo(atoms_in, max_repetitions=5):
             f"No exact orthogonal integer pair found within N={max_repetitions}; "
             "refusing to strain or project the cell."
         )
+    if result.noise_cleaned:
+        import warnings
+
+        warnings.warn(
+            "RAEO removed sub-precision off-diagonal noise; the returned cell is "
+            "numerically cleaned, not an integer-certified transformation.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return result.atoms
 
 

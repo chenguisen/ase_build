@@ -1,44 +1,46 @@
-# Ultramicroscopy 投稿材料清单（2026-09-16）
+# Ultramicroscopy 投稿材料清单（Revision R1，2026-12-27）
 
-- **目标期刊**：Ultramicroscopy（Elsevier）｜主编：**Prof. Angus I. Kirkland**（University of Oxford）
-- **投稿方式**：Elsevier Editorial Manager
-- **状态说明**：本次已对全部投稿文件完成更新并重新编译，**5 个文档编译日志均零错误、零未定义引用**；4 个英文文档已完成字体修复（Type1 嵌入 + Unicode 映射，PDF 文字复制不再乱码）
+- 目标期刊：Ultramicroscopy（Elsevier）；主编 Prof. Angus I. Kirkland
+- 稿件编号：ULTRAM-D-26-00176（Reviewer 1 五条意见）
+- 本清单对应修订版文件，历史版本保留在 `paper/` 与 `revision/original/`。
 
-## A. 投稿文件（全部就绪）
+## A. 修订交付文件
 
-| 文件 | 路径 | 状态 | 说明 |
-|---|---|---|---|
-| 主文稿 LaTeX | paper/saed_orthogonalization.tex | ✓ 已更新 | 通讯邮箱 chen1996@hnu.edu.cn（\ead）；AI 声明按 Elsevier 2026-06 政策重写并移至参考文献前；新增利益冲突声明；参考文献已按正文首次引用顺序编号（Elsevier 编号制） |
-| 主文稿 PDF | paper/saed_orthogonalization.pdf | ✓ 18 页 | 日志零错误 |
-| 补充材料 | paper/supplementary.tex / .pdf | ✓ 6 页 | 含 Fig. S1–S3 |
-| Highlights | paper/highlights.tex / .pdf | ✓ 1 页 | 5 条，全部 ≤85 字符（实测 76/71/73/68/68） |
-| Cover Letter | paper/cover_letter.tex / .pdf | ✓ 2 页 | 抬头 Prof. Kirkland；含先前投稿说明、6 位推荐审稿人、通讯邮箱 |
-| 推荐审稿人名单 | paper/reviewer_candidates.md | ✓ | 6 正选 + 1 备选；含邮箱（附来源）、推荐理由、COI 核查；2026-09-16 完成真实性独立复核（7/7 通过，见该文件第六节） |
-| 中文版（内部参考，非投稿必需） | paper/saed_orthogonalization_zh.tex / .pdf | ✓ 18 页 | 与英文版声明同步更新 |
+| 文件 | 路径 | 状态 |
+|---|---|---|
+| 修订主稿 PDF | `paper/ULTRAM-R1-manuscript.pdf` | 21 页 |
+| 修订主稿 LaTeX | `paper/saed_orthogonalization.tex` | 已更新 |
+| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 6 页，Table S1–S4、Fig. S1–S2 |
+| 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
+| 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
+| 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C16、前后对照、验证清单 |
+| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、CIF、JSON、图 |
 
-## B. 稿内声明核对（Elsevier / Ultramicroscopy）
+## B. 稿件声明核对
 
 | 声明 | 状态 | 说明 |
 |---|---|---|
-| AI 使用声明 | ✓ | 标题 "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process"；位于参考文献之前；含工具名、用途（代码开发/绘图脚本、LaTeX 排版、翻译校对、文献检索、语言润色）与作者担责句 |
-| 利益冲突声明 | ✓ 本次新增 | 无已知竞争性利益的标准声明 |
-| 数据与代码可用性 | ✓ | GitHub 链接 + PR #291/#345 状态 |
-| CRediT 作者贡献 | ✓ | 3 位作者 |
-| 致谢 / 基金 | ✓ | NSFC 12304007、海南 524RC471、湖南 2026JJ90060 |
-| 补充材料引用 | ✓ | 正文引用 S1–S3 与 supplementary.pdf |
+| 标题 | 已更新 | 不再限定 abTEM：Certified orthogonal slabs for multislice simulations: a rotation-aware integer-supercell method |
+| 方法库无关性 | 已补强 | §2.5 Proposition 1 + 证明；abTEM 仅为实现与验证平台 |
+| 数据与代码可用性 | 已更新 | 指向 `revision/` 及公开仓库；提交前需确认仓库主分支已包含修订 |
+| 利益冲突声明 | 已保留 | 无已知竞争性利益 |
+| 基金致谢 | 已保留 | NSFC 12304007；海南 524RC471；湖南 2026JJ90060 |
+| CRediT | 已保留 | J. Yan / Y.T. He / G.S. Chen |
+| 生成式 AI 声明 | 已保留 | Deepseek 用于代码、排版、语言等；作者负责 |
+| 补充材料引用 | 已更新 | 正文引用 Table S4、Fig. S2，补充材料编号一致 |
 
-## C. 投稿系统中需人工完成的步骤
+## C. 投稿系统需人工完成
 
 - [ ] 选择文章类型（Research Paper）
-- [ ] 说明先前投稿情况（JMIC-D-26-00205 / Micron 未能凑齐审稿人；Cover Letter 已写明）
-- [ ] 录入推荐审稿人（见 reviewer_candidates.md，已真实性复核；已主动排除 abTEM 维护者 T. Susi / J. Madsen）
-- [ ] 利益冲突政策确认（no known competing interests）
-- [ ] 全体作者确认投稿（all authors approved）
-- [ ] 按 EM 提示上传文件（建议：cover letter → 主稿 tex/pdf → supplementary → highlights）
+- [ ] 说明此前 Micron 投稿情况（JMIC-D-26-00205）
+- [ ] 上传 cover letter、主稿、补充材料、highlights
+- [ ] 确认所有作者同意投稿
+- [ ] 确认利益冲突政策
+- [ ] 确认公开仓库包含修订 commit（或按数据可用性声明调整）
 
-## D. 遗留事项与建议
+## D. 历史文件说明
 
-- [ ] 用 abTEM 1.0.10 复跑 10 个晶带轴验证（长期备忘；不影响本次投稿文件）
-- [ ] AI 声明中的工具名现为 "Deepseek"——若实际还使用了其他具名工具（如 Qoder 等），请告知后更新
-- [ ] 可选：Elsevier 政策建议 AI 辅助的代码开发同时在 Methods 中简单说明（编辑部可能询问）
-- [ ] chinese_abstract.txt 仍为繁体旧版叙事（"纯 GS 取代整数搜索"），建议与新版中文摘要同步（可选）
+- `paper/chinese_abstract.txt` 已按修订版重写。
+- `paper/paper_creation_process.md`、`paper/reviewer_candidates.md`、旧 `cover_letter.tex` 历史记录与旧 PDF 仅作过程留档，不作为本次投稿依据。
+- 旧版 `supplementary.tex`、旧 `ULTRAM-S-26-00235.pdf`、`manuscript.pdf` 为历史版本，不再作为修订版交付。

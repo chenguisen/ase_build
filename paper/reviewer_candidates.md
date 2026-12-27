@@ -1,4 +1,6 @@
-# Ultramicroscopy 推荐审稿人候选名单
+# Ultramicroscopy 推荐审稿人候选名单（历史文件）
+
+> 说明：本名单整理于 2026-09-16，论文标题在此后 Revision R1 中已改为 “Certified orthogonal slabs for multislice simulations: a rotation-aware integer-supercell method”。名单本身仍作为历史记录保留，投稿前请以当前 cover letter 为准。
 
 - **论文**：Resolving orientation-dependent cell orthogonalization failures in abTEM multislice simulations via a hybrid integer-search and Gram–Schmidt approach
 - **作者**：J. Yan（湖南工学院）、Y.T. He（海南大学）、G.S. Chen（北京科学智能研究院 / 海南大学）

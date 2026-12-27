@@ -31,6 +31,17 @@
         "strained": 22
       }
     },
+    "1.0.12": {
+      "Al": {
+        "exact": 41,
+        "error": 8
+      },
+      "Zn": {
+        "exact": 19,
+        "error": 8,
+        "strained": 22
+      }
+    },
     "1.1.0": {
       "Al": {
         "exact": 41,

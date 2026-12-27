@@ -20,6 +20,26 @@
       "max_relative_difference": 0.0024129450289392448
     }
   },
+  "al_112_121_211_raeo_central_masked_r5": {
+    "112_vs_121": {
+      "pearson": 0.9998658043956875,
+      "relative_l2": 0.04650003158353656,
+      "max_abs_difference": 107937792.0,
+      "max_relative_difference": 0.0438382507952358
+    },
+    "112_vs_211": {
+      "pearson": 0.9999037250266662,
+      "relative_l2": 0.017908254783149412,
+      "max_abs_difference": 27459072.0,
+      "max_relative_difference": 0.011152328231250433
+    },
+    "121_vs_211": {
+      "pearson": 0.9998645338975495,
+      "relative_l2": 0.059833848329019286,
+      "max_abs_difference": 135396864.0,
+      "max_relative_difference": 0.05751105134852386
+    }
+  },
   "al_211_60_atoms": {
     "pearson": 0.9948148961232128,
     "relative_l2": 0.10174493926096807,

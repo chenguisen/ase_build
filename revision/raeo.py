@@ -170,11 +170,14 @@ def orthogonalize_raeo(
     orth_tol: float = 1e-8,
     numerical_tol: float = 1e-6,
 ) -> Optional[RAEOResult]:
-    """Return a certified, strain-free, orthogonal supercell, or ``None``.
+    """Return a strain-free orthogonal result, or ``None``.
 
     ``None`` means that no exact orthogonal integer pair was found within the
     requested repetition bound.  The function never falls back to a projection
-    that can change the crystal.
+    that can change the crystal.  The integer-search branch returns an integer
+    matrix and passes the atom-count/volume/density checks.  A cell handled by
+    the sub-precision numerical guard is returned with ``noise_cleaned=True``
+    and an identity matrix; it is not an integer-certified transformation.
     """
 
     gauge = slab_gauge_error(atoms)
@@ -182,10 +185,16 @@ def orthogonalize_raeo(
         raise ValueError(
             f"RAEO expects a slab with in-plane vectors in xy; gauge error={gauge:.3e} A"
         )
+    gauge_cell = np.asarray(atoms.cell, dtype=float)
+    if gauge_cell[1, 1] <= 0.0 or gauge_cell[2, 2] <= 0.0:
+        raise ValueError(
+            "RAEO requires the right-handed slab gauge with b_y > 0 and c_z > 0"
+        )
     raw = atoms.copy()
     raw.wrap()
     cell = np.asarray(raw.cell, dtype=float)
     rel_off = _relative_off_diagonal(cell)
+    volume_in = float(abs(np.linalg.det(cell)))
 
     # Numerical-noise guard, equivalent in spirit to the guarded branch of
     # abTEM v1.0.11: a cell that differs from orthogonal only at sub-precision
@@ -209,6 +218,13 @@ def orthogonalize_raeo(
         cleaned = raw.copy()
         cleaned.set_cell(np.diag(np.diag(cell)))
         cleaned.wrap()
+        if len(cleaned) != len(raw):
+            raise RuntimeError("RAEO numerical-noise cleanup changed the atom count")
+        volume_out = float(abs(np.linalg.det(cleaned.cell)))
+        if abs(volume_out - volume_in) > numerical_tol * volume_in:
+            raise RuntimeError(
+                "RAEO numerical-noise cleanup changed the cell volume beyond tolerance"
+            )
         return RAEOResult(
             atoms=cleaned,
             matrix=(1, 0, 0, 1),
@@ -230,6 +246,13 @@ def orthogonalize_raeo(
         raise RuntimeError(
             f"Atom-count invariant failed: {len(out)} != {index} * {len(raw)}"
         )
+    volume_out = float(abs(np.linalg.det(out.cell)))
+    if abs(volume_out - index * volume_in) > 1e-8 * max(1.0, index * volume_in):
+        raise RuntimeError(
+            f"Volume invariant failed: {volume_out:.6f} != {index} * {volume_in:.6f}"
+        )
+    if abs(len(out) / volume_out - len(raw) / volume_in) > 1e-10 * (len(raw) / volume_in):
+        raise RuntimeError("Density invariant failed")
 
     a, b, _ = np.asarray(raw.cell, dtype=float)
     u = p * a + q * b

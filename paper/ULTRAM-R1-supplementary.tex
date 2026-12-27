@@ -27,6 +27,9 @@
 }
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
 \title{Supplementary Material for\\Certified orthogonal slabs for multislice simulations: a rotation-aware integer-supercell method}
 \author{J. Yan, Y.T. He, G.S. Chen}
 \date{}
@@ -83,7 +86,7 @@ Let $\mathbf{v}=n_a\mathbf{a}+n_b\mathbf{b}+n_c\mathbf{c}$ with $n_a,n_b,n_c\in[
 
 The early-exit condition in abTEM 1.0.9 is the equality of the target box and the diagonal of the input cell. When the two coincide, the routine returns the input without checking orthogonality; the downstream constructor then raises \texttt{RuntimeError}. The condition occurs for cells whose best orthogonal box has the same diagonal as the raw cell, such as Al (112) and (121). The revised main text treats these as returns, not as successful orthogonalizations.
 
-Table~\ref{tab:S-release} restates the release history with the exact dates read from the public repository. The v1.0.10 source contains the GS fallback introduced by PR \#291~\cite{pr291}; the v1.0.11 and v1.1.0 sources do not contain a GS call in \texttt{orthogonalize\_cell}. They instead guard the diagonal-equality branch, remove only sub-precision off-diagonal components, and raise for larger non-orthogonality. We installed the released wheels in isolation and inspected the source of \texttt{abtem/atoms.py} for each version. The v1.0.11 and v1.1.0 results in Table~\ref{tab:S-release} are therefore not inferred from the PR title alone.
+Table~\ref{tab:S-release} restates the release history with the exact dates read from the public repository. The v1.0.10 source contains the GS fallback introduced by PR \#291~\cite{pr291}; the v1.0.11, v1.0.12 and v1.1.0 sources do not contain a GS call in \texttt{orthogonalize\_cell}. They instead guard the diagonal-equality branch, remove only sub-precision off-diagonal components, and raise for larger non-orthogonality. We installed the released wheels in isolation and inspected the source of \texttt{abtem/atoms.py} for each version. The v1.0.11, v1.0.12 and v1.1.0 results in Table~\ref{tab:S-release} are therefore not inferred from the PR title alone.
 
 \begin{table}[H]
 \centering
@@ -96,6 +99,7 @@ Release & Release date & Behaviour on Al (112)/(121) & Zn strained cells \\
 1.0.9 & 29 Jan 2026 & returned non-orthogonal & 22/49 \\
 1.0.10 & 6 Jul 2026 & GS fallback (PR \#291) & 22/49 \\
 1.0.11 & 22 Oct 2026 & explicit refusal (PR \#345) & 22/49 \\
+1.0.12 & 2 Dec 2026 & same as 1.0.11 & 22/49 \\
 1.1.0 & 14 Dec 2026 & explicit refusal & 22/49 \\
 \bottomrule
 \end{tabular}
@@ -120,7 +124,7 @@ Before the search, RAEO applies the numerical-noise guard described in the main 
 The integer matrix $M$ and rotation angle are returned as the certificate. The full search and construction are in \texttt{revision/raeo.py}; the structural audit is in \texttt{revision/survey.py}. The code never calls a GS projection and never applies an affine strain.
 
 \subsection*{Library independence}
-The construction is independent of abTEM. Let $L=\mathbb{Z}\mathbf{a}\oplus\mathbb{Z}\mathbf{b}\oplus\mathbb{Z}\mathbf{c}$ with $\mathbf{a},\mathbf{b}$ in the $xy$ plane and $\mathbf{c}=c_z\mathbf{e}_z$. For $\mathbf{u}=p\mathbf{a}+q\mathbf{b}$ and $\mathbf{w}=r\mathbf{a}+s\mathbf{b}$ with $p,q,r,s\in\mathbb{Z}$, $D=ps-qr>0$ and $\mathbf{u}\cdot\mathbf{w}=0$, the lattice $L'=\mathbb{Z}\mathbf{u}\oplus\mathbb{Z}\mathbf{w}\oplus\mathbb{Z}\mathbf{c}$ is a sublattice of $L$. In the in-plane basis the substitution matrix is $M=\begin{pmatrix}p&q\\ r&s\end{pmatrix}$ with $\det M=D$, so $[L:L']=D$. The rotation $R\in SO(2)$ that maps the orthogonal pair $(\mathbf{u},\mathbf{w})$ to $(|\mathbf{u}|\mathbf{e}_x,|\mathbf{w}|\mathbf{e}_y)$ is an isometry and therefore preserves all lengths and angles. The new cell contains $D$ parent cells, $D N_{\rm in}$ atoms, and $D$ times the parent volume, so its density is unchanged. These steps use only integer linear algebra and a rigid rotation. The implementation uses ASE \texttt{Atoms} as a container and NumPy arrays for the search; it does not call any abTEM orthogonalization routine. abTEM is used here only as the implementation and SAED validation platform. The same certified cell can be passed to any multislice code that accepts an orthogonal periodic cell; we have not benchmarked other codes here.
+The construction is independent of abTEM. Let $L=\mathbb{Z}\mathbf{a}\oplus\mathbb{Z}\mathbf{b}\oplus\mathbb{Z}\mathbf{c}$ with $\mathbf{a},\mathbf{b}$ in the $xy$ plane, $\mathbf{c}=c_z\mathbf{e}_z$, and $b_y,c_z>0$. For $\mathbf{u}=p\mathbf{a}+q\mathbf{b}$ and $\mathbf{w}=r\mathbf{a}+s\mathbf{b}$ with $p,q,r,s\in\mathbb{Z}$, $D=ps-qr>0$ and $\mathbf{u}\cdot\mathbf{w}=0$, the lattice $L'=\mathbb{Z}\mathbf{u}\oplus\mathbb{Z}\mathbf{w}\oplus\mathbb{Z}\mathbf{c}$ is a sublattice of $L$. In the in-plane basis the substitution matrix is $M=\begin{pmatrix}p&q\\ r&s\end{pmatrix}$ with $\det M=D$, so $[L:L']=D$. The rotation $R\in SO(2)$ that maps the orthogonal pair $(\mathbf{u},\mathbf{w})$ to $(|\mathbf{u}|\mathbf{e}_x,|\mathbf{w}|\mathbf{e}_y)$ is an isometry and therefore preserves all lengths and angles. The new cell contains $D$ parent cells, $D N_{\rm in}$ atoms, and $D$ times the parent volume, so its density is unchanged. These steps use only integer linear algebra and a rigid rotation. The implementation uses ASE \texttt{Atoms} as a container and NumPy arrays for the search; it does not call any abTEM orthogonalization routine. abTEM is used here only as the implementation and SAED validation platform. The same certified cell can be passed to any multislice code that accepts an orthogonal periodic cell; we have not benchmarked other codes here.
 
 \section{Additional structural results}
 \label{sec:S-results}
@@ -141,6 +145,8 @@ Version & Crystal & Exact & Non-orth. & Refused & Strained \\
 1.0.10 & Zn & 27 & 0 & 0 & 22 \\
 1.0.11 & Al & 41 & 0 & 8 & 0 \\
 1.0.11 & Zn & 19 & 0 & 8 & 22 \\
+1.0.12 & Al & 41 & 0 & 8 & 0 \\
+1.0.12 & Zn & 19 & 0 & 8 & 22 \\
 1.1.0 & Al & 41 & 0 & 8 & 0 \\
 1.1.0 & Zn & 19 & 0 & 8 & 22 \\
 RAEO, $N\le14$ & Al & 49 & 0 & 0 & 0 \\
@@ -154,7 +160,7 @@ Figure~\ref{fig:S-zn211} compares the 18-atom strained abTEM cell and the 84-ato
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../revision/figures/figS1_zn211_models.png}
-\caption{HCP Zn (211) at the same scale. Left: abTEM 1.0.9 returns an 18-atom orthogonal cell by strain (density ratio 0.9975). Right: RAEO returns an exact 84-atom index-14 supercell (density ratio 1.0000). Both cells are rotated by $90^\circ$ for display; atoms are shown for one parent cell.}
+\caption{HCP Zn (211) at the same scale. Left: abTEM 1.0.9 returns an 18-atom orthogonal cell by strain (density ratio 0.9975). Right: RAEO returns an exact 84-atom index-14 supercell (density ratio 1.0000). Both cells are rotated by $90^\circ$ for display. Each panel shows one supercell: 18 atoms (three parent cells) for abTEM and 84 atoms (14 parent cells) for RAEO.}
 \label{fig:S-zn211}
 \end{figure}
 
@@ -162,7 +168,7 @@ The 22 strained Zn cells have density ratios between 0.8332 and 0.9999. The larg
 
 \section{The ten-atom Al (121) artifact}
 \label{sec:S-artifact}
-The submitted supplementary Fig.~S1 showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. We attribute the missing atoms to boundary handling in the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}. The boxed (121) panel in the original figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
+The originally submitted supplementary figure (its old Fig.~S1) showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. We attribute the missing atoms to boundary handling in the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}. The boxed (121) panel in the original figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
 
 We do not use the ten-atom model in any comparison. A model with missing atoms is not a valid reference for a diffraction pattern, and an ``orientation-dependent atom count'' inferred from it is not meaningful. RAEO's atom-count invariant ($N_{\rm out}=D N_{\rm in}$) would reject the ten-atom result for (121), where the expected count is 12. Under current ASE 3.30.0 the same integer vectors used by the earlier direct repair produce 12 atoms in our reproduction; the historical 10-atom count is therefore sensitive to the boundary implementation and should not be treated as a crystallographic result. The corrected statement is that Al (112) and (121) both have 12-atom exact cells; the genuine size difference is the 60-atom axis-aligned (211) cell.
 
@@ -186,15 +192,16 @@ python revision/run_saed.py --abtem-site <abtem-1.0.9-site>
 python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
 python revision/summarize.py
 python revision/noise_test.py --abtem-site <abtem-1.0.11-site> --out revision/data/noise_abtem111.json
+python revision/noise_test.py --abtem-site <abtem-1.0.12-site> --out revision/data/noise_abtem112.json
 python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
 \end{lstlisting}
-The 1.0.11 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.
+The 1.0.11, 1.0.12 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.
 
 The repository also contains the original submitted LaTeX files under \texttt{revision/original/} and the revised analysis under \texttt{revision/}. The revision-tracking HTML describes each change, its location, the reason for it, and the verification result.
 
 \section{Near-orthogonal numerical-noise test}
 \label{sec:S-noise}
-The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a general orthogonalization method. To compare its boundary with RAEO, we started from the exact 12-atom Al (110) cell and added off-diagonal noise to $b_x$, to $a_y$, or to both. The noise magnitude is quoted relative to the largest cell length (8.591~\AA). Table~\ref{tab:S-noise} reports the combined-noise case; the single-component cases and the full 30-row data are in \texttt{revision/data/noise\_abtem109.json}, \texttt{noise\_abtem110.json}, and \texttt{noise\_abtem111.json}. Figure~\ref{fig:S-noise} shows the atom count and density of the same case.
+The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a general orthogonalization method. To compare its boundary with RAEO, we started from the exact 12-atom Al (110) cell and added off-diagonal noise to $b_x$, to $a_y$, or to both. The noise magnitude is quoted relative to the largest cell length (8.591~\AA). Table~\ref{tab:S-noise} reports the combined-noise case; the single-component cases and the full 30-row data are in \texttt{revision/data/noise\_abtem109.json}, \texttt{noise\_abtem110.json}, \texttt{noise\_abtem111.json}, and \texttt{noise\_abtem112.json}. Figure~\ref{fig:S-noise} shows the atom count and density of the same case.
 
 \begin{table}[H]
 \centering
@@ -229,11 +236,9 @@ $10^{-2}$ & 12 & 0.9997 & 12 & 0.9997 & refused & -- & -- \\
 
 Three observations follow. First, the v1.0.11 guarded cleanup is useful for sub-precision noise: it returns 12-atom orthogonal cells at every tested level. For noise above the guard, it is the pre-existing axis-aligned strain path that accommodates the deviation; the density ratio is 0.9997 at $10^{-2}$. Second, RAEO's $10^{-6}$ guard matches the upstream threshold for the small-noise branch, but above it RAEO refuses rather than returning a strained cell. This is the deliberate exactness--acceptance trade-off discussed in the main text. Third, the pre-1.0.11 paths can lose atoms at some noise levels (for example eight atoms at $10^{-6}$, $3\times10^{-6}$, and $10^{-4}$), even though the returned cell is orthogonal; v1.0.11 returns 12 atoms in the same cases. This is independent evidence for the boundary-atom problem addressed by PR \#345 and for the need to check atom count and density, not just orthogonality.
 
+The v1.0.12 test gives the same pattern as v1.0.11: 12 atoms at every level and density ratio 0.9997 at $10^{-2}$. The v1.1.0 structural survey also matches v1.0.11 (Table~\ref{tab:S-counts}).
+
 \begin{thebibliography}{9}
-\bibitem{abtemtutorial}
-abTEM documentation, Orthogonal periodic supercells, \url{https://abtem.github.io/doc/dev/user_guide/tutorials/orthogonal_cells.html} (accessed 27 December 2026).
-\bibitem{drprobealn}
-Dr. Probe documentation, Orthogonalization of a hexagonal unit cell of AlN, \url{https://www.er-c.org/barthel/drprobe/example-orthcel-aln.html} (accessed 27 December 2026).
 \bibitem{pr291}
 G.S. Chen, Add Gram--Schmidt fallback to orthogonalize\_cell, abTEM pull request \#291, 2026. \url{https://github.com/abTEM/abTEM/pull/291} (accessed 27 December 2026).
 \bibitem{pr345}
