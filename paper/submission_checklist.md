@@ -45,7 +45,7 @@
 | 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8、Appendix A、Figures S3–S6；Table S4、Fig. S2 保持一致 |
 | SAED 重算 | 已完成 | 改用 abTEM 1.1.0 默认设置（exact propagator、commensurate grids/slicing）重跑；3 个 Al {112} 胞全图 L2 ≤0.0017%、掩去中心 5 px ≤0.0218%；60-vs-60 对照 21.34%、radial r=0.99999988；主稿 §2.7/§2.8/§3.3/§4.4/结论、补充材料 §6、摘要、cover letter、highlights 与中文摘要全部同步 |
 | Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：修复 16 个 refusal，但仍保留 22 个 Zn 应变胞；SAED 条为 1.1.0 的 ≤0.0017% / ≤0.0218%；5 条 ≤85 字符（54/74/76/66/77） |
-| 期刊格式合规 | 已核对 | 摘要 247 词（Ultramicroscopy 上限 250）；highlights 5 条（54/74/76/66/77 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
+| 期刊格式合规 | 已核对 | 摘要 231 词（PDF 文本计数；源文件 227 词；Ultramicroscopy 上限 250）；highlights 5 条（54/74/76/66/77 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
 | 参考文献元数据 | 已核对 | ASE DOI `10.1088/1361-648X/aa680e`；Ophus 为 Adv. Struct. Chem. Imaging 3 (2017) 13, DOI `10.1186/s40679-017-0046-1`；Madsen 为 Open Research Europe 1 (2021) 24；PR #282 标为 open |
 
 ## C. 投稿系统需人工完成
