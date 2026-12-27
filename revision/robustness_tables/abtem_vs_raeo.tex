@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Slabs refused by RAEO at $N\le20$: can abTEM 1.1.0 or a higher-bound RAEO search return an exact cell? Entries are exact/strained for abTEM and exact/refused for RAEO. abTEM was tested at $N=5,14,20,30,40,50$; only eight results, all at $N=30$, were exact. Every other abTEM return was an orthogonal strained cell, not an error, non-orthogonal cell or atom-loss cell.}
+\label{tab:rb-abtem}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Cases & $n$ & abTEM $N=5$ & abTEM $N\le50$ & RAEO $N\le20$ & RAEO $N=30$ \\
+\midrule
+Real high-index & 41 & 0/41 & 8/33 & 0/41 & 37/4 \\
+P1 models & 112 & 0/112 & 0/112 & 0/112 & 0/112 \\
+Total & 153 & 0/153 & 8/145 & 0/153 & 37/116 \\
+\bottomrule
+\end{tabular}
+\end{table}

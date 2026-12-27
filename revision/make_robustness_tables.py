@@ -224,6 +224,60 @@ def main():
         )
     out_lines += ["\\bottomrule", "\\end{longtable}", ""]
     write(out / "real_failures.tex", "\n".join(out_lines))
+
+    # abTEM and higher-bound RAEO on the slabs refused by RAEO at N<=20.
+    abtem = json.loads(
+        Path("revision/data/abtem_on_raeo_failures.json").read_text(encoding="utf-8")
+    )
+    n30_real = json.loads(
+        Path("revision/data/raeo_n30_real_failures.json").read_text(encoding="utf-8")
+    )
+    n30_synth = json.loads(
+        Path("revision/data/raeo_n30_synthetic_failures.json").read_text(encoding="utf-8")
+    )
+    ab = abtem["records"]
+    groups = [
+        ("Real high-index", [r for r in ab if r["family"] == "real"]),
+        ("P1 models", [r for r in ab if r["family"] == "synthetic"]),
+        ("Total", ab),
+    ]
+    lines = [
+        "\\begin{table}[H]",
+        "\\centering",
+        "\\caption{Slabs refused by RAEO at $N\\le20$: can abTEM 1.1.0 or a higher-bound RAEO "
+        "search return an exact cell? Entries are exact/strained for abTEM and exact/refused "
+        "for RAEO. abTEM was tested at $N=5,14,20,30,40,50$; only eight results, all at $N=30$, "
+        "were exact. Every other abTEM return was an orthogonal strained cell, not an error, "
+        "non-orthogonal cell or atom-loss cell.}",
+        "\\label{tab:rb-abtem}",
+        "\\small",
+        "\\begin{tabular}{lrrrrr}",
+        "\\toprule",
+        "Cases & $n$ & abTEM $N=5$ & abTEM $N\\le50$ & RAEO $N\\le20$ & RAEO $N=30$ \\\\",
+        "\\midrule",
+    ]
+    for label, rows in groups:
+        n = len(rows)
+        ab_exact = sum(1 for r in rows if r["abtem_exact_bound"])
+        ab_strained = n - ab_exact
+        if label == "Real high-index":
+            r30 = n30_real
+        elif label == "P1 models":
+            r30 = n30_synth
+        else:
+            r30 = None
+        if r30 is None:
+            r30_exact = n30_real["exact"] + n30_synth["exact"]
+            r30_ref = n30_real["refused"] + n30_synth["refused"]
+        else:
+            r30_exact = r30["exact"]
+            r30_ref = r30["refused"]
+        lines.append(
+            f"{label} & {n} & 0/{n} & {ab_exact}/{ab_strained} & 0/{n} & "
+            f"{r30_exact}/{r30_ref} \\\\"
+        )
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    write(out / "abtem_vs_raeo.tex", "\n".join(lines))
     print("wrote", out)
 
 

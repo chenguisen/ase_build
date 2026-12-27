@@ -15,7 +15,7 @@
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
 | Response to Reviewers | `paper/ULTRAM-R1-response_to_reviewers.pdf` | 7 页，逐条回应 5 点；含审稿意见原文，仅本地/投稿系统，不进入公开仓库 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C30、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C31、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
 | 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test（含 1.1.0）、pre-rotation control、structural atlas、CIF、JSON、图 |
 
 ## B. 稿件声明核对
@@ -42,7 +42,7 @@
 | 版本历史措辞 | 已清理 | 删除关于 fallback “included in v1.0.10 and later / hardened” 的旧声称、incorrect 与 corrected statement 等元话语；§2.3/§3.4 直接客观陈述 v1.0.10 含 GS、v1.0.11 移除、1.1.0 修复 early-exit 但保留 22 个 Zn 应变胞 |
 | 图版文件命名 | 已修正 | Fig. S3/S4 的 abTEM 图版文件名由 `atlas_abtem111` 改为 `atlas_abtem1100`，避免被误读为 1.0.11；图内容为 1.1.0，TeX 引用与日志一致 |
 | 结果展示一致性 | 已加强 | 结构图统一编码：蓝/青原子表示 Al/Zn，绿色轮廓表示 exact，紫色轮廓+浅紫底表示 strained；主稿 §3.2、Fig. 2/3 与补充 Fig. S1、Appendix A 一致；所有直接对照为 1.1.0 |
-| 扩展 RAEO 鲁棒性测试 | 已完成 | 22 个真实晶体 + 3 个 P1 模型，3,147 个 slab/rotation 任务；报告 `revision/RAEO-robustness-report.pdf`（11 页）；发现并修复超胞 patch 覆盖缺陷，原 98-slab 回归无变化；非投稿附件 |
+| 扩展 RAEO 鲁棒性测试 | 已完成 | 22 个真实晶体 + 3 个 P1 模型，3,147 个 slab/rotation 任务；报告 `revision/RAEO-robustness-report.pdf`（13 页）；发现并修复超胞 patch 覆盖缺陷，原 98-slab 回归无变化；RAEO 拒绝的 153 个 slab 上，abTEM 默认全为 strained，abTEM N≤50 仅 8 exact（均被 RAEO N=30 覆盖）；RAEO N=30 解决 37/41 真实晶体拒绝；非投稿附件 |
 | 复现环境 | 已更新 | 主环境 abTEM 1.1.0；1.0.9–1.0.12 仅隔离用于版本审计；`requirements-revision.txt`、README、补充 §6、Response 同步 |
 | 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8、Appendix A、Figures S3–S6；Table S4、Fig. S2 保持一致 |
 | SAED 重算 | 已完成 | 改用 abTEM 1.1.0 默认设置（exact propagator、commensurate grids/slicing）重跑；3 个 Al {112} 胞全图 L2 ≤0.0017%、掩去中心 5 px ≤0.0218%；60-vs-60 对照 21.34%、radial r=0.99999988；主稿 §2.7/§2.8/§3.3/§4.4/结论、补充材料 §6、摘要、cover letter、highlights 与中文摘要全部同步 |

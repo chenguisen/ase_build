@@ -1,0 +1,1131 @@
+{
+  "bound": 30,
+  "family": "synthetic",
+  "n": 112,
+  "exact": 0,
+  "refused": 112,
+  "elapsed_s": 371.3,
+  "records": [
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 39.181127700001525
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 39.49139529999957
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.5626140999957
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.58919199999946
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "result": null,
+      "seconds": 38.85152019999805
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.046877299995685
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 39.495986200003244
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 39.48895780000021
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.99411749999854
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.89120510000066
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 39.62633569999889
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "result": null,
+      "seconds": 38.09907060000114
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.21715879999829
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "result": null,
+      "seconds": 39.025858699998935
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.29060970000137
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 36.902948599999945
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 39.357572699998855
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 37.660638800000015
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.00844640000287
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.51900439999736
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 37.99781510000321
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.82585789999575
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.83573450000404
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 37.54845419999765
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.22879169999942
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 38.35102639999968
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.181961900001625
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.847134800002095
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.71558210000512
+    },
+    {
+      "structure": "P_orth_model",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 37.335145199998806
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.39560530000017
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.39389609999489
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 37.71740309999586
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        0,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.99586969999655
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.715845400001854
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.62726799999655
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -2,
+        0
+      ],
+      "result": null,
+      "seconds": 38.967549100001634
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "result": null,
+      "seconds": 37.85700980000547
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.53316839999752
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.415368499998294
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.50260619999608
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.16998639999656
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -1,
+        0
+      ],
+      "result": null,
+      "seconds": 38.51470130000234
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 37.22132859999692
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.68625410000095
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.42511409999861
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "result": null,
+      "seconds": 38.30780640000012
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.36635319999914
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 39.70718679999845
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.05224100000487
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.63572700000077
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        2,
+        0
+      ],
+      "result": null,
+      "seconds": 38.84936369999923
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.56998019999446
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "result": null,
+      "seconds": 37.89967289999913
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.610983400001714
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.62357140000677
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.71214090000285
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 36.822864200003096
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 37.604376299997966
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 38.26084239999909
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.71508050000557
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.993322200003604
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.957556499997736
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 38.428667200001655
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 37.95678620000399
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.746912099995825
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 39.01876240000274
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.53551259999949
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.22620370000368
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 36.932662399995024
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.314756599997054
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "result": null,
+      "seconds": 39.348128700003144
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        0,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 39.561578000000736
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -2,
+        0
+      ],
+      "result": null,
+      "seconds": 37.508170499997505
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 39.783785999999964
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.536394200004
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "result": null,
+      "seconds": 37.94606219999696
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 39.50249369999801
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.2919796999995
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -1,
+        0
+      ],
+      "result": null,
+      "seconds": 39.66907380000339
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 38.827768000002834
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 38.553681999997934
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "result": null,
+      "seconds": 38.78854570000112
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "result": null,
+      "seconds": 38.418182599998545
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "result": null,
+      "seconds": 39.47816800000146
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "result": null,
+      "seconds": 39.31041180000466
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.935887400002684
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.7465497000012
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 36.73348879999685
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "result": null,
+      "seconds": 38.871985000005225
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.399725700001
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 37.949336500001664
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.167919899999106
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        2,
+        0
+      ],
+      "result": null,
+      "seconds": 38.443331900001795
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 38.13886730000377
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "result": null,
+      "seconds": 37.487912399999914
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.98252969999885
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "result": null,
+      "seconds": 37.882442599999194
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.04351109999698
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -1,
+        -1
+      ],
+      "result": null,
+      "seconds": 39.250181199997314
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -1,
+        1
+      ],
+      "result": null,
+      "seconds": 37.80315229999542
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -1,
+        0
+      ],
+      "result": null,
+      "seconds": 37.202506500005256
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "result": null,
+      "seconds": 36.675628199998755
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "result": null,
+      "seconds": 36.80865629999607
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.54557580000255
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "result": null,
+      "seconds": 37.81820900000457
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "result": null,
+      "seconds": 37.65211270000145
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        1,
+        0
+      ],
+      "result": null,
+      "seconds": 36.16282520000095
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "result": null,
+      "seconds": 26.27896199999668
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "result": null,
+      "seconds": 26.410278299998026
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "result": null,
+      "seconds": 26.007052400003886
+    },
+    {
+      "structure": "P_triclinic_model",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "result": null,
+      "seconds": 25.960892900002364
+    }
+  ],
+  "workers": 12
+}

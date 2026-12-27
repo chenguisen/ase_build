@@ -23,7 +23,9 @@ Only `paper/ULTRAM-R1-manuscript.pdf`, `paper/ULTRAM-R1-supplementary.pdf`, `pap
 - `revision/broad_robustness.py` — extended RAEO robustness survey across 22 real crystals and three P1 stress lattices (3,147 slab/rotation jobs).
 - `revision/summarize_robustness.py`, `make_robustness_figures.py`, `make_robustness_tables.py` — aggregates, figures and LaTeX tables for that report.
 - `revision/check_raeo_regression.py` — checks the current RAEO implementation against the original 98-slab Al/Zn survey.
-- `revision/RAEO-robustness-report.pdf` and `.tex` — 11-page technical report on the extended robustness tests (not part of the R1 submission package).
+- `revision/abtem_on_raeo_failures.py` — runs abTEM 1.1.0 (N=5 to N=50) on all 153 slabs refused by RAEO at N<=20.
+- `revision/raeo_bound_escalation.py` — runs RAEO at a larger bound on the refused slabs (N=30 follow-up).
+- `revision/RAEO-robustness-report.pdf` and `.tex` — 13-page technical report on the extended robustness tests (not part of the R1 submission package).
 - `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
 - `revision/data/prerotation_*.json` — pre-rotation control records and summary for abTEM 1.0.9, 1.0.10, 1.0.11, 1.0.12, and 1.1.0.
 - `revision/data/prerotation_all_abtem111.json` — full 98-slab pre-rotation control for abTEM 1.0.11 (196 records).
@@ -97,10 +99,13 @@ python revision/summarize_robustness.py
 python revision/make_robustness_figures.py
 python revision/make_robustness_tables.py
 python revision/check_raeo_regression.py
+python revision/abtem_on_raeo_failures.py --abtem-site .envs/abtem1100
+python revision/raeo_bound_escalation.py --family real --bound 30 --out revision/data/raeo_n30_real_failures.json
+python revision/raeo_bound_escalation.py --family synthetic --bound 30 --out revision/data/raeo_n30_synthetic_failures.json
 cd revision && pdflatex RAEO-robustness-report.tex && cd ..
 ```
 
-The expanded tests found and fixed an under-sized repetition-patch bug in `revision/raeo.py` for exact pairs with large negative components; `check_raeo_regression.py` confirms that the original 98 Al/Zn slab results (index, atom count, matrix) are unchanged. The data are in `revision/data/raeo_robustness.json`, `raeo_robustness_summary.json` and `raeo_regression.json`.
+The expanded tests found and fixed an under-sized repetition-patch bug in `revision/raeo.py` for exact pairs with large negative components; `check_raeo_regression.py` confirms that the original 98 Al/Zn slab results (index, atom count, matrix) are unchanged. On the 153 slabs refused by RAEO at N<=20, abTEM 1.1.0 returns strained cells for all 153 at default; even up to N=50 only eight become exact, all of which RAEO also solves at N=30. RAEO at N=30 resolves 37 of the 41 real-crystal refusals (four beta-Sn remain) and none of the 112 P1 refusals. The data are in `revision/data/raeo_robustness.json`, `raeo_robustness_summary.json`, `raeo_regression.json`, `abtem_on_raeo_failures.json` and `raeo_n30_*_failures.json`.
 
 ## Compatibility note
 
