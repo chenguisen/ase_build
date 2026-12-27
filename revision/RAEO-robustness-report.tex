@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Extended robustness test of rotation-aware exact orthogonalization (RAEO) across crystal structures}\\[0.4em]
+\large Technical test report}
+\author{Prepared for the RAEO manuscript team}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The original structural audit of RAEO covered 49 low-index slabs of FCC Al and 49 of HCP Zn. This report extends the test to 22 real crystals spanning 13 structure types and four crystal systems, plus three one-atom P1 model lattices that complete the orthorhombic, monoclinic and triclinic cases. We ran 3,147 slab jobs: 1,225 in a breadth suite (all 25 structures, 49 canonical orientations each), 1,740 in a high-index suite (12 real crystals, 145 orientations each), and 182 in-plane rotation checks. All 1,078 real-crystal breadth slabs returned certified exact cells within $N\le20$ (1,075 already within $N\le14$; only three Bi slabs required $N=20$). In the high-index real-crystal suite, 1,699 of 1,740 slabs returned exact cells and 41 were refused. All 41 refusals, and all 112 refusals of the synthetic P1 models, occurred on oblique in-plane cells; every rectangular or hexagonal in-plane cell succeeded. The 182 rotation checks were perfectly consistent: 162 cases returned the same minimal index after rotation, 20 were refused both before and after rotation, and there were no index mismatches or input-gauge failures. Every exact return passed integer-matrix, atom-count, volume and density certificate checks. During test development we found and fixed an under-sized repetition-patch bug in the supercell builder that affected highly skewed exact pairs; the original 98-slab Al/Zn survey is unchanged by the fix. RAEO is therefore robust for the high-symmetry and low-index cases that dominate the manuscript, but it is not universally applicable: low-symmetry oblique lattices and some high-index cuts can require very large cells or admit no exact orthogonal pair within the tested bound. In those cases RAEO refuses rather than strains.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and test set}
+\label{sec:scope}
+
+This report tests RAEO itself, not abTEM. The structural survey in the manuscript uses abTEM~1.1.0 as the comparison platform; the present study asks a different question: given a wide range of parent crystals and slab orientations, how often can RAEO find and certify an exact orthogonal integer supercell, and what happens when it cannot?
+
+The real-crystal set contains 22 materials:
+\begin{itemize}\itemsep0.1em
+\item \textbf{cubic (14):} Al, Cu (fcc); Fe, W (bcc); Si, Ge (diamond); GaAs, ZnS (zincblende); NaCl, MgO (rocksalt); CaF$_2$, CeO$_2$ (fluorite); CsCl (CsCl-type); SrTiO$_3$ (perovskite).
+\item \textbf{hexagonal (5):} Mg, Ti, Zn (hcp); ZnO, GaN (wurtzite).
+\item \textbf{tetragonal (2):} $\beta$-Sn (bct); TiO$_2$ (rutile).
+\item \textbf{rhombohedral (1):} Bi (A7).
+\end{itemize}
+To probe the missing orthorhombic, monoclinic and triclinic geometries without introducing uncertain atomic coordinates, we added three one-atom P1 model lattices: an orthorhombic cell ($a,b,c=3.3136,10.473,4.3748$~\AA), a monoclinic cell ($a,b,c=5,6,7$~\AA, $\beta=100^\circ$), and a triclinic cell ($a,b,c=5,6,7$~\AA, $\alpha=78^\circ$, $\beta=83^\circ$, $\gamma=71^\circ$). These are lattice-geometry stress cases, not claimed equilibrium phases. Together the real and model cells cover all seven crystal systems, 13 real structure types and three P1 models.
+
+The slabs were built with \texttt{ase.build.surface(host, hkl, layers=3, periodic=True)}. The in-plane lattice is independent of the number of layers, so three layers were used throughout. Canonical primitive integer triples were generated with the first non-zero component positive; cutoff $|h|,|k|,|l|\le2$ gives 49 orientations per structure, and $|h|,|k|,|l|\le3$ gives 145.
+
+\begin{table}[H]
+\centering
+\caption{Test matrix. ``Breadth'' uses all 25 structures and 49 orientations. ``High-index'' uses the twelve real structures marked below and 145 orientations. ``Rotation'' uses seven structures and 13 low-index orientations at two in-plane rotation angles.}
+\label{tab:rb-matrix}
+\small
+\begin{tabular}{lrr}
+\toprule
+Suite & Structures & Slab jobs \\
+\midrule
+Breadth & 25 & $25\times49=1{,}225$ \\
+High-index & 12 & $12\times145=1{,}740$ \\
+Rotation & 7 & $7\times13\times2=182$ \\
+\midrule
+Total & --- & 3,147 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 12 high-index structures are Al, Fe, Si, GaAs, NaCl, CaF$_2$, SrTiO$_3$, Mg, ZnO, $\beta$-Sn, TiO$_2$ and Bi. The seven rotation structures are Al, Fe, Si, Mg, ZnO, SrTiO$_3$ and the triclinic P1 model. Geometry and atom counts are recorded for every slab in the deposited JSON data.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{RAEO search and bounds}
+
+RAEO searches integer in-plane combinations $\mathbf u=p\mathbf a+q\mathbf b$ and $\mathbf w=r\mathbf a+s\mathbf b$ for an exactly orthogonal pair, builds the corresponding supercell, and rotates it rigidly onto the Cartesian axes. The primary search used $N=5$ (the manuscript default), followed by $N=14$ and, only for slabs that were still unresolved, $N=20$. For the high-index and breadth suites, a minimal-index pair found at any of the three bounds is reported with the bound at which it was first found. Rotation checks used $N=14$ only.
+
+\subsection{Certificate and failure definitions}
+
+An exact return must satisfy: integer transformation with $|\det M|=D$ equal to the reported index; $N_{\rm out}=D N_{\rm in}$; volume ratio $D$; density ratio $1$; and orthogonality to the input tolerance. These checks are evaluated independently from the returned atom set. A return that does not satisfy them would be counted as an error.
+
+A refusal means that RAEO returned no structure at the tested bound. It is not an error and not a strained return. For opaque/oblique cells, refusal can mean (i) no exact orthogonal integer pair exists, or (ii) such a pair exists but requires coefficients larger than the bound. The present tests cannot distinguish these two cases in general, so we report refusals as ``not found within the tested bound''.
+
+\subsection{In-plane geometry and failure analysis}
+
+For each slab we recorded the in-plane lengths $a,b$, the angle $\gamma$ and an in-plane classification: rectangular ($\gamma=90^\circ$), hexagonal ($a=b$, $\gamma=60^\circ$ or $120^\circ$), or oblique (everything else). The purpose is to identify whether failures are associated with generic oblique geometry rather than with a particular chemistry or atom count.
+
+\subsection{Rotation invariance}
+
+For seven structures, 13 low-index orientations were tested at in-plane rotations of $17^\circ$ and $43^\circ$ about $z$. After rotation the slab was restored to the right-handed slab gauge (if necessary by reversing an in-plane vector) before calling RAEO. The resulting minimal index was compared with the unrotated breadth result at the same orientation. Rotation changes the input Cartesian frame but not the 2D lattice, so a frame-independent exact search should return the same index.
+
+\subsection{Bound escalation}
+
+For every breadth or high-index slab that failed at $N\le14$, the search was repeated at $N=20$. This distinguishes bound-limited refusals from refusals that persist to the largest tested bound. We did not attempt to prove non-existence of an exact pair.
+
+\subsection{Supercell-patch coverage correction}
+\label{sec:fix}
+
+The expanded tests exposed one implementation defect. In the original builder, the raw slab was repeated $m\times m$ times with $m=\max(|p|,|q|,|r|,|s|)+2$, starting from the origin. When the exact pair had large negative components, for example $(-7,6,-7,-6)$ for the triclinic (100) slab, the fundamental parallelogram of the supercell extended into negative in-plane coordinates and the repetition patch did not cover it. The builder then dropped atoms before wrapping. The atom-count invariant caught the problem and RAEO raised \texttt{RuntimeError} (207 atoms returned versus $84\times3=252$ expected); it did not return a corrupted structure. The fix repeats the raw cell over the full bounding box of the parallelogram with corners $0,(p,q),(r,s),(p+r,q+s)$, translates the patch to include negative coordinates, and then wraps. The same triclinic (100) slab now returns 252 atoms with $D=84$; the triclinic (001) case returns 180 atoms with $D=60$. A regression run on the original 98 Al/Zn slabs returned zero differences in minimal index, atom count and integer matrix.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Breadth suite}
+
+Table~\ref{tab:rb-breadth-real} and Figure~\ref{fig:rb-breadth} summarize the 22 real crystals at low index. All 1,078 real-crystal slabs returned exact cells within $N\le20$. Of these, 1,037 were found at $N\le5$, 38 required the $N=14$ fallback, and only three required $N=20$. The three are Bi (1,2,$-$2), (2,$-$1,$-$2) and (2,$-$2,$-$1); each returns an exact cell with $D=26$ and 156 atoms. Thus the low-index real-crystal success is 1,075/1,078 (99.72\%) at $N\le14$ and 100\% at $N\le20$.
+
+\input{robustness_tables/breadth_real.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{robustness_breadth.png}
+\caption{Breadth suite: RAEO outcome for 49 canonical orientations of each of 22 real crystals and three one-atom P1 stress models. Green: exact pair found at $N\le5$; blue: fallback at $N=14$; orange: fallback at $N=20$; red: refused within $N\le20$. The dashed line separates the real crystals from the P1 models.}
+\label{fig:rb-breadth}
+\end{figure}
+
+The synthetic P1 models (Table~\ref{tab:rb-breadth-synth}) behave very differently. Only 35 of 147 slabs (23.8\%) return an exact cell: 21/49 for orthorhombic, 11/49 for monoclinic and 3/49 for triclinic. None of the refusals is resolved at $N=20$, and 112 slabs remain refused. The successful monoclinic and triclinic cases can be expensive: the monoclinic (2,1,0) and (2,$-$1,0) cells have $D=182$ and 546 atoms, while the triclinic (1,0,0) cell has $D=84$ and 252 atoms. These are not failures of the atom-count check; they are genuine exact supercells with very large indices. The remaining synthetic refusals are all on oblique cells.
+
+\input{robustness_tables/breadth_synthetic.tex}
+
+\subsection{High-index suite}
+
+Table~\ref{tab:rb-highindex} lists the twelve real crystals at $|h|,|k|,|l|\le3$; Figure~\ref{fig:rb-highindex} shows the same data. Overall, 1,515/1,740 slabs were solved at $N\le5$, 157 more at $N=14$, and 27 more at $N=20$, giving 1,699 exact cells (97.64\%) and 41 refusals (2.36\%). All cubic crystals plus TiO$_2$ (rutile) returned exact cells for all 145 orientations, mostly at $N\le5$; TiO$_2$ needed $N=14$ for 24 orientations. The failures are confined to four lower-symmetry materials:
+\begin{itemize}\itemsep0.1em
+\item Mg (hcp): 10 refusals; 6 additional cases required $N=20$.
+\item ZnO (wurtzite): 10 refusals; 6 additional cases required $N=20$.
+\item $\beta$-Sn (bct): 18 refusals; 7 additional cases required $N=20$.
+\item Bi (A7): 3 refusals; 8 additional cases required $N=20$.
+\end{itemize}
+The largest real-crystal exact cells in this suite are ZnO at $D=38$ and 456 atoms, and $\beta$-Sn at $D=50$ and 300 atoms. All 41 refusals are listed in Appendix Table~\ref{tab:rb-failures}; all have oblique in-plane cells.
+
+\input{robustness_tables/highindex.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{robustness_highindex.png}
+\caption{High-index suite: outcome for all 145 orientations with $|h|,|k|,|l|\le3$ for twelve real crystals. Colours are as in Figure~\ref{fig:rb-breadth}.}
+\label{fig:rb-highindex}
+\end{figure}
+
+\subsection{Combined picture and crystal-system dependence}
+
+Combining the breadth and high-index suites without double-counting the shared low-index orientations gives 2,377 unique slabs. The unique totals are 2,022 exact at $N\le5$, 175 more at $N=14$, 27 more at $N=20$, and 153 refused. The unique exact count is 2,224 (93.56\%). Of the 2,230 unique real-crystal slabs, 2,162 (96.95\%) are exact at $N\le14$, 2,189 (98.16\%) at $N\le20$, and 41 are refused. The synthetic models contribute 35 exact and 112 refused slabs.
+
+Table~\ref{tab:rb-system} breaks the unique slabs down by crystal system. The cubic systems are exact for all 1,358 slabs. The lower hexagonal/tetragonal/rhombohedral success rates reflect the high-index Mg, ZnO, $\beta$-Sn and Bi cases; their low-index breadth slabs are all exact within $N\le20$. The orthorhombic, monoclinic and triclinic rows consist only of the deliberately generic one-atom P1 models.
+
+\input{robustness_tables/by_system.tex}
+
+The in-plane classification is even more clear-cut: all 598 rectangular and 29 hexagonal in-plane cells succeed, while all 153 refusals occur on oblique cells (1,597 of 1,750 oblique cells succeed). The failure mode is therefore geometric, not chemical: a generic oblique 2D lattice may lack an exact orthogonal integer pair within the tested coefficient bound.
+
+\subsection{Rotation invariance}
+
+Table~\ref{tab:rb-rotation} reports the rotation check. Six real structures were exact for all 26 jobs, with identical minimal indices before and after rotation. The triclinic P1 model was exact for 6 of 26 jobs and refused for 20; the status and index agreed with the unrotated breadth result in every case. Across all 182 jobs there are 162 cases with the same index, 20 cases refused both before and after rotation, zero index mismatches, zero baseline-exact/rotated-refused cases and zero gauge failures. This confirms that the search is not tied to the Cartesian input frame once the slab gauge is restored.
+
+\input{robustness_tables/rotation.tex}
+
+\subsection{Certificate checks, cost and the supercell-patch fix}
+
+All 2,974 exact jobs (including the rotated and duplicated low-index jobs in the three suites) pass the integer-matrix, atom-count, volume and density checks. Ten unique slabs triggered the sub-precision numerical guard (eight P1 monoclinic cells and two Bi cells); all are reported as guard-cleaned, not as integer-search results, and none is a genuinely strained cell. No other exceptions, surface errors, gauge errors or certificate failures occurred after the patch fix described in Section~\ref{sec:fix}. The original 98 Al/Zn slabs remain unchanged.
+
+Figure~\ref{fig:rb-scaling} shows the distribution of minimal index and the cost in atoms. Of the 2,224 unique exact slabs, 965 have $D=1$, 733 have $D=2$, 183 have $D=3$, 238 have $D$ between 4 and 20, and 61 have $D>20$; the maximum is $D=182$ (546 atoms, a synthetic monoclinic model). The maximum for a real crystal is 456 atoms (ZnO, $D=38$). The median RAEO time per slab job is 0.035~s; the 95th percentile is 8.66~s and the maximum is 9.55~s, reflecting the cost of the $N=20$ fallback on difficult slabs. The complete 3,147-job run took 237~s wall time with ten worker processes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{robustness_scaling.png}
+\caption{Left: distribution of minimal integer index over unique exact slabs. Right: returned atom count versus minimal index for real and synthetic structures. The largest synthetic cells (up to $D=182$, 546 atoms) are P1 model lattices, not crystals from the manuscript.}
+\label{fig:rb-scaling}
+\end{figure}
+
+\section{Discussion and recommendations}
+\label{sec:discussion}
+
+\textbf{What is robust.} For the real crystals and low-index cuts relevant to the manuscript, RAEO is highly reliable: all 1,078 real breadth slabs are exact within $N\le20$, and the remaining 1,075 are already exact within $N\le14$. Rotating the slab in-plane changes neither the index nor the exact/refused status. Every exact return passes the certificate, and the original 98 Al/Zn results are unchanged by the code fix. The method is therefore robust across elemental metals, semiconductors, ionic crystals, oxides and a metallic allotrope ($\beta$-Sn), not only Al and Zn.
+
+\textbf{Where it refuses.} The broader test also delimit the claim. Real high-index slabs can fail: 41 of 1,740 high-index real slabs (2.36\%) are refused within $N\le20$, and all are oblique (Mg, ZnO, $\beta$-Sn, Bi). Low-symmetry P1 model lattices are much harsher: 112 of 147 slabs are refused. This is the correct behaviour of an exact method: RAEO returns no strained structure and does not silently project the cell. Users should treat a refusal as a signal to increase the bound, change the slab representation, or accept a non-orthogonal simulation grid; they should not treat it as a bug or replace it with strain.
+
+\textbf{Cost.} Exactness can be expensive. The largest real cells in this test have $D=50$ (300 atoms, $\beta$-Sn) and 456 atoms (ZnO, $D=38$); synthetic P1 cells reach $D=182$ and 546 atoms. Real high-index cells at $N=20$ take up to about 9~s per slab in the current Python implementation. For production work we recommend an atom-count cap, a clear report of $D$ and $N_{\rm out}$, and a bound-escalation policy (5 $\to$ 14 $\to$ 20, or higher when needed).
+
+\textbf{Limitations.} This is a finite test matrix: 22 real crystals and three synthetic P1 models, not all space groups; three-layer slabs without reconstruction, defects, adsorbates or surface polarity corrections; no arbitrary 3D beam tilt; and at most $N=20$. A refusal is ``not found within the tested bound'', not a proof that no orthogonal superlattice exists. The P1 models are geometric stress cases, not equilibrium materials. The report also does not benchmark abTEM on the extended set; that comparison remains the scope of the manuscript's Al/Zn audit.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+The tests used Python 3.13.12, NumPy 2.3.5, ASE 3.30.0 and the RAEO implementation in \path{revision/raeo.py}, including the patch fix in Section~\ref{sec:fix}. The SHA-256 of the tested source is
+\begin{center}
+\small\ttfamily a3b16138f7e36ec1b7da640da1ffd0469650b8211bb741d312cd9f470707db44
+\end{center}
+The base manuscript revision is commit \texttt{66cfdbf}. Data were generated on 27 December 2026 (15:19 UTC) with ten worker processes.
+
+The complete run is:
+\begin{verbatim}
+python revision/broad_robustness.py --workers 10 \
+  --out revision/data/raeo_robustness.json
+python revision/summarize_robustness.py
+python revision/make_robustness_figures.py
+python revision/make_robustness_tables.py
+python revision/check_raeo_regression.py
+pdflatex RAEO-robustness-report.tex   # from revision/
+\end{verbatim}
+The deposited files are \path{revision/data/raeo_robustness.json} (all 3,147 records), \path{raeo_robustness_summary.json} (aggregates), \path{raeo_regression.json} (98-slab regression), the three figures in \path{revision/figures/robustness_*.png}, and the table sources in \path{revision/robustness_tables/}. The data contain the slab geometry, input atom count, all search attempts, exact-cell index and atom count, matrix, certificate checks and per-attempt timings.
+
+\appendix
+\section{Real-crystal refusals in the high-index suite}
+
+Table~\ref{tab:rb-failures} lists all 41 real-crystal slabs that remained refused at $N\le20$. The appendix table is generated directly from the JSON records; every entry has an oblique in-plane cell.
+
+\input{robustness_tables/real_failures.tex}
+
+\end{document}

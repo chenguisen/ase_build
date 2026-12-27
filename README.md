@@ -20,6 +20,10 @@ Only `paper/ULTRAM-R1-manuscript.pdf`, `paper/ULTRAM-R1-supplementary.pdf`, `pap
 - `revision/summarize_prerotation.py` — aggregates the five pre-rotation record files into `prerotation_summary.json`.
 - `revision/make_figures.py` — current abTEM 1.1.0 versus RAEO structure figures, the release audit, raw SAED comparison and noise figure.
 - `revision/make_structure_atlas.py` — complete 7×7 structural atlas for the abTEM 1.1.0 and RAEO rows (Figures S3–S6); requires the abTEM 1.1.0 environment.
+- `revision/broad_robustness.py` — extended RAEO robustness survey across 22 real crystals and three P1 stress lattices (3,147 slab/rotation jobs).
+- `revision/summarize_robustness.py`, `make_robustness_figures.py`, `make_robustness_tables.py` — aggregates, figures and LaTeX tables for that report.
+- `revision/check_raeo_regression.py` — checks the current RAEO implementation against the original 98-slab Al/Zn survey.
+- `revision/RAEO-robustness-report.pdf` and `.tex` — 11-page technical report on the extended robustness tests (not part of the R1 submission package).
 - `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
 - `revision/data/prerotation_*.json` — pre-rotation control records and summary for abTEM 1.0.9, 1.0.10, 1.0.11, 1.0.12, and 1.1.0.
 - `revision/data/prerotation_all_abtem111.json` — full 98-slab pre-rotation control for abTEM 1.0.11 (196 records).
@@ -80,6 +84,23 @@ python revision/make_structure_atlas.py --abtem-site .envs/abtem1100
 ```
 
 The current structure figures, noise test, SAED arrays and metrics were generated with abTEM 1.1.0; the version-history surveys and pre-rotation controls additionally used the isolated 1.0.9–1.0.12 installations. The outputs are in `revision/data/survey_abtem*.json`, `noise_abtem*.json`, `prerotation_abtem*.json`, and `prerotation_all_abtem111.json`. The abTEM 1.1.0 survey repairs the 16 early-exit cells (49/49 Al and 27/49 Zn exact) but still returns 22 Zn slabs as strained approximations; the structural atlas records every one of these cells in Figures S3–S6. The final SAED arrays and metrics in `revision/data/saed_*` were generated with abTEM 1.1.0. Its defaults (exact free-space propagator; commensurate potential grids and slicing) were retained, so these SAED metrics are not expected to reproduce earlier 1.0.9 values. The package metadata can also be built/installed (`pip install .`), though the audit scripts are intended to be run from the repository root.
+
+## Extended RAEO robustness test (separate report)
+
+`revision/RAEO-robustness-report.pdf` is a separate technical report, not one of the R1 submission files. It extends the test from Al and Zn to 22 real crystals (fcc, bcc, diamond, zincblende, rocksalt, fluorite, CsCl, perovskite, hcp, wurtzite, bct, rutile and A7) plus three one-atom P1 model lattices. It runs all 49 low-index orientations for all 25 structures, all 145 orientations with |h|,|k|,|l| ≤ 3 for 12 real crystals, and 182 in-plane rotation checks: 3,147 jobs in total.
+
+The full run is:
+
+```bash
+python revision/broad_robustness.py --workers 10 --out revision/data/raeo_robustness.json
+python revision/summarize_robustness.py
+python revision/make_robustness_figures.py
+python revision/make_robustness_tables.py
+python revision/check_raeo_regression.py
+cd revision && pdflatex RAEO-robustness-report.tex && cd ..
+```
+
+The expanded tests found and fixed an under-sized repetition-patch bug in `revision/raeo.py` for exact pairs with large negative components; `check_raeo_regression.py` confirms that the original 98 Al/Zn slab results (index, atom count, matrix) are unchanged. The data are in `revision/data/raeo_robustness.json`, `raeo_robustness_summary.json` and `raeo_regression.json`.
 
 ## Compatibility note
 

@@ -141,8 +141,16 @@ def _build_exact_supercell(atoms: Atoms, p: int, q: int, r: int, s: int) -> Atom
     u = p * a + q * b
     w = r * a + s * b
 
-    m = max(abs(p), abs(q), abs(r), abs(s)) + 2
-    rep = raw.repeat((m, m, 1))
+    # u = p*a + q*b and w = r*a + s*b span a parallelogram whose corners
+    # are 0, (p,q), (r,s), and (p+r,q+s) in raw-cell coordinates.  Cover its
+    # full bounding box, including negative coordinates, so that a highly
+    # skewed exact pair does not lose boundary atoms before wrapping.
+    xs = (0, p, r, p + r)
+    ys = (0, q, s, q + s)
+    xmin, xmax = min(xs), max(xs)
+    ymin, ymax = min(ys), max(ys)
+    rep = raw.repeat((xmax - xmin + 1, ymax - ymin + 1, 1))
+    rep.translate(xmin * a + ymin * b)
     rep.set_cell([u, w, c], scale_atoms=False)
     rep.wrap()
 

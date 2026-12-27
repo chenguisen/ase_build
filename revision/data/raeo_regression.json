@@ -1,0 +1,1869 @@
+{
+  "source": "revision/data/survey_abtem1100.json",
+  "n_slabs": 98,
+  "n_mismatches": 0,
+  "comparisons": [
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0004532000020844862
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0003674000035971403
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0003409000055398792
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00033179999445565045
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0003467999995336868
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0003660000002128072
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.000559599997359328
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        0,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00019810000230791047
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04268990000127815
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.06191439999383874
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0005184000037843361
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.032473200000822544
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.050137500002165325
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03491349999967497
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.044396099998266436
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00022640000679530203
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04600609999761218
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04375830000208225
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00017579999985173345
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00014009999722475186
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013179999950807542
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0001460999992559664
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0001281000004382804
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.05161390000284882
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.06474039999739034
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00014600000577047467
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.03622279999399325
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04655369999818504
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.043271000002278015
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04528799999388866
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00021689999994123355
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.030790700002398808
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03512079999927664
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04008859999885317
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.05925839999690652
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03220089999376796
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        1,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04114570000092499
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013939999917056412
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        1,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.030917500000214204
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.058547600005113054
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013980000221636146
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013530000433092937
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03621240000211401
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04755220000515692
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00015780000103404745
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.029414999997243285
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.031110000003536697
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03932850000273902
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 24,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0482659000044805
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.035911300001316704
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.05585579999751644
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.04465419999905862
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00014959999680286273
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.044792900000174996
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.05116789999738103
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.04889349999575643
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.03857129999960307
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0472758000032627
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.041214400000171736
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0001449999981559813
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0408848000006401
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.041038000003027264
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0461587999961921
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.03916680000111228
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013770000077784061
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.03730809999979101
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03597799999988638
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.046784300000581425
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04736530000081984
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0001424999936716631
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03713689999858616
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03588779999699909
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04006379999918863
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.04542770000261953
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00021189999824855477
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.03875359999801731
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.030801500004599802
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 7,
+      "n_atoms": 42,
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "matches_survey": true,
+      "seconds": 0.04749189999711234
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 14,
+      "n_atoms": 84,
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "matches_survey": true,
+      "seconds": 0.035637599998153746
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.00013800000306218863
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 14,
+      "n_atoms": 84,
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "matches_survey": true,
+      "seconds": 0.03247669999836944
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 7,
+      "n_atoms": 42,
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "matches_survey": true,
+      "seconds": 0.030562599997210782
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04193430000304943
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04206079999858048
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.03207239999755984
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.04515700000047218
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0002204000047640875
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -2
+      ],
+      "matches_survey": true,
+      "seconds": 0.04684860000270419
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0532798999993247
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.04165780000039376
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.05109210000227904
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "effective_bound": 14,
+      "index": 7,
+      "n_atoms": 42,
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "matches_survey": true,
+      "seconds": 1.7501476000034017
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "effective_bound": 14,
+      "index": 14,
+      "n_atoms": 84,
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "matches_survey": true,
+      "seconds": 1.5429083999988507
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        0
+      ],
+      "effective_bound": 5,
+      "index": 1,
+      "n_atoms": 6,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "matches_survey": true,
+      "seconds": 0.0001460999992559664
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "effective_bound": 14,
+      "index": 14,
+      "n_atoms": 84,
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "matches_survey": true,
+      "seconds": 1.8391708999988623
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "effective_bound": 14,
+      "index": 7,
+      "n_atoms": 42,
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "matches_survey": true,
+      "seconds": 2.108556500003033
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.049886399996466935
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "effective_bound": 5,
+      "index": 2,
+      "n_atoms": 12,
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "matches_survey": true,
+      "seconds": 0.029453800001647323
+    }
+  ]
+}

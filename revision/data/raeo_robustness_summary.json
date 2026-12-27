@@ -1,0 +1,4856 @@
+{
+  "metadata": {
+    "generated_utc": "2026-12-27T15:19:24Z",
+    "python": "3.13.12",
+    "numpy": "2.3.5",
+    "ase": "3.30.0",
+    "raeo_sha256": "a3b16138f7e36ec1b7da640da1ffd0469650b8211bb741d312cd9f470707db44",
+    "suites": [
+      "breadth",
+      "highindex",
+      "rotation"
+    ],
+    "structures": {
+      "Al_fcc": {
+        "system": "cubic",
+        "type": "fcc",
+        "family": "real"
+      },
+      "Cu_fcc": {
+        "system": "cubic",
+        "type": "fcc",
+        "family": "real"
+      },
+      "Fe_bcc": {
+        "system": "cubic",
+        "type": "bcc",
+        "family": "real"
+      },
+      "W_bcc": {
+        "system": "cubic",
+        "type": "bcc",
+        "family": "real"
+      },
+      "Si_diamond": {
+        "system": "cubic",
+        "type": "diamond",
+        "family": "real"
+      },
+      "Ge_diamond": {
+        "system": "cubic",
+        "type": "diamond",
+        "family": "real"
+      },
+      "GaAs_zincblende": {
+        "system": "cubic",
+        "type": "zincblende",
+        "family": "real"
+      },
+      "ZnS_zincblende": {
+        "system": "cubic",
+        "type": "zincblende",
+        "family": "real"
+      },
+      "NaCl_rocksalt": {
+        "system": "cubic",
+        "type": "rocksalt",
+        "family": "real"
+      },
+      "MgO_rocksalt": {
+        "system": "cubic",
+        "type": "rocksalt",
+        "family": "real"
+      },
+      "CaF2_fluorite": {
+        "system": "cubic",
+        "type": "fluorite",
+        "family": "real"
+      },
+      "CeO2_fluorite": {
+        "system": "cubic",
+        "type": "fluorite",
+        "family": "real"
+      },
+      "CsCl_cesiumchloride": {
+        "system": "cubic",
+        "type": "cesiumchloride",
+        "family": "real"
+      },
+      "SrTiO3_perovskite": {
+        "system": "cubic",
+        "type": "perovskite",
+        "family": "real"
+      },
+      "Mg_hcp": {
+        "system": "hexagonal",
+        "type": "hcp",
+        "family": "real"
+      },
+      "Ti_hcp": {
+        "system": "hexagonal",
+        "type": "hcp",
+        "family": "real"
+      },
+      "Zn_hcp": {
+        "system": "hexagonal",
+        "type": "hcp",
+        "family": "real"
+      },
+      "ZnO_wurtzite": {
+        "system": "hexagonal",
+        "type": "wurtzite",
+        "family": "real"
+      },
+      "GaN_wurtzite": {
+        "system": "hexagonal",
+        "type": "wurtzite",
+        "family": "real"
+      },
+      "Sn_bct": {
+        "system": "tetragonal",
+        "type": "bct",
+        "family": "real"
+      },
+      "TiO2_rutile": {
+        "system": "tetragonal",
+        "type": "rutile",
+        "family": "real"
+      },
+      "Bi_rhomb": {
+        "system": "rhombohedral",
+        "type": "A7",
+        "family": "real"
+      },
+      "P_orth_model": {
+        "system": "orthorhombic",
+        "type": "P1 model",
+        "family": "synthetic"
+      },
+      "P_monoclinic_model": {
+        "system": "monoclinic",
+        "type": "P1 model",
+        "family": "synthetic"
+      },
+      "P_triclinic_model": {
+        "system": "triclinic",
+        "type": "P1 model",
+        "family": "synthetic"
+      }
+    },
+    "high_index_structures": [
+      "Al_fcc",
+      "Fe_bcc",
+      "Si_diamond",
+      "GaAs_zincblende",
+      "NaCl_rocksalt",
+      "CaF2_fluorite",
+      "SrTiO3_perovskite",
+      "Mg_hcp",
+      "ZnO_wurtzite",
+      "Sn_bct",
+      "TiO2_rutile",
+      "Bi_rhomb"
+    ],
+    "rotation_structures": [
+      "Al_fcc",
+      "Fe_bcc",
+      "Si_diamond",
+      "Mg_hcp",
+      "ZnO_wurtzite",
+      "SrTiO3_perovskite",
+      "P_triclinic_model"
+    ],
+    "rotation_angles_deg": [
+      17.0,
+      43.0
+    ],
+    "slab_layers": 3,
+    "bounds": [
+      5,
+      14,
+      20
+    ],
+    "canonical_orientations": {
+      "max_index_2": 49,
+      "max_index_3": 145
+    },
+    "tasks": 3147,
+    "elapsed_s": 237.2548017501831,
+    "records": 3147
+  },
+  "overall": {
+    "breadth": {
+      "n": 1225,
+      "exact_at_5": 1066,
+      "fallback_at_14": 44,
+      "fallback_at_20": 3,
+      "exact_within_14": 1110,
+      "exact_within_20": 1113,
+      "refused": 112,
+      "errors": 0
+    },
+    "highindex": {
+      "n": 1740,
+      "exact_at_5": 1515,
+      "fallback_at_14": 157,
+      "fallback_at_20": 27,
+      "exact_within_14": 1672,
+      "exact_within_20": 1699,
+      "refused": 41,
+      "errors": 0
+    },
+    "unique_total": {
+      "n": 2377,
+      "exact_at_5": 2022,
+      "fallback_at_14": 175,
+      "fallback_at_20": 27,
+      "exact_within_14": 2197,
+      "exact_within_20": 2224,
+      "refused": 153,
+      "errors": 0
+    },
+    "breadth_stats": {
+      "median_index": 1.0,
+      "p95_index": 8.19999999999959,
+      "max_index": 182,
+      "median_atoms": 24.0,
+      "max_atoms": 546,
+      "median_seconds": 0.031938599997374695,
+      "p95_seconds": 8.70851281999785,
+      "max_seconds": 9.551198100001784,
+      "sum_seconds": 1113.143601899952
+    },
+    "highindex_stats": {
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 50,
+      "median_atoms": 24.0,
+      "max_atoms": 456,
+      "median_seconds": 0.03613355000197771,
+      "p95_seconds": 1.9197406450020933,
+      "max_seconds": 9.328480200005288,
+      "sum_seconds": 921.0748527998949
+    },
+    "unique_stats": {
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 182,
+      "median_atoms": 24.0,
+      "max_atoms": 546,
+      "median_seconds": 0.035133900004439056,
+      "p95_seconds": 8.659511040001235,
+      "max_seconds": 9.551198100001784,
+      "sum_seconds": 1945.7512861998257
+    }
+  },
+  "by_structure_breadth": [
+    {
+      "structure": "Al_fcc",
+      "label": "Al (fcc)",
+      "system": "cubic",
+      "type": "fcc",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 12.0,
+      "max_atoms": 24,
+      "median_seconds": 0.030738900000869762,
+      "p95_seconds": 0.044500179997703525,
+      "max_seconds": 0.047043599995959084,
+      "sum_seconds": 1.0347213000422926
+    },
+    {
+      "structure": "Cu_fcc",
+      "label": "Cu (fcc)",
+      "system": "cubic",
+      "type": "fcc",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 12.0,
+      "max_atoms": 24,
+      "median_seconds": 0.0299174999963725,
+      "p95_seconds": 0.04508693999960087,
+      "max_seconds": 0.04947859999811044,
+      "sum_seconds": 1.062300800025696
+    },
+    {
+      "structure": "Fe_bcc",
+      "label": "Fe (bcc)",
+      "system": "cubic",
+      "type": "bcc",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 6.0,
+      "max_atoms": 12,
+      "median_seconds": 0.029146900000341702,
+      "p95_seconds": 0.048031420000188514,
+      "max_seconds": 0.05171849999896949,
+      "sum_seconds": 1.0679491000046255
+    },
+    {
+      "structure": "W_bcc",
+      "label": "W (bcc)",
+      "system": "cubic",
+      "type": "bcc",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 6.0,
+      "max_atoms": 12,
+      "median_seconds": 0.02869759999884991,
+      "p95_seconds": 0.04667261999711626,
+      "max_seconds": 0.054708399999071844,
+      "sum_seconds": 1.0142793000122765
+    },
+    {
+      "structure": "Si_diamond",
+      "label": "Si (diamond)",
+      "system": "cubic",
+      "type": "diamond",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.03191990000050282,
+      "p95_seconds": 0.05593669999652772,
+      "max_seconds": 0.06016520000412129,
+      "sum_seconds": 1.1594611999971676
+    },
+    {
+      "structure": "Ge_diamond",
+      "label": "Ge (diamond)",
+      "system": "cubic",
+      "type": "diamond",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.030617000003985595,
+      "p95_seconds": 0.04967041999916544,
+      "max_seconds": 0.06098550000024261,
+      "sum_seconds": 1.086742499996035
+    },
+    {
+      "structure": "GaAs_zincblende",
+      "label": "GaAs (zincblende)",
+      "system": "cubic",
+      "type": "zincblende",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.0309722999954829,
+      "p95_seconds": 0.05047907999978633,
+      "max_seconds": 0.05540150000160793,
+      "sum_seconds": 1.1179086999982246
+    },
+    {
+      "structure": "ZnS_zincblende",
+      "label": "ZnS (zincblende)",
+      "system": "cubic",
+      "type": "zincblende",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.03207699999620672,
+      "p95_seconds": 0.05073950000223704,
+      "max_seconds": 0.05714280000393046,
+      "sum_seconds": 1.1499480000129552
+    },
+    {
+      "structure": "NaCl_rocksalt",
+      "label": "NaCl (rocksalt)",
+      "system": "cubic",
+      "type": "rocksalt",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.0317192000002251,
+      "p95_seconds": 0.050413300002401226,
+      "max_seconds": 0.05471560000296449,
+      "sum_seconds": 1.132062800017593
+    },
+    {
+      "structure": "MgO_rocksalt",
+      "label": "MgO (rocksalt)",
+      "system": "cubic",
+      "type": "rocksalt",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 24.0,
+      "max_atoms": 48,
+      "median_seconds": 0.03169770000386052,
+      "p95_seconds": 0.048578120002639474,
+      "max_seconds": 0.05932000000029802,
+      "sum_seconds": 1.0815955999860307
+    },
+    {
+      "structure": "CaF2_fluorite",
+      "label": "CaF2 (fluorite)",
+      "system": "cubic",
+      "type": "fluorite",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 36.0,
+      "max_atoms": 72,
+      "median_seconds": 0.033078499996918254,
+      "p95_seconds": 0.052298619998327904,
+      "max_seconds": 0.059292999998433515,
+      "sum_seconds": 1.19587419997697
+    },
+    {
+      "structure": "CeO2_fluorite",
+      "label": "CeO2 (fluorite)",
+      "system": "cubic",
+      "type": "fluorite",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 36.0,
+      "max_atoms": 72,
+      "median_seconds": 0.033143399996333756,
+      "p95_seconds": 0.052433739995467465,
+      "max_seconds": 0.062254000004031695,
+      "sum_seconds": 1.1892611000002944
+    },
+    {
+      "structure": "CsCl_cesiumchloride",
+      "label": "CsCl (CsCl-type)",
+      "system": "cubic",
+      "type": "cesiumchloride",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 6.0,
+      "max_atoms": 12,
+      "median_seconds": 0.028933900000993162,
+      "p95_seconds": 0.04791298000345704,
+      "max_seconds": 0.05486109999765176,
+      "sum_seconds": 1.0195749000049545
+    },
+    {
+      "structure": "SrTiO3_perovskite",
+      "label": "SrTiO3 (perovskite)",
+      "system": "cubic",
+      "type": "perovskite",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 2.0,
+      "max_index": 2,
+      "median_atoms": 15.0,
+      "max_atoms": 30,
+      "median_seconds": 0.030070599997998215,
+      "p95_seconds": 0.04979335999960311,
+      "max_seconds": 0.059109200003149454,
+      "sum_seconds": 1.0805193999913172
+    },
+    {
+      "structure": "Mg_hcp",
+      "label": "Mg (hcp)",
+      "system": "hexagonal",
+      "type": "hcp",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 45,
+      "fallback_at_14": 4,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 14,
+      "median_atoms": 12.0,
+      "max_atoms": 84,
+      "median_seconds": 0.03265079999982845,
+      "p95_seconds": 1.7082137399993371,
+      "max_seconds": 1.817695099998673,
+      "sum_seconds": 8.352373300025647
+    },
+    {
+      "structure": "Ti_hcp",
+      "label": "Ti (hcp)",
+      "system": "hexagonal",
+      "type": "hcp",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 45,
+      "fallback_at_14": 4,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 14,
+      "median_atoms": 12.0,
+      "max_atoms": 84,
+      "median_seconds": 0.035761099999945145,
+      "p95_seconds": 1.716408319996844,
+      "max_seconds": 1.8433587999970769,
+      "sum_seconds": 8.489472199973534
+    },
+    {
+      "structure": "Zn_hcp",
+      "label": "Zn (hcp)",
+      "system": "hexagonal",
+      "type": "hcp",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 45,
+      "fallback_at_14": 4,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 14,
+      "median_atoms": 12.0,
+      "max_atoms": 84,
+      "median_seconds": 0.0293048000021372,
+      "p95_seconds": 1.6880726000017598,
+      "max_seconds": 1.956670400002622,
+      "sum_seconds": 8.367608600005042
+    },
+    {
+      "structure": "ZnO_wurtzite",
+      "label": "ZnO (wurtzite)",
+      "system": "hexagonal",
+      "type": "wurtzite",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 45,
+      "fallback_at_14": 4,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 14,
+      "median_atoms": 24.0,
+      "max_atoms": 168,
+      "median_seconds": 0.03354770000441931,
+      "p95_seconds": 1.7323550799977963,
+      "max_seconds": 1.8316201999987243,
+      "sum_seconds": 8.46914039998228
+    },
+    {
+      "structure": "GaN_wurtzite",
+      "label": "GaN (wurtzite)",
+      "system": "hexagonal",
+      "type": "wurtzite",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 45,
+      "fallback_at_14": 4,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 14.0,
+      "max_index": 14,
+      "median_atoms": 24.0,
+      "max_atoms": 168,
+      "median_seconds": 0.03012289999605855,
+      "p95_seconds": 1.6822146200007404,
+      "max_seconds": 1.8193345999970916,
+      "sum_seconds": 8.222923599962087
+    },
+    {
+      "structure": "Sn_bct",
+      "label": "beta-Sn (bct)",
+      "system": "tetragonal",
+      "type": "bct",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 38,
+      "fallback_at_14": 11,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 34.0,
+      "max_index": 50,
+      "median_atoms": 12.0,
+      "max_atoms": 300,
+      "median_seconds": 0.034887500005424954,
+      "p95_seconds": 1.8186389599999526,
+      "max_seconds": 1.9899423000024399,
+      "sum_seconds": 21.041761399967072
+    },
+    {
+      "structure": "TiO2_rutile",
+      "label": "TiO2 (rutile)",
+      "system": "tetragonal",
+      "type": "rutile",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 5.0,
+      "max_index": 5,
+      "median_atoms": 18.0,
+      "max_atoms": 90,
+      "median_seconds": 0.030555800003639888,
+      "p95_seconds": 0.05447008000191999,
+      "max_seconds": 0.06515420000505401,
+      "sum_seconds": 1.1497909000099753
+    },
+    {
+      "structure": "Bi_rhomb",
+      "label": "Bi (A7, rhombohedral)",
+      "system": "rhombohedral",
+      "type": "A7",
+      "family": "real",
+      "n": 49,
+      "exact_at_5": 39,
+      "fallback_at_14": 7,
+      "fallback_at_20": 3,
+      "exact_within_14": 46,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 3.0,
+      "p95_index": 26.0,
+      "max_index": 26,
+      "median_atoms": 18.0,
+      "max_atoms": 156,
+      "median_seconds": 0.03726900000037858,
+      "p95_seconds": 6.017767560004684,
+      "max_seconds": 9.188840400005574,
+      "sum_seconds": 41.66560580000805
+    },
+    {
+      "structure": "P_orth_model",
+      "label": "P orthorhombic (P1 model)",
+      "system": "orthorhombic",
+      "type": "P1 model",
+      "family": "synthetic",
+      "n": 49,
+      "exact_at_5": 21,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 21,
+      "exact_within_20": 21,
+      "refused": 28,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 1.0,
+      "max_index": 1,
+      "median_atoms": 3.0,
+      "max_atoms": 3,
+      "median_seconds": 8.337884499997017,
+      "p95_seconds": 8.946295279996411,
+      "max_seconds": 9.237568799995643,
+      "sum_seconds": 242.925562099932
+    },
+    {
+      "structure": "P_monoclinic_model",
+      "label": "P monoclinic (P1 model)",
+      "system": "monoclinic",
+      "type": "P1 model",
+      "family": "synthetic",
+      "n": 49,
+      "exact_at_5": 8,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 11,
+      "exact_within_20": 11,
+      "refused": 38,
+      "errors": 0,
+      "median_index": 1.0,
+      "p95_index": 182.0,
+      "max_index": 182,
+      "median_atoms": 3.0,
+      "max_atoms": 546,
+      "median_seconds": 8.652070899996033,
+      "p95_seconds": 8.961217940003552,
+      "max_seconds": 9.208928000000014,
+      "sum_seconds": 336.14883000006375
+    },
+    {
+      "structure": "P_triclinic_model",
+      "label": "P triclinic (P1 model)",
+      "system": "triclinic",
+      "type": "P1 model",
+      "family": "synthetic",
+      "n": 49,
+      "exact_at_5": 0,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 3,
+      "exact_within_20": 3,
+      "refused": 46,
+      "errors": 0,
+      "median_index": 70.0,
+      "p95_index": 82.6,
+      "max_index": 84,
+      "median_atoms": 210.0,
+      "max_atoms": 252,
+      "median_seconds": 8.841398299999128,
+      "p95_seconds": 9.315130780001345,
+      "max_seconds": 9.551198100001784,
+      "sum_seconds": 412.9183346999562
+    }
+  ],
+  "by_structure_highindex": [
+    {
+      "structure": "Al_fcc",
+      "label": "Al (fcc)",
+      "system": "cubic",
+      "type": "fcc",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 24.0,
+      "max_atoms": 36,
+      "median_seconds": 0.03206559999671299,
+      "p95_seconds": 0.05182296000421045,
+      "max_seconds": 0.05864840000140248,
+      "sum_seconds": 3.9278382000120473
+    },
+    {
+      "structure": "Fe_bcc",
+      "label": "Fe (bcc)",
+      "system": "cubic",
+      "type": "bcc",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 12.0,
+      "max_atoms": 18,
+      "median_seconds": 0.03059719999873778,
+      "p95_seconds": 0.047177099996770264,
+      "max_seconds": 0.052068000004510395,
+      "sum_seconds": 3.6807173999841325
+    },
+    {
+      "structure": "Si_diamond",
+      "label": "Si (diamond)",
+      "system": "cubic",
+      "type": "diamond",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 48.0,
+      "max_atoms": 72,
+      "median_seconds": 0.033523699996294454,
+      "p95_seconds": 0.054833800000778844,
+      "max_seconds": 0.06544389999908162,
+      "sum_seconds": 4.055382400016242
+    },
+    {
+      "structure": "GaAs_zincblende",
+      "label": "GaAs (zincblende)",
+      "system": "cubic",
+      "type": "zincblende",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 48.0,
+      "max_atoms": 72,
+      "median_seconds": 0.034186299999419134,
+      "p95_seconds": 0.057123199998750346,
+      "max_seconds": 0.07007169999997132,
+      "sum_seconds": 4.23827669997263
+    },
+    {
+      "structure": "NaCl_rocksalt",
+      "label": "NaCl (rocksalt)",
+      "system": "cubic",
+      "type": "rocksalt",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 48.0,
+      "max_atoms": 72,
+      "median_seconds": 0.03386090000276454,
+      "p95_seconds": 0.05425255999725777,
+      "max_seconds": 0.06975000000238651,
+      "sum_seconds": 4.138733300002059
+    },
+    {
+      "structure": "CaF2_fluorite",
+      "label": "CaF2 (fluorite)",
+      "system": "cubic",
+      "type": "fluorite",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 72.0,
+      "max_atoms": 108,
+      "median_seconds": 0.03739320000022417,
+      "p95_seconds": 0.06348084000055677,
+      "max_seconds": 0.07302770000387682,
+      "sum_seconds": 4.601744799998414
+    },
+    {
+      "structure": "SrTiO3_perovskite",
+      "label": "SrTiO3 (perovskite)",
+      "system": "cubic",
+      "type": "perovskite",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 3.0,
+      "max_index": 3,
+      "median_atoms": 30.0,
+      "max_atoms": 45,
+      "median_seconds": 0.03155259999766713,
+      "p95_seconds": 0.05503351999795993,
+      "max_seconds": 0.0688635999977123,
+      "sum_seconds": 3.937113799955114
+    },
+    {
+      "structure": "Mg_hcp",
+      "label": "Mg (hcp)",
+      "system": "hexagonal",
+      "type": "hcp",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 101,
+      "fallback_at_14": 28,
+      "fallback_at_20": 6,
+      "exact_within_14": 129,
+      "exact_within_20": 135,
+      "refused": 10,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 19.0,
+      "max_index": 38,
+      "median_atoms": 12.0,
+      "max_atoms": 228,
+      "median_seconds": 0.04327460000058636,
+      "p95_seconds": 8.867848779997438,
+      "max_seconds": 9.328480200005288,
+      "sum_seconds": 196.10545549997914
+    },
+    {
+      "structure": "ZnO_wurtzite",
+      "label": "ZnO (wurtzite)",
+      "system": "hexagonal",
+      "type": "wurtzite",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 101,
+      "fallback_at_14": 28,
+      "fallback_at_20": 6,
+      "exact_within_14": 129,
+      "exact_within_20": 135,
+      "refused": 10,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 19.0,
+      "max_index": 38,
+      "median_atoms": 24.0,
+      "max_atoms": 456,
+      "median_seconds": 0.03861259999393951,
+      "p95_seconds": 8.77850419999886,
+      "max_seconds": 9.099874899991846,
+      "sum_seconds": 193.60339639992162
+    },
+    {
+      "structure": "Sn_bct",
+      "label": "beta-Sn (bct)",
+      "system": "tetragonal",
+      "type": "bct",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 88,
+      "fallback_at_14": 32,
+      "fallback_at_20": 7,
+      "exact_within_14": 120,
+      "exact_within_20": 127,
+      "refused": 18,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 34.0,
+      "max_index": 50,
+      "median_atoms": 12.0,
+      "max_atoms": 300,
+      "median_seconds": 0.04740899999887915,
+      "p95_seconds": 8.846686740001312,
+      "max_seconds": 8.9898641999971,
+      "sum_seconds": 276.5944167000562
+    },
+    {
+      "structure": "TiO2_rutile",
+      "label": "TiO2 (rutile)",
+      "system": "tetragonal",
+      "type": "rutile",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 121,
+      "fallback_at_14": 24,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0,
+      "median_index": 2.0,
+      "p95_index": 13.0,
+      "max_index": 13,
+      "median_atoms": 36.0,
+      "max_atoms": 234,
+      "median_seconds": 0.04002600000239909,
+      "p95_seconds": 1.857982220003032,
+      "max_seconds": 2.0035915999978897,
+      "sum_seconds": 46.48884870004986
+    },
+    {
+      "structure": "Bi_rhomb",
+      "label": "Bi (A7, rhombohedral)",
+      "system": "rhombohedral",
+      "type": "A7",
+      "family": "real",
+      "n": 145,
+      "exact_at_5": 89,
+      "fallback_at_14": 45,
+      "fallback_at_20": 8,
+      "exact_within_14": 134,
+      "exact_within_20": 142,
+      "refused": 3,
+      "errors": 0,
+      "median_index": 6.0,
+      "p95_index": 38.0,
+      "max_index": 42,
+      "median_atoms": 36.0,
+      "max_atoms": 252,
+      "median_seconds": 0.0459807999941404,
+      "p95_seconds": 8.624714499995752,
+      "max_seconds": 9.186134299990954,
+      "sum_seconds": 179.70292889994744
+    }
+  ],
+  "by_system_breadth": {
+    "cubic": {
+      "n": 686,
+      "exact_at_5": 686,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 686,
+      "exact_within_20": 686,
+      "refused": 0,
+      "errors": 0
+    },
+    "hexagonal": {
+      "n": 245,
+      "exact_at_5": 225,
+      "fallback_at_14": 20,
+      "fallback_at_20": 0,
+      "exact_within_14": 245,
+      "exact_within_20": 245,
+      "refused": 0,
+      "errors": 0
+    },
+    "monoclinic": {
+      "n": 49,
+      "exact_at_5": 8,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 11,
+      "exact_within_20": 11,
+      "refused": 38,
+      "errors": 0
+    },
+    "orthorhombic": {
+      "n": 49,
+      "exact_at_5": 21,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 21,
+      "exact_within_20": 21,
+      "refused": 28,
+      "errors": 0
+    },
+    "rhombohedral": {
+      "n": 49,
+      "exact_at_5": 39,
+      "fallback_at_14": 7,
+      "fallback_at_20": 3,
+      "exact_within_14": 46,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "tetragonal": {
+      "n": 98,
+      "exact_at_5": 87,
+      "fallback_at_14": 11,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "triclinic": {
+      "n": 49,
+      "exact_at_5": 0,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 3,
+      "exact_within_20": 3,
+      "refused": 46,
+      "errors": 0
+    }
+  },
+  "by_type_breadth": {
+    "A7": {
+      "n": 49,
+      "exact_at_5": 39,
+      "fallback_at_14": 7,
+      "fallback_at_20": 3,
+      "exact_within_14": 46,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "P1 model": {
+      "n": 147,
+      "exact_at_5": 29,
+      "fallback_at_14": 6,
+      "fallback_at_20": 0,
+      "exact_within_14": 35,
+      "exact_within_20": 35,
+      "refused": 112,
+      "errors": 0
+    },
+    "bcc": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "bct": {
+      "n": 49,
+      "exact_at_5": 38,
+      "fallback_at_14": 11,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "cesiumchloride": {
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "diamond": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "fcc": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "fluorite": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "hcp": {
+      "n": 147,
+      "exact_at_5": 135,
+      "fallback_at_14": 12,
+      "fallback_at_20": 0,
+      "exact_within_14": 147,
+      "exact_within_20": 147,
+      "refused": 0,
+      "errors": 0
+    },
+    "perovskite": {
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "rocksalt": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "rutile": {
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "wurtzite": {
+      "n": 98,
+      "exact_at_5": 90,
+      "fallback_at_14": 8,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    },
+    "zincblende": {
+      "n": 98,
+      "exact_at_5": 98,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 98,
+      "exact_within_20": 98,
+      "refused": 0,
+      "errors": 0
+    }
+  },
+  "by_system_unique": {
+    "cubic": {
+      "n": 1358,
+      "exact_at_5": 1358,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 1358,
+      "exact_within_20": 1358,
+      "refused": 0,
+      "errors": 0
+    },
+    "hexagonal": {
+      "n": 437,
+      "exact_at_5": 337,
+      "fallback_at_14": 68,
+      "fallback_at_20": 12,
+      "exact_within_14": 405,
+      "exact_within_20": 417,
+      "refused": 20,
+      "errors": 0
+    },
+    "monoclinic": {
+      "n": 49,
+      "exact_at_5": 8,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 11,
+      "exact_within_20": 11,
+      "refused": 38,
+      "errors": 0
+    },
+    "orthorhombic": {
+      "n": 49,
+      "exact_at_5": 21,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 21,
+      "exact_within_20": 21,
+      "refused": 28,
+      "errors": 0
+    },
+    "rhombohedral": {
+      "n": 145,
+      "exact_at_5": 89,
+      "fallback_at_14": 45,
+      "fallback_at_20": 8,
+      "exact_within_14": 134,
+      "exact_within_20": 142,
+      "refused": 3,
+      "errors": 0
+    },
+    "tetragonal": {
+      "n": 290,
+      "exact_at_5": 209,
+      "fallback_at_14": 56,
+      "fallback_at_20": 7,
+      "exact_within_14": 265,
+      "exact_within_20": 272,
+      "refused": 18,
+      "errors": 0
+    },
+    "triclinic": {
+      "n": 49,
+      "exact_at_5": 0,
+      "fallback_at_14": 3,
+      "fallback_at_20": 0,
+      "exact_within_14": 3,
+      "exact_within_20": 3,
+      "refused": 46,
+      "errors": 0
+    }
+  },
+  "by_type_unique": {
+    "A7": {
+      "n": 145,
+      "exact_at_5": 89,
+      "fallback_at_14": 45,
+      "fallback_at_20": 8,
+      "exact_within_14": 134,
+      "exact_within_20": 142,
+      "refused": 3,
+      "errors": 0
+    },
+    "P1 model": {
+      "n": 147,
+      "exact_at_5": 29,
+      "fallback_at_14": 6,
+      "fallback_at_20": 0,
+      "exact_within_14": 35,
+      "exact_within_20": 35,
+      "refused": 112,
+      "errors": 0
+    },
+    "bcc": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    },
+    "bct": {
+      "n": 145,
+      "exact_at_5": 88,
+      "fallback_at_14": 32,
+      "fallback_at_20": 7,
+      "exact_within_14": 120,
+      "exact_within_20": 127,
+      "refused": 18,
+      "errors": 0
+    },
+    "cesiumchloride": {
+      "n": 49,
+      "exact_at_5": 49,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 49,
+      "exact_within_20": 49,
+      "refused": 0,
+      "errors": 0
+    },
+    "diamond": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    },
+    "fcc": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    },
+    "fluorite": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    },
+    "hcp": {
+      "n": 243,
+      "exact_at_5": 191,
+      "fallback_at_14": 36,
+      "fallback_at_20": 6,
+      "exact_within_14": 227,
+      "exact_within_20": 233,
+      "refused": 10,
+      "errors": 0
+    },
+    "perovskite": {
+      "n": 145,
+      "exact_at_5": 145,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0
+    },
+    "rocksalt": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    },
+    "rutile": {
+      "n": 145,
+      "exact_at_5": 121,
+      "fallback_at_14": 24,
+      "fallback_at_20": 0,
+      "exact_within_14": 145,
+      "exact_within_20": 145,
+      "refused": 0,
+      "errors": 0
+    },
+    "wurtzite": {
+      "n": 194,
+      "exact_at_5": 146,
+      "fallback_at_14": 32,
+      "fallback_at_20": 6,
+      "exact_within_14": 178,
+      "exact_within_20": 184,
+      "refused": 10,
+      "errors": 0
+    },
+    "zincblende": {
+      "n": 194,
+      "exact_at_5": 194,
+      "fallback_at_14": 0,
+      "fallback_at_20": 0,
+      "exact_within_14": 194,
+      "exact_within_20": 194,
+      "refused": 0,
+      "errors": 0
+    }
+  },
+  "certificates": {
+    "exact_records": 2974,
+    "all_exact_certificates_ok": true,
+    "noise_cleaned": 12
+  },
+  "failures": {
+    "breadth": [
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 10.984701814796795,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 21.048295566741487,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9479805676961963
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 120.73602678730181,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.4866611325233787
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 120.73602678730181,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.4866611325233787
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.940947983710761,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 102.25998215811389,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4293009608602414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.940947983710761,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 102.25998215811389,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4293009608602414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 107.89398537001715,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0681263138310784
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 107.89398537001715,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0681263138310784
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 10.984701814796795,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 21.048295566741487,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9479805676961963
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 72.10601462998285,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0681263138310784
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 10.984701814796795,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 158.95170443325853,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9479805676961963
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 10.984701814796795,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 158.95170443325853,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9479805676961963
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.940947983710761,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 77.74001784188613,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4293009608602414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 72.10601462998285,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0681263138310784
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.940947983710761,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 77.74001784188613,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4293009608602414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 59.2639732126982,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.4866611325233787
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          1,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 59.2639732126982,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.4866611325233787
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 126.83999184464679,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4586248576834953
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 126.83999184464679,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4586248576834953
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 21.206481578989006,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 14.793238293438872,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0090304512542068
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 111.12851592398636,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2131208433383063
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 111.12851592398636,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2131208433383063
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 68.87148407601366,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2131208433383063
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 21.206481578989006,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 165.20676170656114,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0090304512542068
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 21.206481578989006,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 14.793238293438872,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0090304512542068
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 68.87148407601366,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2131208433383063
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 21.206481578989006,
+          "b_length": 21.397985677161298,
+          "gamma_deg": 165.20676170656114,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0090304512542068
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 53.160008155353225,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4586248576834953
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 95.01958647914006,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.7784887978899606
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 97.57613560597372,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8439088914585777
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_orth_model",
+        "hkl": [
+          2,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 13.646949445205694,
+          "gamma_deg": 53.160008155353225,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4586248576834953
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 82.42386439402628,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8439088914585777
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 15.23154621172782,
+          "gamma_deg": 99.18413572381085,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.046309242345564
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 84.98041352085994,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.7784887978899606
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          0,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 15.231546211727817,
+          "gamma_deg": 80.81586427618915,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.0463092423455636
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.166434306735063,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 110.97070192827843,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2111698531809927
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.864135525492608,
+          "b_length": 15.231546211727819,
+          "gamma_deg": 135.78008218129222,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9368366888328414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -2,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.661903789690601,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 81.43669391635086,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6659862556700857
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.164753885788,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 120.25590020044073,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4279180437569616
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.281991835629093,
+          "b_length": 15.231546211727819,
+          "gamma_deg": 141.18272307923473,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6409781953547142
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 43.97959970534963,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.778745183051667
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 65.44619295258212,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1804417067144062
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 9.219544457292887,
+          "gamma_deg": 54.242496159346466,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.180441706714406
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 7.000000000000002,
+          "gamma_deg": 83.61741602827068,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1157499537009503
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 52.58674719446142,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.778745183051667
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 136.0204002946504,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.778745183051667
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 125.75750384065354,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1804417067144062
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 7.000000000000002,
+          "gamma_deg": 83.61741602827067,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1157499537009503
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 114.55380704741786,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1804417067144062
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 127.4132528055386,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.778745183051667
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.166434306735063,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 69.02929807172157,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2111698531809927
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 7.864135525492608,
+          "b_length": 15.231546211727819,
+          "gamma_deg": 44.21991781870777,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9368366888328414
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          2,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.661903789690601,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 81.43669391635086,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6659862556700857
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.281991835629093,
+          "b_length": 15.231546211727817,
+          "gamma_deg": 38.817276920765245,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.640978195354714
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          1,
+          2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.164753885788,
+          "b_length": 9.219544457292887,
+          "gamma_deg": 59.74409979955926,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4279180437569619
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.024594651063174,
+          "b_length": 15.231546211727817,
+          "gamma_deg": 149.38742693109697,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0860596395613578
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 33.79976123243478,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.068649537649985
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 15.662399077835115,
+          "b_length": 15.231546211727819,
+          "gamma_deg": 150.75515922669433,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0282868764679682
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 9.219544457292887,
+          "gamma_deg": 49.34977433643401,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4100479758212652
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 56.63151543477098,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.410047975821265
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 40.210125204775885,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.068649537649985
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 146.20023876756522,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.068649537649985
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 130.650225663566,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.410047975821265
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 123.36848456522901,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.410047975821265
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 13.892443989449804,
+          "gamma_deg": 139.78987479522414,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.068649537649985
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 15.662399077835115,
+          "b_length": 15.231546211727817,
+          "gamma_deg": 29.244840773305643,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0282868764679685
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_monoclinic_model",
+        "hkl": [
+          2,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.024594651063174,
+          "b_length": 15.231546211727819,
+          "gamma_deg": 30.61257306890303,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.086059639561358
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 15.097323075876185,
+          "gamma_deg": 71.62220510556885,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.019464615175237
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 73.90363747908006,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0244958091207974
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 82.30544598115644,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6435987097988147
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 12.572622476739546,
+          "gamma_deg": 75.9429759997658,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.514524495347909
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 16.33796694994159,
+          "gamma_deg": 77.0563677545444,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.267593389988318
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 12.88649324202363,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 106.04174950569721,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.5680826670399377
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          0,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 14.03819204679208,
+          "gamma_deg": 88.9908648404922,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.807638409358416
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -2,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 13.231333210786389,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 100.74207471455347,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8901904586837694
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.091300634733559,
+          "b_length": 16.33796694994159,
+          "gamma_deg": 131.98740520357592,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.019201570611223
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.084649362433332,
+          "b_length": 14.03819204679208,
+          "gamma_deg": 133.6514659870347,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.5452651485749733
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.486439479807455,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 104.78285070869987,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1347456910563636
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.974078741989587,
+          "b_length": 12.572622476739546,
+          "gamma_deg": 45.88717945726988,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4009931089541732
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.974078741989587,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 63.6191134369702,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0920036245450768
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.974078741989587,
+          "b_length": 7.0,
+          "gamma_deg": 101.94126777115464,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2820112488556552
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.091300634733559,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 122.24557050911635,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.251032374467855
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.974078741989587,
+          "b_length": 15.097323075876185,
+          "gamma_deg": 39.50758833171868,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.682325674861312
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          0,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 12.88649324202363,
+          "b_length": 6.0,
+          "gamma_deg": 68.55662712744999,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.1477488736706047
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          0,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.02951730394483,
+          "b_length": 6.0,
+          "gamma_deg": 108.84608083788868,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.5049195506574717
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          0,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.091300634733559,
+          "b_length": 6.0,
+          "gamma_deg": 88.77869851105781,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3485501057889264
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          0,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.486439479807455,
+          "b_length": 6.0,
+          "gamma_deg": 80.98270385216455,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.914406579967909
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 15.097323075876186,
+          "gamma_deg": 125.84688776662382,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.3445221744790077
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 118.09799014080862,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.5719592449498085
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 114.28714041427837,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.276204265385892
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 7.0,
+          "gamma_deg": 84.31284457527961,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.087057297434207
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 12.88649324202363,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 48.87256051004849,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2730570430392745
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 12.572622476739546,
+          "gamma_deg": 126.36109876887024,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9524515730321508
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.084649362433332,
+          "b_length": 16.33796694994159,
+          "gamma_deg": 32.60756215221256,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.7984146991409526
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          2,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 9.845395952684747,
+          "b_length": 7.0,
+          "gamma_deg": 89.83253223782762,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.406485136097821
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 8.091300634733559,
+          "b_length": 14.038192046792082,
+          "gamma_deg": 37.17640707763023,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.7349734833149417
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          1,
+          2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.486439479807455,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 57.10164225406201,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3977182400214292
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 15.429248461176606,
+          "b_length": 14.03819204679208,
+          "gamma_deg": 144.940972982063,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0990908522798277
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.280696478928448,
+          "b_length": 16.33796694994159,
+          "gamma_deg": 146.77080928735512,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.144059533374209
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.424568573612827,
+          "b_length": 12.572622476739546,
+          "gamma_deg": 38.5636744516497,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1472999050356871
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.424568573612827,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 59.57125837459386,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.7552421388038777
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.280696478928448,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 134.56195798220838,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4107904214561255
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.424568573612827,
+          "b_length": 7.0,
+          "gamma_deg": 102.42774860278342,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.060652653373261
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          -1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.424568573612827,
+          "b_length": 15.097323075876186,
+          "gamma_deg": 31.709539446318463,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0466394886495283
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          0,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.280696478928448,
+          "b_length": 6.0,
+          "gamma_deg": 95.15418142958292,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.380116079821408
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          0,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 15.429248461176606,
+          "b_length": 6.0,
+          "gamma_deg": 72.89307174091981,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.571541410196101
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          1,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 15.097323075876186,
+          "gamma_deg": 143.1258892887184,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3244701822963227
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 10.122479045603987,
+          "gamma_deg": 130.82492550770363,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.126084231045939
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 6.999999999999999,
+          "gamma_deg": 80.47831491338461,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6283948617639423
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          1,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 12.572622476739546,
+          "gamma_deg": 140.9315265722366,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1029812040200813
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 8.217993548994075,
+          "gamma_deg": 121.56369642350447,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3870495230241282
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          2,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 15.429248461176606,
+          "b_length": 16.33796694994159,
+          "gamma_deg": 23.162758085616193,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0588958361161607
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "P_triclinic_model",
+        "hkl": [
+          2,
+          2,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 3,
+        "geometry": {
+          "a_length": 14.280696478928448,
+          "b_length": 14.03819204679208,
+          "gamma_deg": 26.26879612257319,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0172746199316873
+        },
+        "last_bound": 20,
+        "error": null
+      }
+    ],
+    "highindex": [
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          1,
+          3,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 10.94685571294333,
+          "b_length": 6.119820422201944,
+          "gamma_deg": 79.93501336309916,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.7887544009019456
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          1,
+          3,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 10.94685571294333,
+          "b_length": 6.119820422201944,
+          "gamma_deg": 79.93501336309916,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.7887544009019456
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          2,
+          3,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 14.18792490112631,
+          "b_length": 6.119820422201945,
+          "gamma_deg": 63.41129460753383,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.3183564095531772
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          2,
+          3,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 14.18792490112631,
+          "b_length": 6.119820422201945,
+          "gamma_deg": 63.41129460753383,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.3183564095531772
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 11.57021404296394,
+          "b_length": 6.119820422201945,
+          "gamma_deg": 120.59799402269572,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8906133260035942
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 11.57021404296394,
+          "b_length": 6.119820422201945,
+          "gamma_deg": 120.59799402269572,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8906133260035942
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          1,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 11.57021404296394,
+          "b_length": 10.946855712943329,
+          "gamma_deg": 148.61482541361585,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0569440528282077
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          1,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 11.57021404296394,
+          "b_length": 10.946855712943329,
+          "gamma_deg": 148.61482541361585,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0569440528282077
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          2,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 17.78972894678275,
+          "b_length": 14.18792490112631,
+          "gamma_deg": 17.916288925577568,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2538640478263674
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Mg_hcp",
+        "hkl": [
+          3,
+          2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 17.78972894678275,
+          "b_length": 14.18792490112631,
+          "gamma_deg": 17.916288925577568,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2538640478263674
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          1,
+          3,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.053295843322028,
+          "b_length": 6.138024845176173,
+          "gamma_deg": 80.43887777119836,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8007903392585203
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          1,
+          3,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.053295843322028,
+          "b_length": 6.138024845176173,
+          "gamma_deg": 80.43887777119836,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.8007903392585203
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          2,
+          3,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 14.265829663920707,
+          "b_length": 6.138024845176175,
+          "gamma_deg": 64.00261389619489,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.324172681564186
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          2,
+          3,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 14.265829663920707,
+          "b_length": 6.138024845176175,
+          "gamma_deg": 64.00261389619489,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.324172681564186
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          1,
+          -1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.718041645257966,
+          "b_length": 6.138024845176174,
+          "gamma_deg": 120.92968585410341,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9090899663703844
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          1,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.718041645257966,
+          "b_length": 11.053295843322028,
+          "gamma_deg": 148.89998686480112,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0601400533703755
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.718041645257966,
+          "b_length": 6.138024845176174,
+          "gamma_deg": 120.92968585410341,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9090899663703844
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          1,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 11.718041645257966,
+          "b_length": 11.053295843322028,
+          "gamma_deg": 148.89998686480112,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0601400533703755
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          2,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 17.831240590603894,
+          "b_length": 14.265829663920707,
+          "gamma_deg": 18.02293046280924,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2499266436427714
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "ZnO_wurtzite",
+        "hkl": [
+          3,
+          2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 12,
+        "geometry": {
+          "a_length": 17.831240590603894,
+          "b_length": 14.265829663920707,
+          "gamma_deg": 18.02293046280924,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2499266436427714
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          0,
+          1,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 4.41945262447738,
+          "b_length": 14.508731888073472,
+          "gamma_deg": 129.60426190082083,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.2829250861783352
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          0,
+          3,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 4.41945262447738,
+          "b_length": 16.860773158429005,
+          "gamma_deg": 106.64491803277797,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.8151270284117746
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          1,
+          -2,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 8.631399480964834,
+          "b_length": 16.860773158429005,
+          "gamma_deg": 21.260871534816136,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.9534228714141586
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          1,
+          -2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 6.642716688223276,
+          "b_length": 14.951084492437332,
+          "gamma_deg": 24.927190351659167,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.2507484805040345
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          1,
+          2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 6.307282259420455,
+          "b_length": 16.860773158429005,
+          "gamma_deg": 47.40954552621908,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.673223183130266
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          -3,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 14.951084492437332,
+          "b_length": 6.642716688223276,
+          "gamma_deg": 143.60014994626852,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.2507484805040345
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          -3,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 9.355890310387355,
+          "b_length": 14.95108449243733,
+          "gamma_deg": 17.412115752964894,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.598039737152318
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          -1,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 6.307282259420455,
+          "b_length": 13.421174650528918,
+          "gamma_deg": 38.56534487346434,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.1278855295374277
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          1,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 12.471319316736304,
+          "b_length": 14.508731888073472,
+          "gamma_deg": 154.36143572249512,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1633678458222936
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          3,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 20.676999141558234,
+          "b_length": 4.41945262447738,
+          "gamma_deg": 88.41268706850191,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 4.678633509280662
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          3,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 15.613621472931898,
+          "b_length": 16.860773158429005,
+          "gamma_deg": 156.80171171082074,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.0798758755397775
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          2,
+          3,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 16.860773158429005,
+          "b_length": 6.642716688223276,
+          "gamma_deg": 85.74370098819836,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.538234573261433
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          -2,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 14.95108449243733,
+          "b_length": 6.642716688223276,
+          "gamma_deg": 155.07280964834086,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.2507484805040345
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          -2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 20.676999141558234,
+          "b_length": 14.951084492437332,
+          "gamma_deg": 169.0097609459362,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3829765427395737
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          0,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 16.860773158429005,
+          "b_length": 4.41945262447738,
+          "gamma_deg": 106.64491803277797,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 3.8151270284117746
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 16.860773158429005,
+          "b_length": 6.642716688223276,
+          "gamma_deg": 67.80308504776525,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.538234573261433
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          2,
+          0
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 20.676999141558234,
+          "b_length": 4.41945262447738,
+          "gamma_deg": 91.5873129314981,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 4.678633509280662
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Sn_bct",
+        "hkl": [
+          3,
+          2,
+          3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 18.575155867448327,
+          "b_length": 16.860773158429005,
+          "gamma_deg": 20.893173211772158,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1016787719584658
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Bi_rhomb",
+        "hkl": [
+          2,
+          -3,
+          -2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 10.252081379168326,
+          "b_length": 12.100576800617185,
+          "gamma_deg": 42.70788229621682,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1803044038652388
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Bi_rhomb",
+        "hkl": [
+          2,
+          -2,
+          -3
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 10.252081379168326,
+          "b_length": 12.100576800617187,
+          "gamma_deg": 137.29211770378316,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1803044038652388
+        },
+        "last_bound": 20,
+        "error": null
+      },
+      {
+        "structure": "Bi_rhomb",
+        "hkl": [
+          3,
+          -2,
+          2
+        ],
+        "status": "refused_n20",
+        "raw_n_atoms": 6,
+        "geometry": {
+          "a_length": 12.100576800617185,
+          "b_length": 8.319315287253366,
+          "gamma_deg": 123.29699399755742,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.4545159526718945
+        },
+        "last_bound": 20,
+        "error": null
+      }
+    ]
+  },
+  "rotation": {
+    "n": 182,
+    "both_exact_same_index": 162,
+    "both_exact_different_index": 0,
+    "baseline_exact_rotated_refused": 0,
+    "baseline_refused_rotated_exact": 0,
+    "both_refused": 20,
+    "baseline_requires_n20": 0,
+    "index_mismatches": [],
+    "violations": [],
+    "flipped_b": 0
+  },
+  "rotation_by_structure": {
+    "Al_fcc": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "Fe_bcc": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "Si_diamond": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "Mg_hcp": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "ZnO_wurtzite": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "SrTiO3_perovskite": {
+      "n": 26,
+      "both_exact_same_index": 26,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 0,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    },
+    "P_triclinic_model": {
+      "n": 26,
+      "both_exact_same_index": 6,
+      "both_exact_different_index": 0,
+      "baseline_exact_rotated_refused": 0,
+      "baseline_refused_rotated_exact": 0,
+      "both_refused": 20,
+      "baseline_requires_n20": 0,
+      "flipped_b": 0
+    }
+  },
+  "synthetic_examples": {
+    "P_orth_model": [
+      {
+        "hkl": [
+          0,
+          0,
+          1
+        ],
+        "status": "exact",
+        "effective_bound": 5,
+        "index": 1,
+        "atoms": 3,
+        "geometry": {
+          "a_length": 3.3136,
+          "b_length": 10.473,
+          "gamma_deg": 90.0,
+          "in_plane_kind": "rectangular",
+          "aspect_ratio": 3.160610816030903
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "status": "exact",
+        "effective_bound": 5,
+        "index": 1,
+        "atoms": 3,
+        "geometry": {
+          "a_length": 10.473,
+          "b_length": 4.3748,
+          "gamma_deg": 90.0,
+          "in_plane_kind": "rectangular",
+          "aspect_ratio": 2.393938008594679
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 5.488061588575697,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 72.10601462998285,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 2.0681263138310784
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "status": "exact",
+        "effective_bound": 5,
+        "index": 1,
+        "atoms": 3,
+        "geometry": {
+          "a_length": 21.206481578989006,
+          "b_length": 4.3748,
+          "gamma_deg": 90.0,
+          "in_plane_kind": "rectangular",
+          "aspect_ratio": 4.847417385706549
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 9.356037896460231,
+          "b_length": 11.350004583258988,
+          "gamma_deg": 68.87148407601366,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.2131208433383063
+        }
+      }
+    ],
+    "P_monoclinic_model": [
+      {
+        "hkl": [
+          0,
+          0,
+          1
+        ],
+        "status": "exact",
+        "effective_bound": 5,
+        "index": 1,
+        "atoms": 3,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 6.0,
+          "gamma_deg": 90.0,
+          "in_plane_kind": "rectangular",
+          "aspect_ratio": 1.2
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "status": "exact",
+        "effective_bound": 5,
+        "index": 1,
+        "atoms": 3,
+        "geometry": {
+          "a_length": 6.0,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 90.0,
+          "in_plane_kind": "rectangular",
+          "aspect_ratio": 1.1666666666666667
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 7.810249675906654,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 114.55380704741786,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1804417067144062
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "status": "exact",
+        "effective_bound": 14,
+        "index": 182,
+        "atoms": 546,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 86.1704925991052,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.857142857142857
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 13.0,
+          "b_length": 9.219544457292889,
+          "gamma_deg": 123.36848456522901,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.410047975821265
+        }
+      }
+    ],
+    "P_triclinic_model": [
+      {
+        "hkl": [
+          0,
+          0,
+          1
+        ],
+        "status": "exact",
+        "effective_bound": 14,
+        "index": 60,
+        "atoms": 180,
+        "geometry": {
+          "a_length": 5.0,
+          "b_length": 5.999999999999999,
+          "gamma_deg": 70.99999999999999,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1999999999999997
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "status": "exact",
+        "effective_bound": 14,
+        "index": 84,
+        "atoms": 252,
+        "geometry": {
+          "a_length": 6.0,
+          "b_length": 7.000000000000001,
+          "gamma_deg": 78.0,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.1666666666666667
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 6.439402979513753,
+          "b_length": 8.217993548994073,
+          "gamma_deg": 114.28714041427837,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.276204265385892
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 6.999999999999999,
+          "gamma_deg": 80.47831491338461,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.6283948617639423
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "status": "refused_n20",
+        "effective_bound": null,
+        "index": null,
+        "atoms": null,
+        "geometry": {
+          "a_length": 11.398764032347595,
+          "b_length": 8.217993548994075,
+          "gamma_deg": 121.56369642350447,
+          "in_plane_kind": "oblique",
+          "aspect_ratio": 1.3870495230241282
+        }
+      }
+    ]
+  },
+  "index_distribution": {
+    "1": 965,
+    "2": 733,
+    "3": 183,
+    "4-5": 42,
+    "6-10": 98,
+    "11-20": 142,
+    ">20": 61,
+    "max": 182
+  }
+}
