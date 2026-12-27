@@ -1,0 +1,6385 @@
+{
+  "abtem_version": "1.0.9",
+  "max_repetitions": 5,
+  "crystals": {
+    "Al": [
+      {
+        "hkl": [
+          0,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 9.05607530887415,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 5.727564927611035,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 5.727564927611035,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 9.05607530887415,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 9.05607530887415,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 9.05607530887415,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.8112150617748295,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999996
+        },
+        "alpha_gs": -0.19999999999999996,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611034,
+          "b_length": 17.182694782833103,
+          "matrix": [
+            0,
+            -1,
+            2,
+            1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 7.014244055507496e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 7.014244055507496e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.8112150617748295,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999996
+        },
+        "alpha_gs": -0.19999999999999996,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611034,
+          "b_length": 17.182694782833103,
+          "matrix": [
+            0,
+            -1,
+            2,
+            1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7472443630673e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.863782463805517,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.378115574741956e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 398.58074999999985,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 24.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 9.920433458271871,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7763568394002505e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.863782463805517,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.378115574741956e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 398.58074999999985,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 24.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 9.920433458271871,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7763568394002505e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7472443630673e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 4.05,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 7.014244055507496e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.863782463805517,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.378115574741956e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 398.58074999999985,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 24.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 9.920433458271871,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 2.1030811277828205e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.863782463805517,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.378115574741956e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 398.58074999999985,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 24.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 9.920433458271871,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 2.1030811277828205e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 7.014244055507496e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.8112150617748295,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999996
+        },
+        "alpha_gs": 0.19999999999999996,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            0,
+            -1,
+            2,
+            -1
+          ],
+          "orthogonality_error": 2.6645352591003757e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7472443630673e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.727564927611034,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.0788532076400904e-17,
+          "atom_count_expected": 12.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611035,
+          "b_length": 7.014805770653955,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.7472443630673e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.8112150617748295,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999996
+        },
+        "alpha_gs": 0.19999999999999996,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611035,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            0,
+            -1,
+            2,
+            -1
+          ],
+          "orthogonality_error": 2.6645352591003757e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 3.622430123549659,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.3999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518749999997,
+          "density": 0.06021364554108548,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 0.9999999999999999,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611034,
+          "b_length": 7.014805770653954,
+          "matrix": [
+            0,
+            -1,
+            1,
+            1
+          ],
+          "orthogonality_error": 1.3322676295501878e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 3.622430123549659,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.3999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518749999997,
+          "density": 0.06021364554108548,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 0.9999999999999999,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611034,
+          "b_length": 7.014805770653954,
+          "matrix": [
+            0,
+            -1,
+            1,
+            1
+          ],
+          "orthogonality_error": 1.3322676295501878e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          0,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 3.622430123549659,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.3999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518749999997,
+          "density": 0.06021364554108548,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 0.9999999999999999,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -2.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611034,
+          "b_length": 7.014805770653953,
+          "matrix": [
+            0,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 9.05607530887415,
+          "b_length": 4.05,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.29037499999993,
+          "density": 0.060213645541085485,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 1.0,
+          "off_diagonal": 3.622430123549659,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.3999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518749999997,
+          "density": 0.06021364554108548,
+          "raw_density": 0.060213645541085485,
+          "density_ratio": 0.9999999999999999,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -2.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999998,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 59.99999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 12,
+          "a_length": 5.727564927611034,
+          "b_length": 7.014805770653953,
+          "matrix": [
+            0,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": -0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 7.244860247099318,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998
+        },
+        "alpha_gs": 0.7999999999999998,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 60,
+          "volume": 996.4518750000007,
+          "density": 0.06021364554108542,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 0.9999999999999998,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -4.0,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.999999999999999,
+          "integer_residual": 1.3322676295501878e-15,
+          "atom_count_expected": 59.999999999999986,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 24,
+          "a_length": 5.727564927611037,
+          "b_length": 17.182694782833106,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      }
+    ],
+    "Zn": [
+      {
+        "hkl": [
+          0,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3325,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 4.6159154021710584,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.5543122344752192e-15
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.665,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 7.504860481904294e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.665,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 7.504860481904294e-17,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.665,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.286026126812055e-16
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3325,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.5269624045292117e-19,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 1.3370423818828912e-15
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.947,
+          "b_length": 2.665,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3325,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.5269624045292117e-19,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 1.3370423818828912e-15
+        }
+      },
+      {
+        "hkl": [
+          0,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.665,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 7.504860481904294e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.665,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 7.504860481904294e-17,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.665,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 8.286026126812055e-16
+        }
+      },
+      {
+        "hkl": [
+          0,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3325,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.959205454218153e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665,
+          "b_length": 20.319242579387648,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 2.4883895385945692e-15
+        }
+      },
+      {
+        "hkl": [
+          0,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3325,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.959205454218153e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665,
+          "b_length": 20.319242579387648,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 2.4883895385945692e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.342012664946868,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.2409381137703846e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5970880025832751,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 456.4616089147938,
+          "density": 0.06572294233314153,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9998940202380082,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000106,
+              0.0,
+              0.0
+            ],
+            [
+              2.98544,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.00052995497446,
+          "integer_residual": 0.014559987083624826,
+          "atom_count_expected": 30.003179729846757,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.6159154021710584,
+          "b_length": 5.619166664194969,
+          "matrix": [
+            -1,
+            -1,
+            0,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.342440549860603,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 6.727520341952487e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.6626025010772754,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 273.86829388037717,
+          "density": 0.06572502331307549,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9999256797973392,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000074,
+              -0.0,
+              0.0
+            ],
+            [
+              4.987808,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.000222977179693,
+          "integer_residual": 0.012192496768174799,
+          "atom_count_expected": 18.00133786307816,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -2,
+            -1,
+            0,
+            -1
+          ],
+          "orthogonality_error": 5.329070518200751e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.342440549860603,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 6.727520341952487e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.6626025010772754,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 273.86829388037717,
+          "density": 0.06572502331307549,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9999256797973392,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000074,
+              -0.0,
+              0.0
+            ],
+            [
+              4.987808,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.000222977179693,
+          "integer_residual": 0.012192496768174799,
+          "atom_count_expected": 18.00133786307816,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -2,
+            -1,
+            0,
+            -1
+          ],
+          "orthogonality_error": 5.329070518200751e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -2,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.342012664946868,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.2409381137703846e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5970880025832751,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 25,
+          "volume": 456.4616089147938,
+          "density": 0.05476911861095128,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.8332450168650068,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000106,
+              0.0,
+              0.0
+            ],
+            [
+              2.98544,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.00052995497446,
+          "integer_residual": 0.014559987083624826,
+          "atom_count_expected": 30.003179729846757,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.6159154021710584,
+          "b_length": 5.619166664194969,
+          "matrix": [
+            -1,
+            -1,
+            0,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.664999999999999,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998
+        },
+        "alpha_gs": 0.9999999999999998,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.664999999999999,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.2726918225312681e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3324999999999996,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999
+        },
+        "alpha_gs": 0.4999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 1.7811315917329538e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 1.3324999999999996,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999
+        },
+        "alpha_gs": 0.4999999999999999,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884906,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 11.999999999999998,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 1.7811315917329538e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          -1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.664999999999999,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998
+        },
+        "alpha_gs": 0.9999999999999998,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.664999999999999,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 1.2726918225312681e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.9766561422959118,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998
+        },
+        "alpha_gs": 0.13430399913890825,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 480.40590305695787,
+          "density": 0.06244719269497224,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9500575041185734,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.052568,
+              0.0,
+              0.0
+            ],
+            [
+              -0.67152,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.262839331645309,
+          "integer_residual": 0.3284800043054589,
+          "atom_count_expected": 31.577035989871852,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            0,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.6319642595097773,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.592960968970732e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.11246583297424155,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 498.21341013246024,
+          "density": 0.06021515958798437,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9160998558846015,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.091584,
+              0.0,
+              0.0
+            ],
+            [
+              -0.562329,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.4579202997165845,
+          "integer_residual": 0.43767083512879223,
+          "atom_count_expected": 32.74752179829951,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            0,
+            -1,
+            2,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999999,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999999,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.6319642595097773,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.592960968970732e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.11246583297424155,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 498.21341013246024,
+          "density": 0.06021515958798437,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9160998558846015,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.091584,
+              0.0,
+              0.0
+            ],
+            [
+              -0.562329,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.4579202997165845,
+          "integer_residual": 0.43767083512879223,
+          "atom_count_expected": 32.74752179829951,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 10.917779581947972,
+          "matrix": [
+            0,
+            -1,
+            2,
+            -1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          0,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.9766561422959118,
+          "orthogonal": false,
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998
+        },
+        "alpha_gs": 0.13430399913890825,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 480.40590305695787,
+          "density": 0.06244719269497224,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9500575041185734,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.052568,
+              0.0,
+              0.0
+            ],
+            [
+              -0.67152,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.262839331645309,
+          "integer_residual": 0.3284800043054589,
+          "atom_count_expected": 31.577035989871852,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 2.6649999999999996,
+          "b_length": 6.766053798189902,
+          "matrix": [
+            0,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.6159154021710584,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.026701739091672e-16,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.0000000000000002,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.6159154021710584,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.026701739091672e-16,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 5.619166664194967,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 1.576327866618313e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.3079577010855292,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 5.554750868491379e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5000000000000001,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884923,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 2.1430288898768563e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.3079577010855292,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 5.554750868491379e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.5000000000000001,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884923,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 4.440892098500626e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -2
+          ],
+          "orthogonality_error": 2.1430288898768563e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.6159154021710584,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.026701739091672e-16,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -1.0000000000000002,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.6159154021710584,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.026701739091672e-16,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 5.619166664194967,
+          "matrix": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 1.576327866618313e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.388700380355043,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.1974591952360618e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.32848000430545843,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 273.87696534887635,
+          "density": 0.06572294233314152,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.9998940202380089,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000106,
+              0.0,
+              0.0
+            ],
+            [
+              -0.98544,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.0003179729846767,
+          "integer_residual": 0.014559987083624826,
+          "atom_count_expected": 18.00190783790806,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 7,
+          "n_atoms": 42,
+          "a_length": 7.050927243987134,
+          "b_length": 36.71940040360137,
+          "matrix": [
+            -1,
+            1,
+            -2,
+            -5
+          ],
+          "orthogonality_error": 7.105427357601002e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 8.078512030841047,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 8.214949928489912e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 1.4376708351287917,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 183.97832977937006,
+          "density": 0.06522507305284597,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.9923195493066201,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.00774,
+              0.0,
+              0.0
+            ],
+            [
+              -2.875342,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.015479793174984,
+          "integer_residual": 0.12465832974241664,
+          "atom_count_expected": 12.092878759049903,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 14,
+          "n_atoms": 84,
+          "a_length": 7.050927243987134,
+          "b_length": 70.32650488258321,
+          "matrix": [
+            -2,
+            1,
+            -4,
+            -5
+          ],
+          "orthogonality_error": 3.552713678800501e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 7.050927243987133,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 8.078512030841047,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 8.214949928489912e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 1.4376708351287917,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 183.97832977937006,
+          "density": 0.06522507305284597,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.9923195493066201,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.00774,
+              0.0,
+              0.0
+            ],
+            [
+              -2.875342,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.015479793174984,
+          "integer_residual": 0.12465832974241664,
+          "atom_count_expected": 12.092878759049903,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 14,
+          "n_atoms": 84,
+          "a_length": 7.050927243987134,
+          "b_length": 70.32650488258321,
+          "matrix": [
+            -2,
+            1,
+            -4,
+            -5
+          ],
+          "orthogonality_error": 3.552713678800501e-15
+        }
+      },
+      {
+        "hkl": [
+          1,
+          2,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.388700380355043,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.1974591952360618e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.32848000430545843,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 273.87696534887635,
+          "density": 0.06572294233314152,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.9998940202380089,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000106,
+              0.0,
+              0.0
+            ],
+            [
+              -0.98544,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.0003179729846767,
+          "integer_residual": 0.014559987083624826,
+          "atom_count_expected": 18.00190783790806,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 7,
+          "n_atoms": 42,
+          "a_length": 7.050927243987134,
+          "b_length": 36.71940040360137,
+          "matrix": [
+            -1,
+            1,
+            -2,
+            -5
+          ],
+          "orthogonality_error": 7.105427357601002e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442477,
+          "density": 0.0657299083731865,
+          "raw_density": 0.0657299083731865,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.90006780417581,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.8545167141696145e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.9661777746330316,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.33484279041262,
+          "density": 0.06569234496596536,
+          "raw_density": 0.0657299083731865,
+          "density_ratio": 0.999428518795312,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000572,
+              0.0,
+              0.0
+            ],
+            [
+              0.966178,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0005718079822028,
+          "integer_residual": 0.03382222536696833,
+          "atom_count_expected": 6.003430847893217,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665000000000005,
+          "b_length": 20.31924257938765,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 2.220446049250313e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442477,
+          "density": 0.0657299083731865,
+          "raw_density": 0.0657299083731865,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.90006780417581,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.8545167141696145e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.9661777746330316,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.33484279041262,
+          "density": 0.06569234496596536,
+          "raw_density": 0.0657299083731865,
+          "density_ratio": 0.999428518795312,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000572,
+              0.0,
+              0.0
+            ],
+            [
+              0.966178,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0005718079822028,
+          "integer_residual": 0.03382222536696833,
+          "atom_count_expected": 6.003430847893217,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.665000000000005,
+          "b_length": 20.31924257938765,
+          "matrix": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "orthogonality_error": 2.220446049250313e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.615915402171058,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.4489677218385633e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.615915402171058,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 3.4489677218385633e-17,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 5.619166664194968,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 6.881494469181878e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.307957701085529,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.436923080235721e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884923,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 1.2548504701767309e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.307957701085529,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.436923080235721e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.5,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 12,
+          "volume": 182.56529328884923,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 2.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171058,
+          "b_length": 10.24663169046297,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "orthogonality_error": 1.2548504701767309e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          -1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.615915402171058,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 3.4489677218385633e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 1.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 4.615915402171058,
+          "orthogonal": false,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 3.4489677218385633e-17,
+          "atom_count_expected": 6.0,
+          "status": "returned_nonorthogonal"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 4.615915402171058,
+          "b_length": 5.619166664194968,
+          "matrix": [
+            -1,
+            0,
+            1,
+            -1
+          ],
+          "orthogonality_error": 6.881494469181878e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          0,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.3465638862871582,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.2410782448636139e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.03382222536696833,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.33484279041238,
+          "density": 0.06569234496596553,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.999428518795312,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000572,
+              0.0,
+              0.0
+            ],
+            [
+              0.033822,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0005718079822028,
+          "integer_residual": 0.03382222536696833,
+          "atom_count_expected": 6.003430847893217,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 20.31924257938765,
+          "matrix": [
+            0,
+            -1,
+            2,
+            1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          0,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.3465638862871582,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 1.2410782448636139e-18,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.03382222536696833,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.33484279041238,
+          "density": 0.06569234496596553,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.999428518795312,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.000572,
+              0.0,
+              0.0
+            ],
+            [
+              0.033822,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0005718079822028,
+          "integer_residual": 0.03382222536696833,
+          "atom_count_expected": 6.003430847893217,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 2.6649999999999996,
+          "b_length": 20.31924257938765,
+          "matrix": [
+            0,
+            -1,
+            2,
+            1
+          ],
+          "orthogonality_error": 8.881784197001252e-16
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          -2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.036376602847953,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 9.492448290261218e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.7142857142857142,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 368.8375911253031,
+          "density": 0.065069289512431,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9899494936611665,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.010153,
+              0.0,
+              0.0
+            ],
+            [
+              2.857143,
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.040610178208844,
+          "integer_residual": 0.14285714285714235,
+          "atom_count_expected": 24.243661069253065,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "no_exact_pair_within_bound"
+        },
+        "raeo_n14": {
+          "index": 7,
+          "n_atoms": 42,
+          "a_length": 7.050927243987133,
+          "b_length": 36.71940040360137,
+          "matrix": [
+            -1,
+            0,
+            -5,
+            -7
+          ]
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.5181883014239763,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0465950209700594e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.3571428571428571,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 274.5456428218479,
+          "density": 0.06556286894591208,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.9974586998307353,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.002548,
+              0.0,
+              0.0
+            ],
+            [
+              1.071429,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.0076433244896146,
+          "integer_residual": 0.07142857142857162,
+          "atom_count_expected": 18.04585994693769,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "no_exact_pair_within_bound"
+        },
+        "raeo_n14": {
+          "index": 14,
+          "n_atoms": 84,
+          "a_length": 7.050927243987133,
+          "b_length": 70.32650488258321,
+          "matrix": [
+            -1,
+            0,
+            -5,
+            -14
+          ]
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          0
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.0,
+        "gs_valid": true,
+        "abtem": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 1,
+          "n_atoms": 6,
+          "a_length": 7.050927243987133,
+          "b_length": 4.947,
+          "matrix": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "orthogonality_error": 0.0
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 2.5181883014239763,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 2.0465950209700594e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.3571428571428571,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 18,
+          "volume": 274.5456428218476,
+          "density": 0.06556286894591215,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9974586998307355,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.002548,
+              0.0,
+              0.0
+            ],
+            [
+              1.071429,
+              3.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 3.0076433244896146,
+          "integer_residual": 0.07142857142857162,
+          "atom_count_expected": 18.04585994693769,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "no_exact_pair_within_bound"
+        },
+        "raeo_n14": {
+          "index": 14,
+          "n_atoms": 84,
+          "a_length": 7.050927243987133,
+          "b_length": 70.32650488258321,
+          "matrix": [
+            -1,
+            0,
+            -5,
+            -14
+          ]
+        }
+      },
+      {
+        "hkl": [
+          2,
+          1,
+          2
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 5.036376602847953,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 9.492448290261218e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": -0.7142857142857142,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 24,
+          "volume": 368.83759112530277,
+          "density": 0.06506928951243106,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 0.9899494936611672,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.010153,
+              0.0,
+              0.0
+            ],
+            [
+              2.857143,
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 4.040610178208844,
+          "integer_residual": 0.14285714285714235,
+          "atom_count_expected": 24.243661069253065,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "no_exact_pair_within_bound"
+        },
+        "raeo_n14": {
+          "index": 7,
+          "n_atoms": 42,
+          "a_length": 7.050927243987133,
+          "b_length": 36.71940040360137,
+          "matrix": [
+            -1,
+            0,
+            -5,
+            -7
+          ]
+        }
+      },
+      {
+        "hkl": [
+          2,
+          2,
+          -1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.206940031601494,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.0687719882382804e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.898533323899095,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 508.79746785866405,
+          "density": 0.05896255758948378,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.8970430516153974,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.114774,
+              0.0,
+              0.0
+            ],
+            [
+              -4.492667,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.573868490476563,
+          "integer_residual": 0.4926666194954752,
+          "atom_count_expected": 33.44321094285938,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171059,
+          "b_length": 19.966651421808315,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 2.6645352591003757e-15
+        }
+      },
+      {
+        "hkl": [
+          2,
+          2,
+          1
+        ],
+        "raw": {
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 9.206940031601494,
+          "orthogonal": false,
+          "transform_det": 1.0,
+          "integer_residual": 4.0687719882382804e-17,
+          "atom_count_expected": 6.0
+        },
+        "alpha_gs": 0.898533323899095,
+        "gs_valid": false,
+        "abtem": {
+          "n_atoms": 30,
+          "volume": 508.79746785866405,
+          "density": 0.05896255758948378,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 0.8970430516153974,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.114774,
+              0.0,
+              0.0
+            ],
+            [
+              -4.492667,
+              5.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 5.573868490476563,
+          "integer_residual": 0.4926666194954752,
+          "atom_count_expected": 33.44321094285938,
+          "status": "strained_or_atom_loss"
+        },
+        "raeo": {
+          "status": "exact_integer_supercell",
+          "index": 2,
+          "n_atoms": 12,
+          "a_length": 4.615915402171059,
+          "b_length": 19.966651421808315,
+          "matrix": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orthogonality_error": 2.6645352591003757e-15
+        }
+      }
+    ]
+  },
+  "elapsed_s": 8.24005937576294
+}

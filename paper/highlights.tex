@@ -17,15 +17,11 @@
 \vspace{1em}
 
 \begin{itemize}
-    \item In abTEM v1.0.9 and earlier, an early-exit bug skips cell orthogonalization.
-
-    \item Affected axes (e.g., Al (112) and (121)) fail SAED with a RuntimeError.
-
-    \item Hybrid orthogonalize\_gs ensures a valid cell for all 10 tested zone axes.
-
-    \item Pure Gram--Schmidt breaks periodicity for non-integer v2x/v1x ratios.
-
-    \item The fix was merged upstream (PR \#291) and released in abTEM v1.0.10.
+    \item Orthogonal cells need not preserve the parent crystal.
+    \item 22 Zn slabs are orthogonal only after strain in abTEM.
+    \item Rotation-aware integer search gives certified exact supercells.
+    \item Al (211) needs 12 atoms, not 60; Zn (101) needs 12, not 30.
+    \item Raw SAED patterns of three equivalent cells agree within 0.44\%.
 \end{itemize}
 
 \end{document}

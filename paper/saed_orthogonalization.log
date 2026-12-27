@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  16 SEP 2026 15:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 12:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -589,12 +589,6 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count341
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-5.
-
-(D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
 5.
 
@@ -648,38 +642,43 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <0.7> on input line 50.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <0.5> on input line 50.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+0.
+
+(D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 56.
+(hyperref)                removing `\cnotenum' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\cnotenum' on input line 56.
+(hyperref)                removing `\<def>-command' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 56.
+(hyperref)                removing `\@corref' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@corref' on input line 56.
+(hyperref)                removing `\<def>-command' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 56.
+(hyperref)                removing `\cnotenum' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\cnotenum' on input line 56.
+(hyperref)                removing `\<def>-command' on input line 55.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 56.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@corref' on input line 56.
+(hyperref)                removing `\@corref' on input line 55.
 
 [1
 
@@ -687,119 +686,100 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 onda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ec.enc}{D:/miniconda3
 /Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathsy.enc}{D:/miniconda3/
 Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.enc}{D:/miniconda3/L
-ibrary/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}]
+ibrary/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}] [2] [3{D:/miniconda
+3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathex.enc}]
+Overfull \hbox (97.81097pt too wide) in paragraph at lines 115--116
+[]\T1/lmr/m/n/10 Two fail-ure modes fol-low from this de-sign. The first is an 
+early-exit guard: in 1.0.9, both \T1/lmtt/m/n/10 Potential.get_transformed_atom
+s()
+ []
+
+[4] [5]
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 67.
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 68.
-
-[2]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 9
-6.
- (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+(D:\miniconda3\Library\miktex\texmfs\install\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-[3{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ts1.enc}]
-[4] [5]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 152.
-
-<../results/fig_1_atomic_model.png, id=158, 1032.7383pt x 734.745pt>
-File: ../results/fig_1_atomic_model.png Graphic file (type png)
-<use ../results/fig_1_atomic_model.png>
-Package pdftex.def Info: ../results/fig_1_atomic_model.png  used on input line 
-159.
-(pdftex.def)             Requested size: 397.80286pt x 283.01784pt.
 [6]
-<../results/fig_2_orientation_dependence.png, id=165, 1040.688pt x 737.6358pt>
-File: ../results/fig_2_orientation_dependence.png Graphic file (type png)
-<use ../results/fig_2_orientation_dependence.png>
-Package pdftex.def Info: ../results/fig_2_orientation_dependence.png  used on i
-nput line 166.
-(pdftex.def)             Requested size: 397.80286pt x 281.95906pt.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 158.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 177.
+ [7]
+<../revision/figures/fig3_survey.png, id=184, 733.0587pt x 236.5638pt>
+File: ../revision/figures/fig3_survey.png Graphic file (type png)
+<use ../revision/figures/fig3_survey.png>
+Package pdftex.def Info: ../revision/figures/fig3_survey.png  used on input lin
+e 197.
+(pdftex.def)             Requested size: 458.638pt x 148.01082pt.
+ [8 <../revision/figures/fig3_survey.png>]
+<../revision/figures/fig1_atomic_models.png, id=199, 766.062pt x 520.344pt>
+File: ../revision/figures/fig1_atomic_models.png Graphic file (type png)
+<use ../revision/figures/fig1_atomic_models.png>
+Package pdftex.def Info: ../revision/figures/fig1_atomic_models.png  used on in
+put line 217.
+(pdftex.def)             Requested size: 444.59857pt x 301.99821pt.
+ [9 <../revision/figures/fig1_atomic_models.png>]
+<../revision/figures/fig4_zn101_models.png, id=213, 549.252pt x 310.761pt>
+File: ../revision/figures/fig4_zn101_models.png Graphic file (type png)
+<use ../revision/figures/fig4_zn101_models.png>
+Package pdftex.def Info: ../revision/figures/fig4_zn101_models.png  used on inp
+ut line 255.
+(pdftex.def)             Requested size: 411.84229pt x 233.01328pt.
+ [10] [11 <../revision/figures/fig4_zn101_models.png>]
+<../revision/figures/fig2_raw_saed_al_family.png, id=232, 720.5319pt x 520.8258
+pt>
+File: ../revision/figures/fig2_raw_saed_al_family.png Graphic file (type png)
+<use ../revision/figures/fig2_raw_saed_al_family.png>
+Package pdftex.def Info: ../revision/figures/fig2_raw_saed_al_family.png  used 
+on input line 268.
+(pdftex.def)             Requested size: 458.638pt x 331.53131pt.
 
-Overfull \hbox (1.1729pt too wide) in paragraph at lines 163--169
-[]\T1/lmr/m/n/10 Figure []2[] shows the cor-re-spond-ing SAED pat-terns. Un-der
- abTEM, (112) and (121) fail with \T1/lmtt/m/n/10 RuntimeError
- []
-
-[7 <../results/fig_1_atomic_model.png>]
-<../results/fig_3_al_110.png, id=179, 1105.0083pt x 806.5332pt>
-File: ../results/fig_3_al_110.png Graphic file (type png)
-<use ../results/fig_3_al_110.png>
-Package pdftex.def Info: ../results/fig_3_al_110.png  used on input line 180.
-(pdftex.def)             Requested size: 397.80286pt x 290.35173pt.
- [8 <../results/fig_2_orientation_dependence.png>]
-<../results/fig_4_al_101.png, id=189, 1105.0083pt x 806.5332pt>
-File: ../results/fig_4_al_101.png Graphic file (type png)
-<use ../results/fig_4_al_101.png>
-Package pdftex.def Info: ../results/fig_4_al_101.png  used on input line 187.
-(pdftex.def)             Requested size: 397.80286pt x 290.35173pt.
- [9 <../results/fig_3_al_110.png>] [10 <../results/fig_4_al_101.png>]
-<../results/fig_5_al_indexed.png, id=209, 1004.7939pt x 434.5836pt>
-File: ../results/fig_5_al_indexed.png Graphic file (type png)
-<use ../results/fig_5_al_indexed.png>
-Package pdftex.def Info: ../results/fig_5_al_indexed.png  used on input line 24
-4.
-(pdftex.def)             Requested size: 444.59857pt x 192.29163pt.
-[11] [12 <../results/fig_5_al_indexed.png>]
-<../results/fig_6_zn_atomic.png, id=224, 1003.5894pt x 867.9627pt>
-File: ../results/fig_6_zn_atomic.png Graphic file (type png)
-<use ../results/fig_6_zn_atomic.png>
-Package pdftex.def Info: ../results/fig_6_zn_atomic.png  used on input line 285
-.
-(pdftex.def)             Requested size: 421.19714pt x 364.27698pt.
-<../results/fig_7_zn_saed.png, id=225, 817.8555pt x 721.9773pt>
-File: ../results/fig_7_zn_saed.png Graphic file (type png)
-<use ../results/fig_7_zn_saed.png>
-Package pdftex.def Info: ../results/fig_7_zn_saed.png  used on input line 292.
-(pdftex.def)             Requested size: 421.19714pt x 371.81694pt.
- [13 <../results/fig_6_zn_atomic.png>] [14 <../results/fig_7_zn_saed.png>] [15]
- [16] [17] [18]
-(saed_orthogonalization.aux)
+[12 <../revision/figures/fig2_raw_saed_al_family.png>] [13] [14] [15] [16]
+[17] (saed_orthogonalization.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-07-20>
  ***********
 Package rerunfilecheck Info: File `saed_orthogonalization.out' has not changed.
 
-(rerunfilecheck)             Checksum: 36345D3528D9665FC39A6CB85BA8474F;2904.
+(rerunfilecheck)             Checksum: D5AD4596C8690E809B71D96D36D723D7;4248.
  ) 
 Here is how much of TeX's memory you used:
- 15584 strings out of 469411
- 242863 string characters out of 5459244
- 939282 words of memory out of 5000000
- 44258 multiletter control sequences out of 15000+600000
- 708170 words of font info for 102 fonts, out of 8000000 for 9000
+ 15458 strings out of 469411
+ 240607 string characters out of 5459244
+ 877103 words of memory out of 5000000
+ 44152 multiletter control sequences out of 15000+600000
+ 716804 words of font info for 105 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,9n,79p,1350b,2193s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,9n,79p,1984b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx10.pfb
-><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi10.pfb>
-<D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi6.pfb><D
-:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi7.pfb><D:/
-miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi8.pfb><D:/mi
-niconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr10.pfb><D:/mini
-conda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr12.pfb><D:/minico
-nda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr6.pfb><D:/miniconda
-3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr7.pfb><D:/miniconda3/L
-ibrary/miktex/texmfs/install/fonts/type1/public/lm/lmr8.pfb><D:/miniconda3/Libr
-ary/miktex/texmfs/install/fonts/type1/public/lm/lmri10.pfb><D:/miniconda3/Libra
-ry/miktex/texmfs/install/fonts/type1/public/lm/lmri7.pfb><D:/miniconda3/Library
-/miktex/texmfs/install/fonts/type1/public/lm/lmri8.pfb><D:/miniconda3/Library/m
-iktex/texmfs/install/fonts/type1/public/lm/lmsy10.pfb><D:/miniconda3/Library/mi
-ktex/texmfs/install/fonts/type1/public/lm/lmsy7.pfb><D:/miniconda3/Library/mikt
-ex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/miniconda3/Library/miktex
-/texmfs/install/fonts/type1/public/lm/lmtk10.pfb><D:/miniconda3/Library/miktex/
-texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/t
-exmfs/install/fonts/type1/public/lm/lmtt8.pfb><D:/miniconda3/Library/miktex/tex
-mfs/install/fonts/type1/public/lm/lmtti10.pfb>
-Output written on saed_orthogonalization.pdf (18 pages, 12205133 bytes).
+><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmex10.pfb>
+<D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi10.pfb><
+D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi6.pfb><D:
+/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi7.pfb><D:/m
+iniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi8.pfb><D:/min
+iconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi9.pfb><D:/minic
+onda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr10.pfb><D:/minicon
+da3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr12.pfb><D:/miniconda
+3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr6.pfb><D:/miniconda3/L
+ibrary/miktex/texmfs/install/fonts/type1/public/lm/lmr7.pfb><D:/miniconda3/Libr
+ary/miktex/texmfs/install/fonts/type1/public/lm/lmr8.pfb><D:/miniconda3/Library
+/miktex/texmfs/install/fonts/type1/public/lm/lmr9.pfb><D:/miniconda3/Library/mi
+ktex/texmfs/install/fonts/type1/public/lm/lmri10.pfb><D:/miniconda3/Library/mik
+tex/texmfs/install/fonts/type1/public/lm/lmri7.pfb><D:/miniconda3/Library/mikte
+x/texmfs/install/fonts/type1/public/lm/lmri8.pfb><D:/miniconda3/Library/miktex/
+texmfs/install/fonts/type1/public/lm/lmsy10.pfb><D:/miniconda3/Library/miktex/t
+exmfs/install/fonts/type1/public/lm/lmsy6.pfb><D:/miniconda3/Library/miktex/tex
+mfs/install/fonts/type1/public/lm/lmsy7.pfb><D:/miniconda3/Library/miktex/texmf
+s/install/fonts/type1/public/lm/lmsy8.pfb><D:/miniconda3/Library/miktex/texmfs/
+install/fonts/type1/public/lm/lmsy9.pfb><D:/miniconda3/Library/miktex/texmfs/in
+stall/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/texmfs/ins
+tall/fonts/type1/public/lm/lmtt8.pfb>
+Output written on saed_orthogonalization.pdf (17 pages, 1037159 bytes).
 PDF statistics:
- 418 PDF objects out of 1000 (max. 8388607)
- 104 named destinations out of 1000 (max. 500000)
- 156 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 428 PDF objects out of 1000 (max. 8388607)
+ 83 named destinations out of 1000 (max. 500000)
+ 181 words of extra memory for PDF output out of 10000 (max. 10000000)
 

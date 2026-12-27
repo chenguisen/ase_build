@@ -1,0 +1,34 @@
+{
+  "abtem_version": "1.0.9",
+  "al_112_121_211_raeo": {
+    "112_vs_121": {
+      "pearson": 0.9999948582513813,
+      "relative_l2": 0.003417517485293571,
+      "max_abs_difference": 107937792.0,
+      "max_relative_difference": 0.0019216535321103258
+    },
+    "112_vs_211": {
+      "pearson": 0.9999981954368318,
+      "relative_l2": 0.002048263749069573,
+      "max_abs_difference": 40333312.0,
+      "max_relative_difference": 0.0007180677872909221
+    },
+    "121_vs_211": {
+      "pearson": 0.9999922557733373,
+      "relative_l2": 0.004397052201215465,
+      "max_abs_difference": 135396864.0,
+      "max_relative_difference": 0.0024129450289392448
+    }
+  },
+  "al_211_60_atoms": {
+    "pearson": 0.9948148961232128,
+    "relative_l2": 0.10174493926096807,
+    "max_abs_difference": 113700101419.58986,
+    "max_relative_difference": 0.050375620011737586,
+    "radial_profile_pearson": 0.9999997201176214
+  },
+  "grid": {
+    "n": 256,
+    "extent_mrad": 70.0
+  }
+}

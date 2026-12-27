@@ -1,18 +1,16 @@
 """Orthogonalization methods for slab in-plane unit cells.
 
-Two strategies are provided:
+The revised, certified method is :func:`orthogonalize_raeo` (implemented in
+``revision/raeo.py``).  It searches for an exact orthogonal integer pair and
+never applies an unguarded Gram-Schmidt projection or strain.
 
-1. **Gram-Schmidt** (``orthogonalize_gs``)
-   ::
+``orthogonalize_gs`` is kept only as a compatibility alias for older scripts;
+it now delegates to the certified method.  The legacy Gram-Schmidt fallback
+used in the first submission was unsafe when the projection coefficient was
+not an integer and must not be used for production simulations.
 
-       v2' = v2 - (v2·v1) / (v1·v1) · v1
-
-   Uniquely determined and orientation-independent — recommended.
-
-2. **abTEM** (``orthogonalize_original``)
-   Delegates to ``abtem.orthogonalize_cell``, which repeats the cell
-   until lattice vectors align with Cartesian axes, then applies strain
-   to correct any residual non-orthogonality.
+``orthogonalize_original`` delegates to ``abtem.orthogonalize_cell``, which may
+apply strain and is retained for comparison only.
 """
 
 import numpy as np
@@ -36,45 +34,39 @@ def _find_integer_n(cell):
     return None
 
 
-def orthogonalize_gs(atoms_in, use_patch=True):
-    """Orthogonalise in-plane cell -- GS with abTEM fallback.
+def orthogonalize_raeo(atoms_in, max_repetitions=5):
+    """Return a certified orthogonal cell, or raise if none is found.
 
-    1. Already orthogonal (off < 1e-6): return as-is.
-    2. Near-orthogonal (off < 0.5 A): pure Gram-Schmidt keep_cart.
-    3. ``abtem.orthogonalize_cell``: repeats cell + strain.
-       If *use_patch* is True and abTEM triggers the early-exit bug,
-       fall back to pure Gram-Schmidt.
-    4. Return raw copy.
+    This is a thin compatibility wrapper around
+    :func:`revision.raeo.orthogonalize_raeo`.
     """
-    cell = np.array(atoms_in.cell, dtype=float)
-    off = _cell_off_diag(atoms_in)
+    from revision.raeo import orthogonalize_raeo as _raeo
 
-    if off < 1e-6:
-        return atoms_in.copy()
-
-    # abTEM first; GS only as fallback for early-exit bug
-    try:
-        import abtem
-        result = abtem.orthogonalize_cell(atoms_in, max_repetitions=5)
-        if isinstance(result, tuple):
-            result = result[0]
-
-        # Detect early-exit: abTEM returned the exact same cell (no change)
-        if np.allclose(np.array(result.cell), cell):
-            raise RuntimeError("abTEM early-exit detected")
-
-        return result
-    except Exception:
-        v1, v2, v3 = cell[0], cell[1], cell[2]
-        v2_new = v2 - np.dot(v2, v1) / np.dot(v1, v1) * v1
-        gs = Atoms(
-            symbols=atoms_in.get_chemical_symbols(),
-            positions=atoms_in.get_positions().copy(),
-            cell=np.array([v1, v2_new, v3]),
-            pbc=atoms_in.pbc,
+    result = _raeo(atoms_in, max_repetitions=max_repetitions)
+    if result is None:
+        raise RuntimeError(
+            f"No exact orthogonal integer pair found within N={max_repetitions}; "
+            "refusing to strain or project the cell."
         )
-        gs.wrap()
-        return gs
+    return result.atoms
+
+
+def orthogonalize_gs(atoms_in, use_patch=True):
+    """Deprecated compatibility alias for :func:`orthogonalize_raeo`.
+
+    The old Gram-Schmidt fallback was removed because it changes the crystal
+    when the projection coefficient is not an integer.  The argument
+    ``use_patch`` is accepted for backward compatibility and ignored.
+    """
+    import warnings
+
+    warnings.warn(
+        "orthogonalize_gs is deprecated; use orthogonalize_raeo. "
+        "The legacy Gram-Schmidt fallback was unsafe.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return orthogonalize_raeo(atoms_in)
 
 
 def build_orthogonal_slab(bulk, hkl, layers=3):

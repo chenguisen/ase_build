@@ -4,6 +4,15 @@ __pycache__/
 
 # Local environment
 .env
+.envs/
+
+# Local review reproduction environments and previews
+reviews/_abtem109/
+reviews/_abtem110/
+reviews/_*.py
+reviews/_*.npy
+reviews/_*.png
+revision/preview/
 
 # OS/editor noise
 .DS_Store

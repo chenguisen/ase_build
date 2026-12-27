@@ -1,74 +1,37 @@
-# ASE Surface Orthogonalization Investigation
+# Certified orthogonal slabs for abTEM multislice simulations
 
-本仓库用于复现实验：比较原始正交化方法与 Gram-Schmidt 正交化在 SAED/CBED 模拟中的表现，并输出论文图表与量化数据。
+This repository accompanies the revised manuscript *Certified orthogonal slabs for abTEM multislice simulations: a rotation-aware integer-supercell method*.
 
-## 项目内容
+The original submission proposed a hybrid integer-search / Gram--Schmidt fallback. That fallback was removed in this revision because Gram--Schmidt preserves the lattice only when its projection coefficient is an integer. The revised method, rotation-aware exact orthogonalization (RAEO), searches for an exact orthogonal integer pair, builds the supercell, and rigidly rotates it onto the Cartesian axes. It never applies strain or an unguarded projection.
 
-- FCC Al 案例：验证等价晶带轴下的结果一致性
-- HCP Zn 案例：验证不同晶带轴下的真实差异是否被保留
-- 论文产物生成：图像、JSON、LaTeX 相关文件
+## Revised analysis
 
-## 目录结构
+- `revision/raeo.py` — RAEO implementation and certificate checks.
+- `revision/survey.py` — structural audit of 49 low-index slabs each for FCC Al and HCP Zn.
+- `revision/saed.py` and `revision/run_saed.py` — raw, unprocessed SAED data.
+- `revision/make_figures.py` — revised figures.
+- `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
+- `revision/structures/` — CIF files for bulk crystals and selected slabs.
+- `revision/original/` — submitted LaTeX files, kept for comparison.
+- `paper/ULTRAM-R1-manuscript.pdf` — revised manuscript.
+- `paper/ULTRAM-R1-supplementary.pdf` — revised supplementary material.
+- `revision_changes.html` — change-tracking record (location, reason, result).
 
-- run_all.py：一键运行核心调查流程（FCC + HCP）
-- investigate_fcc.py：FCC Al 调查
-- investigate_hcp.py：HCP Zn 调查
-- orthogonalize.py：正交化方法实现
-- simulate.py：SAED / CBED 模拟封装
-- paper/：论文图表与数据脚本
-- results/：运行输出与分析结果
+## Quick reproduction
 
-## 环境准备
-
-建议 Python 3.10+。
-
-安装依赖（示例）：
+Use an environment with the versions recorded in the supplementary material. The original analysis ran with Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install numpy matplotlib scipy ase abtem
+# Isolated abTEM 1.0.9 install used for the audit
+python -m pip install --target .envs/abtem109 abtem==1.0.9
+python revision/survey.py --abtem-site .envs/abtem109 --out revision/data/survey_abtem109.json
+python revision/run_saed.py --abtem-site .envs/abtem109
+python revision/make_figures.py --abtem-site .envs/abtem109
+python revision/summarize.py
 ```
 
-如果你在完整包结构 saed_agent/ase_build 下使用，可直接按下面命令运行。
+The abTEM 1.0.10, 1.0.11, and 1.1.0 surveys used isolated installs of the released wheels. The outputs are in `revision/data/survey_abtem110.json`, `survey_abtem111.json`, and `survey_abtem1100.json`.
 
-如果你只单独使用本目录，需要保证 Python 能找到上层 saed_agent 包（例如设置 PYTHONPATH 到仓库根目录）。
+## Compatibility note
 
-## 运行方式
-
-### 1) 一键运行核心流程
-
-```bash
-python run_all.py
-```
-
-### 2) 分别运行
-
-```bash
-python investigate_fcc.py
-python investigate_hcp.py
-```
-
-### 3) 生成论文图表与数据
-
-```bash
-python paper/generate_paper_artifacts.py
-python paper/gen_all_figures.py
-```
-
-## 输出说明
-
-主要输出目录：results/
-
-常见产物包括：
-
-- results/fcc/*.json、results/fcc/*.txt
-- results/*.png
-- results/abtem_nonorthogonal_analysis.html
-- paper/quantitative_data.json
-
-## 备注
-
-- 本项目使用 abtem 进行电子衍射模拟，建议在具备可用计算资源（CPU/GPU）的环境下运行。
-- 若出现导入路径错误，请优先检查当前工作目录与 PYTHONPATH。
+The top-level `orthogonalize.py` now provides `orthogonalize_raeo`. The old `orthogonalize_gs` name remains only as a deprecated compatibility alias and delegates to RAEO. `orthogonalize_original` is retained for comparison with abTEM and may apply strain.

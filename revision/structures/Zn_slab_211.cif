@@ -1,0 +1,31 @@
+data_image0
+_chemical_formula_structural       Zn6
+_chemical_formula_sum              "Zn6"
+_cell_length_a       7.050927243987133
+_cell_length_b       5.619166664194968
+_cell_length_c       2.5772170250230144
+_cell_angle_alpha    90.0
+_cell_angle_beta     90.0
+_cell_angle_gamma    116.6245813119833
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  Zn  Zn1       1.0  0.0  0.0  0.0  1.0000
+  Zn  Zn2       1.0  0.044689325360154894  0.5251301110084337  0.27777777777777773  1.0000
+  Zn  Zn3       1.0  0.6536271904321858  0.030156133210120298  0.3333333333333333  1.0000
+  Zn  Zn4       1.0  0.6983165157923408  0.5552862442185539  0.611111111111111  1.0000
+  Zn  Zn5       1.0  0.3072543808643716  0.060312266420240596  0.6666666666666666  1.0000
+  Zn  Zn6       1.0  0.3519437062245266  0.5854423774286742  0.9444444444444442  1.0000

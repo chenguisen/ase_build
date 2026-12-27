@@ -1,0 +1,31 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{parskip}
+\setlength{\parskip}{1em}
+\begin{document}
+
+\begin{center}
+\LARGE\textbf{Highlights}
+\end{center}
+
+\vspace{1em}
+
+\begin{itemize}
+    \item In abTEM v1.0.9 and earlier, an early-exit bug skips cell orthogonalization.
+
+    \item Affected axes (e.g., Al (112) and (121)) fail SAED with a RuntimeError.
+
+    \item Hybrid orthogonalize\_gs ensures a valid cell for all 10 tested zone axes.
+
+    \item Pure Gram--Schmidt breaks periodicity for non-integer v2x/v1x ratios.
+
+    \item The fix was merged upstream (PR \#291) and released in abTEM v1.0.10.
+\end{itemize}
+
+\end{document}

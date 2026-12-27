@@ -1,0 +1,75 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{url}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{parskip}
+\setlength{\parskip}{0.9em}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{flushright}
+\today
+\end{flushright}
+
+\begin{flushleft}
+Prof. Angus I. Kirkland\\
+Editor-in-Chief\\
+\textit{Ultramicroscopy}\\
+Elsevier
+\end{flushleft}
+
+\vspace{0.5em}
+
+Dear Professor Kirkland,
+
+\textbf{Re: Submission of ``Resolving orientation-dependent cell orthogonalization failures in abTEM multislice simulations via a hybrid integer-search and Gram--Schmidt approach''}\\
+by J. Yan, Y.T. He, and G.S. Chen
+
+We are pleased to submit our manuscript for consideration for publication in \textit{Ultramicroscopy}.
+
+\textbf{Summary of the work.} abTEM requires orthogonal unit cells for multislice simulations. Its default orthogonalization routine (\texttt{orthogonalize\_cell}) uses an integer-\(n\) search, but in versions up to v1.0.9 an early-exit bug causes complete simulation failure for slabs whose cell diagonal matches the potential box---for example, FCC Al (112) and (121). We identify the root cause (a conditional that compares diagonal elements instead of testing orthogonality) and show that pure Gram--Schmidt (GS) orthogonalization is a valid lattice transformation only when the in-plane ratio \(v_{2x}/v_{1x}\) is an integer---a criterion we validate across ten zone axes in two crystal systems (FCC Al and HCP Zn). Based on this analysis, we propose a hybrid strategy (\texttt{orthogonalize\_gs}) that applies the integer-\(n\) search by default and falls back to pure GS only when necessary, guaranteeing a valid orthogonal cell and a successful simulation for every zone axis; the resulting SAED patterns are indistinguishable from the working integer-\(n\) path (MSE \(<5\times10^{-4}\)). A detailed root-cause analysis and the corrected code are provided in the supplementary material.
+
+\textbf{Impact: adopted upstream.} The fix motivated by this analysis has been reviewed and merged by the abTEM maintainers (PR \#291) and is included in abTEM v1.0.10 and later releases; a subsequent upstream change further hardened the fallback and fixed a related nondeterministic atom-loss path (PR \#345). This provides independent evidence that the failure class identified here is of practical importance to the multislice simulation community.
+
+\textbf{Scope and previous submission.} This manuscript was previously submitted to another journal (JMIC-D-26-00205, \textit{Micron}), where it could not proceed to full peer review because the required number of reviewers could not be secured. Since then, we have updated the manuscript to reflect the upstream merge timeline, expanded the reference list, and clarified the correctness criterion for Gram--Schmidt-type fallbacks. Given \textit{Ultramicroscopy}'s longstanding focus on electron microscopy methodology, simulation, and software, we believe the journal is the natural home for this work.
+
+\textbf{Suggested reviewers.} We suggest the following independent experts. None of them are affiliated with the abTEM project; we have deliberately excluded the abTEM maintainers (T. Susi and J. Madsen) to avoid any real or perceived conflict of interest. To the best of our knowledge, none of the suggested reviewers has co-authored with any of us in recent years.
+\begin{itemize}
+    \item Prof. Colin Ophus, Stanford University / Lawrence Berkeley National Laboratory, USA; \url{cophus@stanford.edu} --- multislice simulation algorithms and 4D-STEM (PRISM, py4DSTEM).
+    \item Dr. Ivan Lobato, Semplor / NeuralSoftX; \url{contact@neuralsoftx.com} --- developer of MULTEM; multislice simulation software.
+    \item Dr. Christian Dwyer, DECTRIS Ltd. / RMIT University; \url{christian.dwyer@dectris.com} --- electron scattering theory and simulation.
+    \item Prof. Marc De Graef, Carnegie Mellon University, USA; \url{degraef@cmu.edu} --- electron diffraction theory and simulation (EMsoft).
+    \item Dr. Lukas Palatinus, Institute of Physics, Czech Academy of Sciences, Czech Republic; \url{palat@fzu.cz} --- electron diffraction and crystallography.
+    \item Prof. Xiaodong Zou, Stockholm University, Sweden; \url{xzou@mmk.su.se} --- electron crystallography and 3D electron diffraction.
+\end{itemize}
+
+\textbf{Additional statements.} We confirm that this manuscript is original, is not under consideration for publication elsewhere (other than the previously returned submission described above), and that all authors have approved its submission. The authors declare no competing interests. All code and data are openly available at \url{https://github.com/chenguisen/ase_build}. The manuscript is accompanied by a supplementary document and research highlights.
+
+Thank you for your consideration. We look forward to your response.
+
+\vspace{1em}
+Sincerely,
+
+\vspace{1em}
+G.S. Chen\\
+(on behalf of all authors: J. Yan, Y.T. He, and G.S. Chen)
+
+\vspace{0.5em}
+\textbf{Corresponding author:} G.S. Chen\\
+Affiliation: AI for Science Institute, Beijing 100080, China\\
+Email: chen1996@hnu.edu.cn
+
+\vspace{0.5em}
+\textbf{Co-corresponding author:} Y.T. He\\
+Affiliation: Hainan University, Haikou 570228, China
+
+\end{document}
