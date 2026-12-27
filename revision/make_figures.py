@@ -201,8 +201,14 @@ def build_saed_figures(out, data_dir):
 def build_survey_figure(summary, out):
     style()
     counts = summary["counts"]
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.9), gridspec_kw={"width_ratios": [1.25, 1.0]})
-    methods = [("1.0.9", "abTEM 1.0.9"), ("1.0.10", "abTEM 1.0.10"), ("1.0.11", "abTEM 1.0.11"), ("RAEO", "RAEO (N<=14)")]
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(10.4, 4.4), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    methods = [
+        ("1.0.9", "abTEM 1.0.9"),
+        ("1.0.10", "abTEM 1.0.10"),
+        ("1.0.11", "abTEM 1.0.11"),
+        ("1.1.0", "abTEM 1.1.0"),
+        ("RAEO", "RAEO (N<=14)"),
+    ]
     colors = {
         "exact": "#2f855a",
         "nonorthogonal": "#dd6b20",

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 17:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 20:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -715,21 +715,20 @@ nput line 181.
 [8]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 202.
-<../revision/figures/fig3_survey.png, id=204, 745.5855pt x 230.5413pt>
+<../revision/figures/fig3_survey.png, id=204, 745.5855pt x 262.8219pt>
 File: ../revision/figures/fig3_survey.png Graphic file (type png)
 <use ../revision/figures/fig3_survey.png>
 Package pdftex.def Info: ../revision/figures/fig3_survey.png  used on input lin
 e 224.
-(pdftex.def)             Requested size: 458.638pt x 141.81548pt.
- [9]
-<../revision/figures/fig1_atomic_models.png, id=217, 766.062pt x 520.344pt>
+(pdftex.def)             Requested size: 458.638pt x 161.67259pt.
+ [9] [10 <../revision/figures/fig3_survey.png>]
+<../revision/figures/fig1_atomic_models.png, id=227, 766.062pt x 520.344pt>
 File: ../revision/figures/fig1_atomic_models.png Graphic file (type png)
 <use ../revision/figures/fig1_atomic_models.png>
 Package pdftex.def Info: ../revision/figures/fig1_atomic_models.png  used on in
 put line 244.
 (pdftex.def)             Requested size: 444.59857pt x 301.99821pt.
- [10 <../revision/figures/fig3_survey.png>] [11 <../revision/figures/fig1_atomi
-c_models.png>]
+ [11 <../revision/figures/fig1_atomic_models.png>]
 <../revision/figures/fig4_zn101_models.png, id=239, 549.252pt x 310.761pt>
 File: ../revision/figures/fig4_zn101_models.png Graphic file (type png)
 <use ../revision/figures/fig4_zn101_models.png>
@@ -758,11 +757,11 @@ Package rerunfilecheck Info: File `saed_orthogonalization.out' has not changed.
 Here is how much of TeX's memory you used:
  15581 strings out of 469411
  242728 string characters out of 5459244
- 897432 words of memory out of 5000000
+ 897606 words of memory out of 5000000
  44259 multiletter control sequences out of 15000+600000
  716804 words of font info for 105 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,9n,79p,2123b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,9n,79p,2178b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx10.pfb
 ><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmex10.pfb>
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi10.pfb><
@@ -787,7 +786,7 @@ install/fonts/type1/public/lm/lmsy9.pfb><D:/miniconda3/Library/miktex/texmfs/in
 stall/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/texmfs/ins
 tall/fonts/type1/public/lm/lmtt8.pfb><D:/miniconda3/Library/miktex/texmfs/insta
 ll/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on saed_orthogonalization.pdf (22 pages, 1024446 bytes).
+Output written on saed_orthogonalization.pdf (22 pages, 1042993 bytes).
 PDF statistics:
  478 PDF objects out of 1000 (max. 8388607)
  95 named destinations out of 1000 (max. 500000)

@@ -10,12 +10,13 @@
 |---|---|---|
 | 修订主稿 PDF | `paper/ULTRAM-R1-manuscript.pdf` | 22 页 |
 | 修订主稿 LaTeX | `paper/saed_orthogonalization.tex` | 已更新 |
-| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 8 页，Table S1–S5、Fig. S1–S2 |
+| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 12 页，Table S1–S5、Fig. S1–S6（含 Appendix A 结构图版） |
 | 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C22、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
-| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、CIF、JSON、图 |
+| Response to Reviewers | `paper/ULTRAM-R1-response_to_reviewers.pdf` | 7 页，逐条回应 5 点；含审稿意见原文，仅本地/投稿系统，不进入公开仓库 |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C24、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
+| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、structural atlas、CIF、JSON、图 |
 
 ## B. 稿件声明核对
 
@@ -32,12 +33,14 @@
 | 基金致谢 | 已保留 | NSFC 12304007；海南 524RC471；湖南 2026JJ90060 |
 | CRediT | 已保留 | J. Yan / Y.T. He / G.S. Chen |
 | 生成式 AI 声明 | 已保留 | DeepSeek 用于代码、排版、语言等；作者负责 |
-| 预旋转对照 | 已补充 | §4.1 L355（p.17）+ 补充材料 §8（p.7–8）/Table S5（p.8）；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；5 版本 × 38 slab × N=5/14，另 1.0.11 全 98 slab × N=5/14 |
-| Zn 应变/原子丢失分类 | 已修正 | 1.0.9/1.0.10：21 全原子应变 + 1 atom-loss（Zn (1,−2,2)，25/30，密度 0.833）；1.0.11+：22 全原子应变（最差 0.897）；图 1/表 1/表 S2/S3/表 4 已同步 |
-| 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8；Table S4、Fig. S2 保持一致 |
+| 预旋转对照 | 已补充 | §4.1 L355（p.17）+ 补充材料 §8（p.7–8）/Table S5（p.8）；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；38 slab 以 1.0.11 默认失败为选择集；1.1.0 的 16 个 early-exit 已默认 exact，剩余 22 个应变胞可由 RAEO 角度在 N=14 恢复 |
+| Zn 应变/原子丢失分类 | 已修正 | 1.0.9/1.0.10：21 全原子应变 + 1 atom-loss（Zn (1,−2,2)，25/30，密度 0.833）；1.0.11–1.1.0：22 全原子应变（最差 0.897）；图 1/表 1/表 S2/S3/表 4 已同步 |
+| 1.1.0 行为纠正 | 已修正 | 1.0.11/1.0.12 拒绝 16 个 early-exit；1.1.0 修复该分支，默认返回 Al 49/49 exact、Zn 27/49 exact + 22 strained + 0 refused；survey/summary/Fig.1/Table 1/Table 4/摘要/Highlights/cover/Response 全部同步 |
+| 结构图版 | 已补充 | 补充材料 Appendix A、Figures S3–S6：abTEM 1.1.0 Al/Zn 与 RAEO Al/Zn 的 49+49+49+49 个胞；1.1.0 无 refusal（0/98），故无 refused 占位；每个 panel 标注 hkl、原子数、exact/strained |
+| 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8、Appendix A、Figures S3–S6；Table S4、Fig. S2 保持一致 |
 | SAED 重算 | 已完成 | 改用 abTEM 1.1.0 默认设置（exact propagator、commensurate grids/slicing）重跑；3 个 Al {112} 胞全图 L2 ≤0.0017%、掩去中心 5 px ≤0.0218%；60-vs-60 对照 21.34%、radial r=0.99999988；主稿 §2.7/§2.8/§3.3/§4.4/结论、补充材料 §6、摘要、cover letter、highlights 与中文摘要全部同步 |
-| Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：16/98 个 slab 被拒绝、22 个 Zn slab 仍以应变胞返回；SAED 条改为 1.1.0 的 ≤0.0017% / ≤0.0218%；5 条 ≤85 字符（54/71/76/66/77） |
-| 期刊格式合规 | 已核对 | 摘要 247 词（Ultramicroscopy 上限 250）；highlights 5 条（54/71/76/66/77 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
+| Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：修复 16 个 refusal，但仍保留 22 个 Zn 应变胞；SAED 条为 1.1.0 的 ≤0.0017% / ≤0.0218%；5 条 ≤85 字符（54/74/76/66/77） |
+| 期刊格式合规 | 已核对 | 摘要 247 词（Ultramicroscopy 上限 250）；highlights 5 条（54/74/76/66/77 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
 | 参考文献元数据 | 已核对 | ASE DOI `10.1088/1361-648X/aa680e`；Ophus 为 Adv. Struct. Chem. Imaging 3 (2017) 13, DOI `10.1186/s40679-017-0046-1`；Madsen 为 Open Research Europe 1 (2021) 24；PR #282 标为 open |
 
 ## C. 投稿系统需人工完成
@@ -45,7 +48,7 @@
 - [ ] 选择文章类型（Research Paper）
 - [ ] 说明此前 Micron 投稿情况（JMIC-D-26-00205）
 - [ ] 上传 cover letter、主稿、补充材料、highlights（PDF；同时准备可编辑 LaTeX：主稿、补充材料、cover letter、`highlights.tex`）
-- [ ] 如投稿系统要求，另行上传英文 point-by-point response（当前 cover letter 已逐条回应；本地 HTML 不作提交附件）
+- [ ] 上传 Response to Reviewers（`paper/ULTRAM-R1-response_to_reviewers.pdf`；本地 HTML 不作提交附件）
 - [ ] 确认所有作者同意投稿
 - [ ] 确认利益冲突政策
 - [ ] 确认公开仓库包含修订 commit（推送前已核对；最终 hash 见收尾记录）

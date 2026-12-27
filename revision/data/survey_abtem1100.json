@@ -618,8 +618,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -724,8 +750,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -830,8 +882,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -1068,8 +1146,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -1438,8 +1542,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -1676,8 +1806,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -1782,8 +1938,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -1888,8 +2070,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (5.728e+00 A, 6.325e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 12,
+          "volume": 199.2903750000001,
+          "density": 0.06021364554108544,
+          "raw_density": 0.06021364554108544,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 12.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3118,8 +3326,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (2.665e+00 A, 3.665e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442462,
+          "density": 0.06572990837318661,
+          "raw_density": 0.06572990837318661,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3356,8 +3590,34 @@
         "alpha_gs": -1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (2.665e+00 A, 3.665e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -3866,8 +4126,34 @@
         "alpha_gs": 0.9999999999999998,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (2.665e+00 A, 3.665e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4104,8 +4390,34 @@
         "alpha_gs": 0.9999999999999998,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (2.665e+00 A, 3.665e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 0.9999999999999998,
+          "integer_residual": 1.1102230246251565e-16,
+          "atom_count_expected": 5.999999999999998,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4482,8 +4794,34 @@
         "alpha_gs": -1.0000000000000002,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (4.616e+00 A, 6.348e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -4720,8 +5058,34 @@
         "alpha_gs": -1.0000000000000002,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (4.616e+00 A, 6.348e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 2.220446049250313e-16,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5234,8 +5598,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (4.616e+00 A, 6.348e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -5472,8 +5862,34 @@
         "alpha_gs": 1.0,
         "gs_valid": true,
         "abtem": {
-          "status": "error",
-          "error": "RuntimeError: Cell is not orthogonal and the off-diagonal components (4.616e+00 A, 6.348e-01 relative to the cell size) are too large to be numerical noise; refusing to silently drop them. This should not normally happen; please report this cell."
+          "n_atoms": 6,
+          "volume": 91.28264664442453,
+          "density": 0.06572990837318667,
+          "raw_density": 0.06572990837318667,
+          "density_ratio": 1.0,
+          "off_diagonal": 0.0,
+          "orthogonal": true,
+          "transform": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "transform_det": 1.0,
+          "integer_residual": 0.0,
+          "atom_count_expected": 6.0,
+          "status": "exact_integer_supercell"
         },
         "raeo": {
           "status": "exact_integer_supercell",
@@ -6103,5 +6519,5 @@
       }
     ]
   },
-  "elapsed_s": 6.639291763305664
+  "elapsed_s": 8.008023262023926
 }

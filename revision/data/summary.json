@@ -46,12 +46,10 @@
     },
     "1.1.0": {
       "Al": {
-        "exact": 41,
-        "error": 8
+        "exact": 49
       },
       "Zn": {
-        "exact": 19,
-        "error": 8,
+        "exact": 27,
         "strained": 22
       }
     }
