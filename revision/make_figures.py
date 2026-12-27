@@ -45,7 +45,17 @@ def density_ratio(atoms, raw):
     return float((len(atoms) / abs(np.linalg.det(atoms.cell))) / (len(raw) / abs(np.linalg.det(raw.cell))))
 
 
-def draw_cell(ax, atoms, title, color, highlight=False, label=None, marker=11):
+def draw_cell(
+    ax,
+    atoms,
+    title,
+    color,
+    highlight=False,
+    label=None,
+    marker=11,
+    outline_color=None,
+    facecolor=None,
+):
     cell = np.asarray(atoms.cell, dtype=float)
     pos = atoms.get_positions()
     corners = np.array(
@@ -58,8 +68,11 @@ def draw_cell(ax, atoms, title, color, highlight=False, label=None, marker=11):
         ]
     )
     if highlight:
-        ax.set_facecolor("#fff1f0")
-    ax.plot(corners[:, 0], corners[:, 1], color="#c53030" if highlight else "#2d3748", lw=1.0)
+        outline_color = "#c53030"
+        facecolor = "#fff1f0"
+    if facecolor:
+        ax.set_facecolor(facecolor)
+    ax.plot(corners[:, 0], corners[:, 1], color=outline_color or "#2d3748", lw=1.0)
     ax.scatter(pos[:, 0], pos[:, 1], s=marker, color=color, edgecolors="black", linewidths=0.25, zorder=3)
     ax.set_aspect("equal", adjustable="box")
     lo = np.minimum(corners.min(axis=0), pos[:, :2].min(axis=0))
@@ -96,6 +109,11 @@ def build_atomic_figure(abtem, raeo, al, out):
             ab_tag = "non-orthogonal"
         else:
             ab_tag = "inexact (strained)"
+        ab_nonorthogonal = off_diagonal(ab) > 1e-8
+        ab_outline = (
+            "#2f855a" if ab_exact else ("#c53030" if ab_nonorthogonal else "#805ad5")
+        )
+        ab_face = "#f3ebff" if (not ab_exact and not ab_nonorthogonal) else None
         draw_cell(
             axes[0, col],
             ab,
@@ -103,8 +121,9 @@ def build_atomic_figure(abtem, raeo, al, out):
             f"{len(ab)} atoms; {ab_tag}\n"
             f"rho/rho0 = {rho_ab:.3f}",
             "#2b6cb0",
-            highlight=not ab_exact,
             marker=10 if len(ab) > 30 else 16,
+            outline_color=ab_outline,
+            facecolor=ab_face,
         )
         draw_cell(
             axes[1, col],
@@ -114,6 +133,7 @@ def build_atomic_figure(abtem, raeo, al, out):
             f"rho/rho0 = {rho_raeo:.3f}",
             "#2b6cb0",
             marker=16,
+            outline_color="#2f855a",
         )
     fig.suptitle(
         f"FCC Al {{112}} family: abTEM {version} vs rotation-aware exact orthogonalization (RAEO)"
@@ -134,6 +154,7 @@ def build_zn_figure(abtem, raeo, zn, out):
     rho_ab = density_ratio(ab, raw)
     rho_raeo = density_ratio(r.atoms, raw)
     ab_tag = "orthogonal by strain" if abs(rho_ab - 1.0) > 1e-6 else "exact"
+    ab_strained = abs(rho_ab - 1.0) > 1e-6
     draw_cell(
         axes[0],
         ab,
@@ -141,6 +162,8 @@ def build_zn_figure(abtem, raeo, zn, out):
         f"density ratio = {rho_ab:.3f}",
         "#2c7a7b",
         marker=13,
+        outline_color="#805ad5" if ab_strained else "#2f855a",
+        facecolor="#f3ebff" if ab_strained else None,
     )
     draw_cell(
         axes[1],
@@ -149,6 +172,7 @@ def build_zn_figure(abtem, raeo, zn, out):
         f"density ratio = {rho_raeo:.3f}",
         "#2c7a7b",
         marker=20,
+        outline_color="#2f855a",
     )
     fig.suptitle("HCP Zn (101): a 30-atom orthogonal cell is strained; RAEO finds a 12-atom exact cell")
     fig.savefig(out / "fig4_zn101_models.png")
@@ -357,9 +381,9 @@ def build_zn211_supplement(abtem, raeo, zn, out):
 
     fig, ax = plt.subplots(figsize=(12.0, 3.4))
     offset = 0.0
-    for atoms, title, color in [
-        (ab, f"abTEM {version}: {len(ab)} atoms, strained", "#805ad5"),
-        (r.atoms, f"RAEO: {len(r.atoms)} atoms, exact", "#2c7a7b"),
+    for atoms, title, outline_color, facecolor in [
+        (ab, f"abTEM {version}: {len(ab)} atoms, strained", "#805ad5", "#f3ebff"),
+        (r.atoms, f"RAEO: {len(r.atoms)} atoms, exact", "#2f855a", None),
     ]:
         corners, pos = rotated_coords(atoms)
         xmin = corners[:, 0].min()
@@ -367,8 +391,10 @@ def build_zn211_supplement(abtem, raeo, zn, out):
         pos[:, 0] -= xmin
         corners[:, 0] += offset
         pos[:, 0] += offset
-        ax.plot(corners[:, 0], corners[:, 1], color="#2d3748", lw=1.0)
-        ax.scatter(pos[:, 0], pos[:, 1], s=10, color=color, edgecolors="black", linewidths=0.2, zorder=3)
+        if facecolor:
+            ax.fill(corners[:, 0], corners[:, 1], color=facecolor, zorder=0)
+        ax.plot(corners[:, 0], corners[:, 1], color=outline_color, lw=1.0)
+        ax.scatter(pos[:, 0], pos[:, 1], s=10, color="#2c7a7b", edgecolors="black", linewidths=0.2, zorder=3)
         width = corners[:, 0].max() - corners[:, 0].min()
         ax.text(
             offset,

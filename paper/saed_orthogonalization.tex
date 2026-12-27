@@ -230,6 +230,7 @@ The strained Zn cells are not merely a numerical curiosity. In 1.0.9 and 1.0.10,
 
 \subsection{Atomic models, cell sizes, and the fate of the ten-atom Al (121) result}
 \label{sec:atomic}
+In the structural figures, atom colour denotes the crystal (blue for Al, teal for Zn), green outlines denote exact cells, and purple outlines with light shading denote strained cells.
 Figure~\ref{fig:atomic} compares the FCC \{112\} family under the current abTEM 1.1.0 and RAEO. For (112) and (121), both methods return 12-atom orthogonal cells with the same dimensions; the non-orthogonal returns of abTEM 1.0.9 are repaired in 1.1.0. For (211), abTEM 1.1.0 returns an exact 60-atom five-repetition cell because the default axis-aligned search selects five repetitions, whereas RAEO returns a 12-atom exact cell. RAEO's integer matrices are
 \begin{equation}
 M_{112}=\begin{pmatrix}-1&0\\-1&-1\end{pmatrix},\quad
@@ -242,7 +243,7 @@ each with determinant one. For (211), $\mathbf{u}=-\mathbf{b}$ and $\mathbf{w}=\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../revision/figures/fig1_atomic_models.png}
-\caption{FCC Al \{112\} slabs from abTEM 1.1.0 (top) and RAEO (bottom). All six cells are exact integer supercells. abTEM 1.1.0 returns 12-atom cells for (112) and (121), the cases returned non-orthogonally by 1.0.9, and an exact 60-atom, five-repetition cell for (211). RAEO returns 12-atom cells for all three; the (211) cell is an exact rotated basis with $M$ from Eq.~\eqref{eq:matrices}. The 60-atom and 12-atom (211) cells are both exact supercells of the same crystal; their size difference is a choice of basis, not a strain. Each panel shows one supercell: the abTEM (211) panel contains five parent cells (60 atoms), while the other panels contain one parent cell (12 atoms). No atoms are added or removed beyond the indicated index.}
+\caption{FCC Al \{112\} slabs from abTEM 1.1.0 (top) and RAEO (bottom). All six cells are exact integer supercells (green outlines). abTEM 1.1.0 returns 12-atom cells for (112) and (121), the cases returned non-orthogonally by 1.0.9, and an exact 60-atom, five-repetition cell for (211). RAEO returns 12-atom cells for all three; the (211) cell is an exact rotated basis with $M$ from Eq.~\eqref{eq:matrices}. The 60-atom and 12-atom (211) cells are both exact supercells of the same crystal; their size difference is a choice of basis, not a strain. Each panel shows one supercell: the abTEM (211) panel contains five parent cells (60 atoms), while the other panels contain one parent cell (12 atoms). No atoms are added or removed beyond the indicated index.}
 \label{fig:atomic}
 \end{figure}
 
@@ -280,7 +281,7 @@ Figure~\ref{fig:zn} makes the Zn (101) case concrete under abTEM 1.1.0. abTEM re
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.88\textwidth]{../revision/figures/fig4_zn101_models.png}
-\caption{HCP Zn (101). Left: abTEM 1.1.0 returns a 30-atom orthogonal cell by strain; its density is 0.916 of the parent. Right: RAEO returns a 12-atom exact index-2 supercell with parent density. Both cells are shown in their own Cartesian frames; the RAEO cell is rotated relative to the input by 103.7$^\circ$.}
+\caption{HCP Zn (101). Left: abTEM 1.1.0 returns a 30-atom orthogonal cell by strain (purple outline and shading); its density is 0.916 of the parent. Right: RAEO returns a 12-atom exact index-2 supercell with parent density (green outline). Both cells are shown in their own Cartesian frames; the RAEO cell is rotated relative to the input by 103.7$^\circ$.}
 \label{fig:zn}
 \end{figure}
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 21:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 21:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -726,14 +726,14 @@ e 224.
 File: ../revision/figures/fig1_atomic_models.png Graphic file (type png)
 <use ../revision/figures/fig1_atomic_models.png>
 Package pdftex.def Info: ../revision/figures/fig1_atomic_models.png  used on in
-put line 244.
+put line 245.
 (pdftex.def)             Requested size: 444.59857pt x 301.99821pt.
  [11 <../revision/figures/fig1_atomic_models.png>]
 <../revision/figures/fig4_zn101_models.png, id=240, 549.252pt x 310.761pt>
 File: ../revision/figures/fig4_zn101_models.png Graphic file (type png)
 <use ../revision/figures/fig4_zn101_models.png>
 Package pdftex.def Info: ../revision/figures/fig4_zn101_models.png  used on inp
-ut line 282.
+ut line 283.
 (pdftex.def)             Requested size: 411.84229pt x 233.01328pt.
  [12]
 <../revision/figures/fig2_raw_saed_al_family.png, id=250, 720.5319pt x 520.8258
@@ -741,7 +741,7 @@ pt>
 File: ../revision/figures/fig2_raw_saed_al_family.png Graphic file (type png)
 <use ../revision/figures/fig2_raw_saed_al_family.png>
 Package pdftex.def Info: ../revision/figures/fig2_raw_saed_al_family.png  used 
-on input line 295.
+on input line 296.
 (pdftex.def)             Requested size: 458.638pt x 331.53131pt.
  [13 <../revision/figures/fig4_zn101_models.png>]
 [14 <../revision/figures/fig2_raw_saed_al_family.png>] [15] [16] [17] [18]
@@ -757,7 +757,7 @@ Package rerunfilecheck Info: File `saed_orthogonalization.out' has not changed.
 Here is how much of TeX's memory you used:
  15581 strings out of 469411
  242729 string characters out of 5459244
- 897845 words of memory out of 5000000
+ 897907 words of memory out of 5000000
  44259 multiletter control sequences out of 15000+600000
  716804 words of font info for 105 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -786,7 +786,7 @@ install/fonts/type1/public/lm/lmsy9.pfb><D:/miniconda3/Library/miktex/texmfs/in
 stall/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/texmfs/ins
 tall/fonts/type1/public/lm/lmtt8.pfb><D:/miniconda3/Library/miktex/texmfs/insta
 ll/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on saed_orthogonalization.pdf (22 pages, 1030730 bytes).
+Output written on saed_orthogonalization.pdf (22 pages, 1030897 bytes).
 PDF statistics:
  479 PDF objects out of 1000 (max. 8388607)
  95 named destinations out of 1000 (max. 500000)
