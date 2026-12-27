@@ -1,0 +1,3674 @@
+{
+  "abtem_version": "1.0.12",
+  "experiment": "rotate raw slab by RAEO angle, then call abtem.orthogonalize_cell",
+  "n_records": 76,
+  "summary": {
+    "5": {
+      "early_exit": {
+        "exact": 16
+      },
+      "strained": {
+        "exact": 18,
+        "strained": 4
+      }
+    },
+    "14": {
+      "early_exit": {
+        "exact": 16
+      },
+      "strained": {
+        "exact": 22
+      }
+    }
+  },
+  "records": [
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        7.014805770653955,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653954,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Al",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        5.727564927611035,
+        7.014244055507496e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        7.014805770653955,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        5.727564927611035,
+        7.014805770653956,
+        4.960216729135936
+      ],
+      "expected_lengths": [
+        5.727564927611035,
+        7.014805770653955,
+        4.960216729135936
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.665,
+        3.263683719727696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        6.766053798189902,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 1.0,
+      "lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428671
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.665,
+        3.263683719727696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        6.766053798189902,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 1.0,
+      "lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428671
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.665,
+        3.263683719727696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        6.766053798189902,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 1.0,
+      "lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428669
+      ],
+      "expected_lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428669
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        0,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.665,
+        3.263683719727696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        6.766053798189902,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 1.0,
+      "lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428669
+      ],
+      "expected_lengths": [
+        2.665,
+        6.766053798189902,
+        5.062389579428669
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 129.40170393259618,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.6159154021710584,
+        8.881784197001252e-16,
+        -0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        5.619166664194969,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 3.3306690738754696e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094226
+      ],
+      "expected_lengths": [
+        4.6159154021710584,
+        5.619166664194968,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 129.40170393259618,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.6159154021710584,
+        8.881784197001252e-16,
+        -0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        5.619166664194969,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 3.3306690738754696e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094226
+      ],
+      "expected_lengths": [
+        4.6159154021710584,
+        5.619166664194968,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 114.25067117890224,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        0.0,
+        -0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        10.24663169046297,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.3089983476275444e-15,
+      "transform_det": 2.000000000000002,
+      "lengths": [
+        4.615915402171063,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "max_length_error": 5.329070518200751e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 114.25067117890224,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        0.0,
+        -0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        10.24663169046297,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.3089983476275444e-15,
+      "transform_det": 2.000000000000002,
+      "lengths": [
+        4.615915402171063,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "max_length_error": 5.329070518200751e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 114.25067117890224,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        0.0,
+        -0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        10.24663169046297,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.3089983476275444e-15,
+      "transform_det": 2.000000000000002,
+      "lengths": [
+        4.615915402171063,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "max_length_error": 5.329070518200751e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 114.25067117890224,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        0.0,
+        -0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        10.24663169046297,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.3089983476275444e-15,
+      "transform_det": 2.000000000000002,
+      "lengths": [
+        4.615915402171063,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        10.24663169046297,
+        3.859928432561137
+      ],
+      "max_length_error": 5.329070518200751e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 129.40170393259618,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.6159154021710584,
+        8.881784197001252e-16,
+        -0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        5.619166664194969,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 3.3306690738754696e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094226
+      ],
+      "expected_lengths": [
+        4.6159154021710584,
+        5.619166664194968,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -2,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "angle_deg": 129.40170393259618,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.6159154021710584,
+        8.881784197001252e-16,
+        -0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        5.619166664194969,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 3.3306690738754696e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094226
+      ],
+      "expected_lengths": [
+        4.6159154021710584,
+        5.619166664194968,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.2636837197276956e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.3322676295501878e-15,
+        6.766053798189902,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.2636837197276956e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.3322676295501878e-15,
+        6.766053798189902,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.2636837197276956e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.3322676295501878e-15,
+        6.766053798189902,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.2636837197276956e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.3322676295501878e-15,
+        6.766053798189902,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 0.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 111.49839112491418,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        6.766053798189903,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189903,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 111.49839112491418,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        6.766053798189903,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189903,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "angle_deg": 103.71749579865151,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.3306690738754696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        10.917779581947972,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "angle_deg": 103.71749579865151,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.3306690738754696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        10.917779581947972,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "angle_deg": 103.71749579865151,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.3306690738754696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        10.917779581947972,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        -1
+      ],
+      "angle_deg": 103.71749579865151,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        3.3306690738754696e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        10.917779581947972,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        10.917779581947972,
+        6.274609225202723
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 111.49839112491418,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        6.766053798189903,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189903,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        0,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 111.49839112491418,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        0.0,
+        6.766053798189903,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        2.6649999999999996,
+        6.766053798189903,
+        5.062389579428671
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        6.766053798189902,
+        5.06238957942867
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        5.619166664194967,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        4.615915402171058,
+        5.6191666641949665,
+        3.519317664309422
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194967,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        5.619166664194967,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        4.615915402171058,
+        5.6191666641949665,
+        3.519317664309422
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194967,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        5.619166664194967,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        4.615915402171058,
+        5.6191666641949665,
+        3.519317664309422
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194967,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        5.619166664194967,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 0.9999999999999999,
+      "lengths": [
+        4.615915402171058,
+        5.6191666641949665,
+        3.519317664309422
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194967,
+        3.519317664309422
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "angle_deg": -133.834118162508,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 0.9999999999999989,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 7.000000000000001,
+      "lengths": [
+        7.050927243987134,
+        36.71940040360137,
+        2.4679959871564416
+      ],
+      "expected_lengths": [
+        7.050927243987134,
+        36.71940040360136,
+        2.4679959871564416
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "angle_deg": -133.834118162508,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 0.9999999999999989,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 7.000000000000001,
+      "lengths": [
+        7.050927243987134,
+        36.71940040360137,
+        2.4679959871564416
+      ],
+      "expected_lengths": [
+        7.050927243987134,
+        36.71940040360136,
+        2.4679959871564416
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "angle_deg": -116.6245813119833,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987134,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987135,
+        70.32650488258321,
+        2.577217025023015
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "angle_deg": -116.6245813119833,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987134,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987135,
+        70.32650488258321,
+        2.577217025023015
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "angle_deg": -116.6245813119833,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987134,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987135,
+        70.32650488258321,
+        2.577217025023015
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -2,
+        1,
+        -4,
+        -5
+      ],
+      "angle_deg": -116.6245813119833,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -5.329070518200751e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987134,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987135,
+        70.32650488258321,
+        2.577217025023015
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "angle_deg": -133.834118162508,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 0.9999999999999989,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 7.000000000000001,
+      "lengths": [
+        7.050927243987134,
+        36.71940040360137,
+        2.4679959871564416
+      ],
+      "expected_lengths": [
+        7.050927243987134,
+        36.71940040360136,
+        2.4679959871564416
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        1,
+        2,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -2,
+        -5
+      ],
+      "angle_deg": -133.834118162508,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987134,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        -1.7763568394002505e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 0.9999999999999989,
+      "off_diagonal": 0.0,
+      "integer_residual": 4.440892098500626e-16,
+      "transform_det": 7.000000000000001,
+      "lengths": [
+        7.050927243987134,
+        36.71940040360137,
+        2.4679959871564416
+      ],
+      "expected_lengths": [
+        7.050927243987134,
+        36.71940040360136,
+        2.4679959871564416
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 97.47206176070576,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.665000000000005,
+        1.7763568394002505e-15,
+        -0.0
+      ],
+      "w_after_rotation": [
+        2.6645352591003757e-15,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-15,
+      "transform_det": 2.0,
+      "lengths": [
+        2.665000000000005,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.665000000000005,
+        20.31924257938765,
+        3.3714249050362564
+      ],
+      "max_length_error": 3.552713678800501e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 97.47206176070576,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.665000000000005,
+        1.7763568394002505e-15,
+        -0.0
+      ],
+      "w_after_rotation": [
+        2.6645352591003757e-15,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-15,
+      "transform_det": 2.0,
+      "lengths": [
+        2.665000000000005,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.665000000000005,
+        20.31924257938765,
+        3.3714249050362564
+      ],
+      "max_length_error": 3.552713678800501e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 97.47206176070576,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.665000000000005,
+        1.7763568394002505e-15,
+        -0.0
+      ],
+      "w_after_rotation": [
+        2.6645352591003757e-15,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-15,
+      "transform_det": 2.0,
+      "lengths": [
+        2.665000000000005,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.665000000000005,
+        20.31924257938765,
+        3.3714249050362564
+      ],
+      "max_length_error": 3.552713678800501e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "angle_deg": 97.47206176070576,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.665000000000005,
+        1.7763568394002505e-15,
+        -0.0
+      ],
+      "w_after_rotation": [
+        2.6645352591003757e-15,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0000000000000007,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-15,
+      "transform_det": 2.0,
+      "lengths": [
+        2.665000000000005,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.665000000000005,
+        20.31924257938765,
+        3.3714249050362564
+      ],
+      "max_length_error": 3.552713678800501e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        5.619166664194968,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094217
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194968,
+        3.5193176643094217
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        -2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        5.619166664194968,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094217
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194968,
+        3.5193176643094217
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        5.619166664194968,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094217
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194968,
+        3.5193176643094217
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        -1,
+        2
+      ],
+      "group": "early_exit",
+      "default_status_111": "error",
+      "matrix": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 6,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.615915402171058,
+        5.652866022403753e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -8.881784197001252e-16,
+        5.619166664194968,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 6,
+      "expected_atoms": 6,
+      "density_ratio": 0.9999999999999991,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 1.0000000000000002,
+      "lengths": [
+        4.615915402171058,
+        5.619166664194969,
+        3.5193176643094217
+      ],
+      "expected_lengths": [
+        4.615915402171058,
+        5.619166664194968,
+        3.5193176643094217
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "angle_deg": 82.52793823929426,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.3714249050362564
+      ],
+      "max_length_error": 4.440892098500626e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "angle_deg": 82.52793823929426,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.3714249050362564
+      ],
+      "max_length_error": 4.440892098500626e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "angle_deg": 82.52793823929426,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        2.6649999999999996,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.3714249050362564
+      ],
+      "max_length_error": 4.440892098500626e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        0,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        0,
+        -1,
+        2,
+        1
+      ],
+      "angle_deg": 82.52793823929426,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        2.6649999999999996,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        4.440892098500626e-16,
+        20.319242579387648,
+        0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.1102230246251565e-16,
+      "transform_det": 1.9999999999999998,
+      "lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.371424905036257
+      ],
+      "expected_lengths": [
+        2.6649999999999996,
+        20.319242579387648,
+        3.3714249050362564
+      ],
+      "max_length_error": 4.440892098500626e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "strained",
+      "n_atoms": 24,
+      "expected_atoms": 42,
+      "density_ratio": 0.9899494936611665,
+      "off_diagonal": 0.0,
+      "integer_residual": 0.1428571428571428,
+      "transform_det": 4.040610178208842,
+      "lengths": [
+        7.122512096966109,
+        20.982514516343635,
+        2.467995987156442
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        36.71940040360137,
+        2.467995987156442
+      ],
+      "max_length_error": 15.736885887257735
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 6.999999999999999,
+      "lengths": [
+        7.050927243987133,
+        36.71940040360136,
+        2.467995987156442
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        36.71940040360137,
+        2.467995987156442
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "strained",
+      "n_atoms": 18,
+      "expected_atoms": 84,
+      "density_ratio": 0.9974586998307353,
+      "off_diagonal": 0.0,
+      "integer_residual": 0.07142857142857162,
+      "transform_det": 3.0076433244896137,
+      "lengths": [
+        7.0688914189466185,
+        15.069965331982118,
+        2.5772170250230153
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230153
+      ],
+      "max_length_error": 55.25653955060109
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230153
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230153
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "strained",
+      "n_atoms": 18,
+      "expected_atoms": 84,
+      "density_ratio": 0.9974586998307355,
+      "off_diagonal": 0.0,
+      "integer_residual": 0.07142857142857162,
+      "transform_det": 3.0076433244896137,
+      "lengths": [
+        7.0688914189466185,
+        15.069965331982118,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "max_length_error": 55.25653955060109
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -14
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 84,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        70.32650488258321,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 84,
+      "expected_atoms": 84,
+      "density_ratio": 0.9999999999999998,
+      "off_diagonal": 0.0,
+      "integer_residual": 1.7763568394002505e-15,
+      "transform_det": 13.999999999999991,
+      "lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        70.32650488258321,
+        2.5772170250230144
+      ],
+      "max_length_error": 0.0
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "strained",
+      "n_atoms": 24,
+      "expected_atoms": 42,
+      "density_ratio": 0.9899494936611672,
+      "off_diagonal": 0.0,
+      "integer_residual": 0.1428571428571428,
+      "transform_det": 4.040610178208842,
+      "lengths": [
+        7.122512096966109,
+        20.982514516343635,
+        2.467995987156441
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        36.71940040360137,
+        2.467995987156441
+      ],
+      "max_length_error": 15.736885887257735
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        1,
+        2
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        0,
+        -5,
+        -7
+      ],
+      "angle_deg": -180.0,
+      "raeo_n_atoms": 42,
+      "raeo_pair_bound": 14,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        7.050927243987133,
+        8.634895480369711e-16,
+        0.0
+      ],
+      "w_after_rotation": [
+        -7.105427357601002e-15,
+        36.71940040360137,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 42,
+      "expected_atoms": 42,
+      "density_ratio": 1.0000000000000009,
+      "off_diagonal": 0.0,
+      "integer_residual": 2.220446049250313e-16,
+      "transform_det": 6.999999999999999,
+      "lengths": [
+        7.050927243987133,
+        36.71940040360136,
+        2.467995987156441
+      ],
+      "expected_lengths": [
+        7.050927243987133,
+        36.71940040360137,
+        2.467995987156441
+      ],
+      "max_length_error": 7.105427357601002e-15
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "angle_deg": -103.01702803340511,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.61591540217106,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        3.1086244689504383e-15,
+        19.966651421808315,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 6.661338147750939e-16,
+      "transform_det": 2.0,
+      "lengths": [
+        4.61591540217106,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "expected_lengths": [
+        4.615915402171059,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        -1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "angle_deg": -103.01702803340511,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.61591540217106,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        3.1086244689504383e-15,
+        19.966651421808315,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 6.661338147750939e-16,
+      "transform_det": 2.0,
+      "lengths": [
+        4.61591540217106,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "expected_lengths": [
+        4.615915402171059,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "angle_deg": -103.01702803340511,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 5,
+      "u_after_rotation": [
+        4.61591540217106,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        3.1086244689504383e-15,
+        19.966651421808315,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 6.661338147750939e-16,
+      "transform_det": 2.0,
+      "lengths": [
+        4.61591540217106,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "expected_lengths": [
+        4.615915402171059,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "max_length_error": 8.881784197001252e-16
+    },
+    {
+      "crystal": "Zn",
+      "hkl": [
+        2,
+        2,
+        1
+      ],
+      "group": "strained",
+      "default_status_111": "strained_or_atom_loss",
+      "matrix": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "angle_deg": -103.01702803340511,
+      "raeo_n_atoms": 12,
+      "raeo_pair_bound": 5,
+      "max_repetitions": 14,
+      "u_after_rotation": [
+        4.61591540217106,
+        0.0,
+        0.0
+      ],
+      "w_after_rotation": [
+        3.1086244689504383e-15,
+        19.966651421808315,
+        -0.0
+      ],
+      "status": "exact",
+      "n_atoms": 12,
+      "expected_atoms": 12,
+      "density_ratio": 1.0,
+      "off_diagonal": 0.0,
+      "integer_residual": 6.661338147750939e-16,
+      "transform_det": 2.0,
+      "lengths": [
+        4.61591540217106,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "expected_lengths": [
+        4.615915402171059,
+        19.966651421808315,
+        1.9808662035738578
+      ],
+      "max_length_error": 8.881784197001252e-16
+    }
+  ]
+}

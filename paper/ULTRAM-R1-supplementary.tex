@@ -238,6 +238,33 @@ Three observations follow. First, the v1.0.11 guarded cleanup is useful for sub-
 
 The v1.0.12 test gives the same pattern as v1.0.11: 12 atoms at every level and density ratio 0.9997 at $10^{-2}$. The v1.1.0 structural survey also matches v1.0.11 (Table~\ref{tab:S-counts}).
 
+\section{Pre-rotation control: does the tutorial rotation suffice?}
+\label{sec:S-prerot}
+The main text notes that the abTEM tutorial describes rotating a crystal before calling \texttt{orthogonalize\_cell}. To quantify that route, we selected the 38 slabs that the default call refuses or strains in abTEM 1.0.11: 16 early-exit slabs (8 Al and 8 Zn) and 22 strained Zn slabs. For each slab, the RAEO exact pair $(\mathbf{u},\mathbf{w})$ from $N=5$ (or $N=14$ for the four Zn (2,1,$\pm$1) and (2,1,$\pm$2) slabs) defines the rigid rotation angle $\theta=-\operatorname{atan2}(u_y,u_x)$ about $z$. We rotated the raw \texttt{ase.build.surface} slab by $\theta$ with \texttt{rotate\_cell=True}, then called \texttt{abtem.orthogonalize\_cell} on the rotated slab with $N=5$ and $N=14$. We classified a returned cell as exact when it was orthogonal, its transformation relative to the rotated parent was integer within $10^{-6}$, its atom count matched $DN_{\mathrm{in}}$, and its density ratio was 1 within $10^{-6}$. The script is \texttt{revision/prerotation\_test.py}; the per-slab records are in \texttt{revision/data/prerotation\_abtem109.json} through \texttt{prerotation\_abtem1100.json}, with a compact summary in \texttt{prerotation\_summary.json}. Table~\ref{tab:S-prerot} reports the counts.
+
+At $N=14$, abTEM 1.0.11, 1.0.12 and 1.1.0 return exact cells for all 38 slabs. At their default $N=5$, all 16 refused slabs are exact, as are 18 of the 22 strained slabs; the remaining four are Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2), which require $N=14$ (84 and 42 atoms, respectively). Versions 1.0.9 and 1.0.10 give 36/38 exact at $N=14$: in Zn (1,$-$2,2) and Zn (2,$-$1,2) they return five atoms instead of six, with density ratio 0.833, although the cell is orthogonal and the integer transformation is correct. This is the boundary atom loss fixed in v1.0.11 (PR \#345), not a rotation or bound issue. At $N=5$, both old versions give 32/38 exact: the four Zn slabs that require $N=14$ are strained, and the two five-atom outputs remain.
+
+These results make two points. First, the default counts in Table 1 of the main text are relative to the axis-aligned frame and the default $N=5$: once the correct rotation is supplied, current abTEM releases find the same exact cells that RAEO finds. Second, abTEM does not search for that rotation, and the old releases can lose atoms; RAEO automates the search, and its atom-count and density checks reject the five-atom outputs. The pre-rotation control therefore supports the interpretation of the contribution as a correctness audit and a certificate-returning procedure, not as the invention of orthogonal-supercell construction or of rotation-aware search.
+
+\begin{table}[H]
+\centering
+\caption{Pre-rotation control on the 38 slabs that the default abTEM 1.0.11 call refuses (16 early-exit: 8 Al, 8 Zn) or strains (22 Zn). ``Aligned'' means rotated by the RAEO angle so that the exact orthogonal pair lies on the $x$ and $y$ axes, then passed to abTEM's \texttt{orthogonalize\_cell}. Exact: orthogonal, integer transformation, correct atom count and density. For 1.0.9 and 1.0.10 the 16 early-exit slabs are non-orthogonal and exact (via the GS fallback), respectively, instead of refused.}
+\label{tab:S-prerot}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Version & Default (early-exit / strained) & Aligned $N=5$ exact & Aligned $N=14$ exact \\
+\midrule
+1.0.9 & 16 non-orth. / 22 strained & 32/38 & 36/38 \\
+1.0.10 & 16 exact / 22 strained & 32/38 & 36/38 \\
+1.0.11 / 1.0.12 / 1.1.0 & 16 refused / 22 strained & 34/38 & 38/38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 1.0.9 and 1.0.10 at $N=14$ the two non-exact cases are Zn (1,$-$2,2) and Zn (2,$-$1,2), each with five atoms instead of six. At $N=5$ the four additional non-exact cases in those versions, and the four non-exact cases in 1.0.11--1.1.0, are Zn (2,1,$\pm$1) and Zn (2,1,$\pm$2), which are strained until $N=14$. No call in this control raised an exception.
+
 \begin{thebibliography}{9}
 \bibitem{pr291}
 G.S. Chen, Add Gram--Schmidt fallback to orthogonalize\_cell, abTEM pull request \#291, 2026. \url{https://github.com/abTEM/abTEM/pull/291} (accessed 27 December 2026).

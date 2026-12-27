@@ -8,14 +8,14 @@
 
 | 文件 | 路径 | 状态 |
 |---|---|---|
-| 修订主稿 PDF | `paper/ULTRAM-R1-manuscript.pdf` | 21 页 |
+| 修订主稿 PDF | `paper/ULTRAM-R1-manuscript.pdf` | 22 页 |
 | 修订主稿 LaTeX | `paper/saed_orthogonalization.tex` | 已更新 |
-| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 6 页，Table S1–S4、Fig. S1–S2 |
+| 修订补充材料 PDF | `paper/ULTRAM-R1-supplementary.pdf` | 7 页，Table S1–S5、Fig. S1–S2 |
 | 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C16、第二轮复核、前后对照、验证清单；本地维护，不进入公开仓库（含审稿意见原文） |
-| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、CIF、JSON、图 |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C17、第二轮复核、预旋转对照、前后对照、验证清单；本地维护，不进入公开仓库（含审稿意见原文） |
+| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、CIF、JSON、图 |
 
 ## B. 稿件声明核对
 
@@ -29,7 +29,8 @@
 | 基金致谢 | 已保留 | NSFC 12304007；海南 524RC471；湖南 2026JJ90060 |
 | CRediT | 已保留 | J. Yan / Y.T. He / G.S. Chen |
 | 生成式 AI 声明 | 已保留 | Deepseek 用于代码、排版、语言等；作者负责 |
-| 补充材料引用 | 已更新 | 正文引用 Table S4、Fig. S2，补充材料编号一致 |
+| 预旋转对照 | 已补充 | §4.1 L352（p.17）+ 补充材料 §8（p.6–7）/Table S5；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；5 版本 × 38 slab × N=5/14 |
+| 补充材料引用 | 已更新 | 正文引用 Table S5/Section S8；原 Table S4、Fig. S2 保持一致 |
 
 ## C. 投稿系统需人工完成
 

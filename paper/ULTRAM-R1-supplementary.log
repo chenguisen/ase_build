@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 13:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 15:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -575,7 +575,7 @@ onda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ec.enc}{D:/miniconda3
 ary/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.enc}{D:/miniconda3/Libra
 ry/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathsy.enc}{D:/miniconda3/Librar
 y/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathex.enc}] [2]
-<../revision/figures/figS1_zn211_models.png, id=70, 870.8535pt x 155.1396pt>
+<../revision/figures/figS1_zn211_models.png, id=74, 870.8535pt x 155.1396pt>
 File: ../revision/figures/figS1_zn211_models.png Graphic file (type png)
 <use ../revision/figures/figS1_zn211_models.png>
 Package pdftex.def Info: ../revision/figures/figS1_zn211_models.png  used on in
@@ -598,14 +598,21 @@ Overfull \hbox (16.20773pt too wide) in paragraph at lines 198--199
 0.95 , $\T1/lmtt/m/n/10.95 revision / data /
  []
 
-<../revision/figures/figS2_noise_robustness.png, id=97, 701.9826pt x 253.9086pt
->
+<../revision/figures/figS2_noise_robustness.png, id=101, 701.9826pt x 253.9086p
+t>
 File: ../revision/figures/figS2_noise_robustness.png Graphic file (type png)
 <use ../revision/figures/figS2_noise_robustness.png>
 Package pdftex.def Info: ../revision/figures/figS2_noise_robustness.png  used o
 n input line 232.
 (pdftex.def)             Requested size: 457.29053pt x 165.40282pt.
-[5] [6 <../revision/figures/figS2_noise_robustness.png>]
+[5]
+Overfull \hbox (48.164pt too wide) in paragraph at lines 243--244
+\T1/lmr/m/n/10.95 The main text notes that the abTEM tu-to-rial de-scribes ro-t
+at-ing a crys-tal be-fore call-ing \T1/lmtt/m/n/10.95 orthogonalize_cell\T1/lmr
+/m/n/10.95 .
+ []
+
+[6 <../revision/figures/figS2_noise_robustness.png>] [7]
 (ULTRAM-R1-supplementary.aux)
  ***********
 LaTeX2e <2026-06-01>
@@ -613,13 +620,13 @@ L3 programming layer <2026-07-20>
  ***********
 Package rerunfilecheck Info: File `ULTRAM-R1-supplementary.out' has not changed
 .
-(rerunfilecheck)             Checksum: 658CA4B33931614AD9E114F5DC2B7D57;1590.
+(rerunfilecheck)             Checksum: 85350F62E7D696D168D9B6D7562A49A2;1936.
  ) 
 Here is how much of TeX's memory you used:
- 14488 strings out of 469411
- 224779 string characters out of 5459244
- 940977 words of memory out of 5000000
- 43257 multiletter control sequences out of 15000+600000
+ 14494 strings out of 469411
+ 224848 string characters out of 5459244
+ 941573 words of memory out of 5000000
+ 43260 multiletter control sequences out of 15000+600000
  695348 words of font info for 89 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  74i,9n,79p,1436b,1316s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -639,9 +646,9 @@ ary/miktex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/miniconda3/Librar
 y/miktex/texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library
 /miktex/texmfs/install/fonts/type1/public/lm/lmtt9.pfb><D:/miniconda3/Library/m
 iktex/texmfs/install/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ULTRAM-R1-supplementary.pdf (6 pages, 574023 bytes).
+Output written on ULTRAM-R1-supplementary.pdf (7 pages, 580380 bytes).
 PDF statistics:
- 211 PDF objects out of 1000 (max. 8388607)
- 46 named destinations out of 1000 (max. 500000)
- 67 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 224 PDF objects out of 1000 (max. 8388607)
+ 49 named destinations out of 1000 (max. 500000)
+ 75 words of extra memory for PDF output out of 10000 (max. 10000000)
 

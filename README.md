@@ -4,7 +4,7 @@ This repository accompanies the revised manuscript *Certified orthogonal slabs f
 
 The original submission proposed a hybrid integer-search / Gram--Schmidt fallback. That fallback was removed in this revision because Gram--Schmidt preserves the lattice only when its projection coefficient is an integer. The revised method, rotation-aware exact orthogonalization (RAEO), searches for an exact orthogonal integer pair, builds the supercell, and rigidly rotates it onto the Cartesian axes. It never applies strain or an unguarded projection.
 
-The construction is library-independent: it uses only integer lattice algebra and a rigid rotation. abTEM is used as the programming and SAED validation platform, not as a premise of the method. This is not a claim of priority for rotation-aware orthogonalization: the abTEM tutorial and Dr. Probe's structure-modification dialog (`Auto Orient & Size`) already provide related capabilities; see Section 4.1 of the manuscript for the prior art and for what RAEO adds.
+The construction is library-independent: it uses only integer lattice algebra and a rigid rotation. abTEM is used as the programming and SAED validation platform, not as a premise of the method. This is not a claim of priority for rotation-aware orthogonalization: the abTEM tutorial and Dr. Probe's structure-modification dialog (`Auto Orient & Size`) already provide related capabilities; see Section 4.1 of the manuscript and Supplementary Section S8 for the prior art, the pre-rotation control, and what RAEO adds.
 
 ## Revised analysis
 
@@ -12,8 +12,10 @@ The construction is library-independent: it uses only integer lattice algebra an
 - `revision/survey.py` — structural audit of 49 low-index slabs each for FCC Al and HCP Zn.
 - `revision/saed.py` and `revision/run_saed.py` — raw, unprocessed SAED data.
 - `revision/noise_test.py` — near-orthogonal numerical-noise boundary test for abTEM and RAEO.
+- `revision/prerotation_test.py` — pre-rotation control: rotate by the RAEO angle, then call abTEM `orthogonalize_cell` on the 38 refused/strained slabs at N=5 and N=14.
 - `revision/make_figures.py` — revised figures.
 - `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
+- `revision/data/prerotation_*.json` — pre-rotation control records and summary for abTEM 1.0.9, 1.0.10, 1.0.11, 1.0.12, and 1.1.0.
 - `revision/structures/` — CIF files for bulk crystals and selected slabs.
 - `revision/original/` — submitted LaTeX files, kept for comparison.
 - `paper/ULTRAM-R1-manuscript.pdf` — revised manuscript.
@@ -32,6 +34,7 @@ python revision/run_saed.py --abtem-site .envs/abtem109
 python revision/make_figures.py --abtem-site .envs/abtem109
 python revision/summarize.py
 python revision/noise_test.py --abtem-site .envs/abtem111 --out revision/data/noise_abtem111.json
+python revision/prerotation_test.py --abtem-site .envs/abtem109 --out revision/data/prerotation_abtem109.json
 ```
 
 The abTEM 1.0.10, 1.0.11, 1.0.12, and 1.1.0 surveys used isolated installs of the released wheels. The outputs are in `revision/data/survey_abtem110.json`, `survey_abtem111.json`, `survey_abtem112.json`, and `survey_abtem1100.json`.

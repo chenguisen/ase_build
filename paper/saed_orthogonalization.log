@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 14:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 15:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -760,7 +760,7 @@ on input line 294.
 (pdftex.def)             Requested size: 458.638pt x 331.53131pt.
 
 [14 <../revision/figures/fig2_raw_saed_al_family.png>] [15] [16] [17] [18]
-[19] [20] [21] (saed_orthogonalization.aux)
+[19] [20] [21] [22] (saed_orthogonalization.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-07-20>
@@ -770,8 +770,8 @@ Package rerunfilecheck Info: File `saed_orthogonalization.out' has not changed.
 (rerunfilecheck)             Checksum: 7B5846B6D542B69AB0E2C830FEB05E71;4852.
  ) 
 Here is how much of TeX's memory you used:
- 15580 strings out of 469411
- 242721 string characters out of 5459244
+ 15581 strings out of 469411
+ 242728 string characters out of 5459244
  893550 words of memory out of 5000000
  44259 multiletter control sequences out of 15000+600000
  716804 words of font info for 105 fonts, out of 8000000 for 9000
@@ -801,9 +801,9 @@ install/fonts/type1/public/lm/lmsy9.pfb><D:/miniconda3/Library/miktex/texmfs/in
 stall/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library/miktex/texmfs/ins
 tall/fonts/type1/public/lm/lmtt8.pfb><D:/miniconda3/Library/miktex/texmfs/insta
 ll/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on saed_orthogonalization.pdf (21 pages, 1063551 bytes).
+Output written on saed_orthogonalization.pdf (22 pages, 1064916 bytes).
 PDF statistics:
- 478 PDF objects out of 1000 (max. 8388607)
- 94 named destinations out of 1000 (max. 500000)
+ 482 PDF objects out of 1000 (max. 8388607)
+ 95 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
 
