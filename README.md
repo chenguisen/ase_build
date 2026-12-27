@@ -1,8 +1,10 @@
-# Certified orthogonal slabs for abTEM multislice simulations
+# Certified orthogonal slabs for multislice simulations
 
-This repository accompanies the revised manuscript *Certified orthogonal slabs for abTEM multislice simulations: a rotation-aware integer-supercell method*.
+This repository accompanies the revised manuscript *Certified orthogonal slabs for multislice simulations: a rotation-aware integer-supercell method*.
 
 The original submission proposed a hybrid integer-search / Gram--Schmidt fallback. That fallback was removed in this revision because Gram--Schmidt preserves the lattice only when its projection coefficient is an integer. The revised method, rotation-aware exact orthogonalization (RAEO), searches for an exact orthogonal integer pair, builds the supercell, and rigidly rotates it onto the Cartesian axes. It never applies strain or an unguarded projection.
+
+The construction is library-independent: it uses only integer lattice algebra and a rigid rotation. abTEM is used as the programming and SAED validation platform, not as a premise of the method.
 
 ## Revised analysis
 

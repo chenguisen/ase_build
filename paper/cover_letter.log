@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 13:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 13:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -203,25 +203,26 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 41.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 41.
+ [1
+
+{D:/miniconda3/Library/miktex/texmfs/data/fonts/map/pdftex/pdftex.map}{D:/minic
+onda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ec.enc}{D:/miniconda3
+/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.enc}{D:/miniconda3/
+Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
 3.
 
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [1
-
-{D:/miniconda3/Library/miktex/texmfs/data/fonts/map/pdftex/pdftex.map}{D:/minic
-onda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ec.enc}{D:/miniconda3
-/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.enc}{D:/miniconda3/
-Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}{D:/miniconda3/Libra
-ry/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathsy.enc}]
+)
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 4
 9.
 
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [2{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ts1.enc}
-] [3]
+) [2{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathsy.e
+nc}{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ts1.enc}]
+ [3]
 (cover_letter.aux)
  ***********
 LaTeX2e <2026-06-01>
@@ -235,7 +236,7 @@ Here is how much of TeX's memory you used:
  31310 multiletter control sequences out of 15000+600000
  650760 words of font info for 57 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,5n,65p,1923b,248s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,6n,65p,2033b,248s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx12.pfb
 ><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi12.pfb>
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr12.pfb><D
@@ -243,7 +244,7 @@ Here is how much of TeX's memory you used:
 iniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmri12.pfb><D:/mi
 niconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/mini
 conda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmtt12.pfb>
-Output written on cover_letter.pdf (3 pages, 147653 bytes).
+Output written on cover_letter.pdf (3 pages, 147940 bytes).
 PDF statistics:
  58 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

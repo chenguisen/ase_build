@@ -27,7 +27,7 @@
 }
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\title{Supplementary Material for\\Certified orthogonal slabs for abTEM multislice simulations: a rotation-aware integer-supercell method}
+\title{Supplementary Material for\\Certified orthogonal slabs for multislice simulations: a rotation-aware integer-supercell method}
 \author{J. Yan, Y.T. He, G.S. Chen}
 \date{}
 
@@ -118,6 +118,9 @@ Before the search, RAEO applies the numerical-noise guard described in the main 
 \item cell lengths equal $\|\mathbf{u}\|$ and $\|\mathbf{w}\|$ within $10^{-5}$~\AA.
 \end{enumerate}
 The integer matrix $M$ and rotation angle are returned as the certificate. The full search and construction are in \texttt{revision/raeo.py}; the structural audit is in \texttt{revision/survey.py}. The code never calls a GS projection and never applies an affine strain.
+
+\subsection*{Library independence}
+The construction is independent of abTEM. Let $L=\mathbb{Z}\mathbf{a}\oplus\mathbb{Z}\mathbf{b}\oplus\mathbb{Z}\mathbf{c}$ with $\mathbf{a},\mathbf{b}$ in the $xy$ plane and $\mathbf{c}=c_z\mathbf{e}_z$. For $\mathbf{u}=p\mathbf{a}+q\mathbf{b}$ and $\mathbf{w}=r\mathbf{a}+s\mathbf{b}$ with $p,q,r,s\in\mathbb{Z}$, $D=ps-qr>0$ and $\mathbf{u}\cdot\mathbf{w}=0$, the lattice $L'=\mathbb{Z}\mathbf{u}\oplus\mathbb{Z}\mathbf{w}\oplus\mathbb{Z}\mathbf{c}$ is a sublattice of $L$. In the in-plane basis the substitution matrix is $M=\begin{pmatrix}p&q\\ r&s\end{pmatrix}$ with $\det M=D$, so $[L:L']=D$. The rotation $R\in SO(2)$ that maps the orthogonal pair $(\mathbf{u},\mathbf{w})$ to $(|\mathbf{u}|\mathbf{e}_x,|\mathbf{w}|\mathbf{e}_y)$ is an isometry and therefore preserves all lengths and angles. The new cell contains $D$ parent cells, $D N_{\rm in}$ atoms, and $D$ times the parent volume, so its density is unchanged. These steps use only integer linear algebra and a rigid rotation. The implementation uses ASE \texttt{Atoms} as a container and NumPy arrays for the search; it does not call any abTEM orthogonalization routine. abTEM is used here only as the implementation and SAED validation platform. The same certified cell can be passed to any multislice code that accepts an orthogonal periodic cell; we have not benchmarked other codes here.
 
 \section{Additional structural results}
 \label{sec:S-results}
