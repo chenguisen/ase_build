@@ -125,6 +125,7 @@ def main():
                         "b_length": r.b_length,
                         "matrix": r.matrix,
                         "orthogonality_error": r.orthogonality_error,
+                        "noise_cleaned": r.noise_cleaned,
                     }
             except Exception as exc:  # noqa: BLE001
                 rec["error"] = f"{type(exc).__name__}: {exc}"

@@ -65,7 +65,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -130,7 +131,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -195,7 +197,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -260,7 +263,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -325,7 +329,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -390,7 +395,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -455,7 +461,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -520,7 +527,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -585,7 +593,8 @@
             2,
             1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -624,7 +633,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 7.014244055507496e-16
+          "orthogonality_error": 7.014244055507496e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -689,7 +699,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -728,7 +739,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 7.014244055507496e-16
+          "orthogonality_error": 7.014244055507496e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -793,7 +805,8 @@
             2,
             1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -832,7 +845,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7472443630673e-15
+          "orthogonality_error": 1.7472443630673e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -897,7 +911,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7763568394002505e-15
+          "orthogonality_error": 1.7763568394002505e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -962,7 +977,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1027,7 +1043,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7763568394002505e-15
+          "orthogonality_error": 1.7763568394002505e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1066,7 +1083,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7472443630673e-15
+          "orthogonality_error": 1.7472443630673e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1131,7 +1149,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1196,7 +1215,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1261,7 +1281,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1326,7 +1347,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1391,7 +1413,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1430,7 +1453,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 7.014244055507496e-16
+          "orthogonality_error": 7.014244055507496e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -1495,7 +1519,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 2.1030811277828205e-15
+          "orthogonality_error": 2.1030811277828205e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1560,7 +1585,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1625,7 +1651,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 2.1030811277828205e-15
+          "orthogonality_error": 2.1030811277828205e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1664,7 +1691,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 7.014244055507496e-16
+          "orthogonality_error": 7.014244055507496e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -1729,7 +1757,8 @@
             2,
             -1
           ],
-          "orthogonality_error": 2.6645352591003757e-15
+          "orthogonality_error": 2.6645352591003757e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1768,7 +1797,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7472443630673e-15
+          "orthogonality_error": 1.7472443630673e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1833,7 +1863,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -1872,7 +1903,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.7472443630673e-15
+          "orthogonality_error": 1.7472443630673e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -1937,7 +1969,8 @@
             2,
             -1
           ],
-          "orthogonality_error": 2.6645352591003757e-15
+          "orthogonality_error": 2.6645352591003757e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -2002,7 +2035,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2067,7 +2101,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2132,7 +2167,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2197,7 +2233,8 @@
             1,
             1
           ],
-          "orthogonality_error": 1.3322676295501878e-15
+          "orthogonality_error": 1.3322676295501878e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -2262,7 +2299,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -2327,7 +2365,8 @@
             1,
             1
           ],
-          "orthogonality_error": 1.3322676295501878e-15
+          "orthogonality_error": 1.3322676295501878e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -2392,7 +2431,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2457,7 +2497,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -2522,7 +2563,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -2587,7 +2629,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2652,7 +2695,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2717,7 +2761,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -2782,7 +2827,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2847,7 +2893,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2912,7 +2959,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -2977,7 +3025,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       }
     ],
@@ -3044,7 +3093,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.5543122344752192e-15
+          "orthogonality_error": 1.5543122344752192e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3083,7 +3133,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.286026126812055e-16
+          "orthogonality_error": 8.286026126812055e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -3148,7 +3199,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 1.3370423818828912e-15
+          "orthogonality_error": 1.3370423818828912e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3213,7 +3265,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -3278,7 +3331,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 1.3370423818828912e-15
+          "orthogonality_error": 1.3370423818828912e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3317,7 +3371,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 8.286026126812055e-16
+          "orthogonality_error": 8.286026126812055e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -3382,7 +3437,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 2.4883895385945692e-15
+          "orthogonality_error": 2.4883895385945692e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3447,7 +3503,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 2.4883895385945692e-15
+          "orthogonality_error": 2.4883895385945692e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3512,7 +3569,8 @@
             0,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -3577,7 +3635,8 @@
             0,
             -1
           ],
-          "orthogonality_error": 5.329070518200751e-15
+          "orthogonality_error": 5.329070518200751e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3642,7 +3701,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -3707,7 +3767,8 @@
             0,
             -1
           ],
-          "orthogonality_error": 5.329070518200751e-15
+          "orthogonality_error": 5.329070518200751e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3772,7 +3833,8 @@
             0,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -3811,7 +3873,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.2726918225312681e-15
+          "orthogonality_error": 1.2726918225312681e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3876,7 +3939,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 1.7811315917329538e-15
+          "orthogonality_error": 1.7811315917329538e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -3941,7 +4005,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -4006,7 +4071,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 1.7811315917329538e-15
+          "orthogonality_error": 1.7811315917329538e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4045,7 +4111,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 1.2726918225312681e-15
+          "orthogonality_error": 1.2726918225312681e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4110,7 +4177,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -4175,7 +4243,8 @@
             2,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -4240,7 +4309,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -4305,7 +4375,8 @@
             2,
             -1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -4370,7 +4441,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 4.440892098500626e-16
+          "orthogonality_error": 4.440892098500626e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -4409,7 +4481,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 1.576327866618313e-15
+          "orthogonality_error": 1.576327866618313e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4474,7 +4547,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 2.1430288898768563e-15
+          "orthogonality_error": 2.1430288898768563e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4539,7 +4613,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -4604,7 +4679,8 @@
             -1,
             -2
           ],
-          "orthogonality_error": 2.1430288898768563e-15
+          "orthogonality_error": 2.1430288898768563e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4643,7 +4719,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 1.576327866618313e-15
+          "orthogonality_error": 1.576327866618313e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4708,7 +4785,8 @@
             -2,
             -5
           ],
-          "orthogonality_error": 7.105427357601002e-15
+          "orthogonality_error": 7.105427357601002e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4773,7 +4851,8 @@
             -4,
             -5
           ],
-          "orthogonality_error": 3.552713678800501e-15
+          "orthogonality_error": 3.552713678800501e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4838,7 +4917,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -4903,7 +4983,8 @@
             -4,
             -5
           ],
-          "orthogonality_error": 3.552713678800501e-15
+          "orthogonality_error": 3.552713678800501e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -4968,7 +5049,8 @@
             -2,
             -5
           ],
-          "orthogonality_error": 7.105427357601002e-15
+          "orthogonality_error": 7.105427357601002e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5033,7 +5115,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 2.220446049250313e-15
+          "orthogonality_error": 2.220446049250313e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5098,7 +5181,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 2.220446049250313e-15
+          "orthogonality_error": 2.220446049250313e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5137,7 +5221,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 6.881494469181878e-16
+          "orthogonality_error": 6.881494469181878e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -5202,7 +5287,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 1.2548504701767309e-15
+          "orthogonality_error": 1.2548504701767309e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5267,7 +5353,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -5332,7 +5419,8 @@
             1,
             -2
           ],
-          "orthogonality_error": 1.2548504701767309e-15
+          "orthogonality_error": 1.2548504701767309e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5371,7 +5459,8 @@
             1,
             -1
           ],
-          "orthogonality_error": 6.881494469181878e-16
+          "orthogonality_error": 6.881494469181878e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -5436,7 +5525,8 @@
             2,
             1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -5501,7 +5591,8 @@
             2,
             1
           ],
-          "orthogonality_error": 8.881784197001252e-16
+          "orthogonality_error": 8.881784197001252e-16,
+          "noise_cleaned": false
         }
       },
       {
@@ -5698,7 +5789,8 @@
             0,
             1
           ],
-          "orthogonality_error": 0.0
+          "orthogonality_error": 0.0,
+          "noise_cleaned": false
         }
       },
       {
@@ -5895,7 +5987,8 @@
             -1,
             -1
           ],
-          "orthogonality_error": 2.6645352591003757e-15
+          "orthogonality_error": 2.6645352591003757e-15,
+          "noise_cleaned": false
         }
       },
       {
@@ -5960,10 +6053,11 @@
             -1,
             -1
           ],
-          "orthogonality_error": 2.6645352591003757e-15
+          "orthogonality_error": 2.6645352591003757e-15,
+          "noise_cleaned": false
         }
       }
     ]
   },
-  "elapsed_s": 8.38271450996399
+  "elapsed_s": 13.312855958938599
 }

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 12:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 13:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -575,7 +575,7 @@ onda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ec.enc}{D:/miniconda3
 ary/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.enc}{D:/miniconda3/Libra
 ry/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathsy.enc}{D:/miniconda3/Librar
 y/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathex.enc}] [2]
-<../revision/figures/figS1_zn211_models.png, id=67, 870.8535pt x 155.1396pt>
+<../revision/figures/figS1_zn211_models.png, id=71, 870.8535pt x 155.1396pt>
 File: ../revision/figures/figS1_zn211_models.png Graphic file (type png)
 <use ../revision/figures/figS1_zn211_models.png>
 Package pdftex.def Info: ../revision/figures/figS1_zn211_models.png  used on in
@@ -591,36 +591,45 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Overfull \hbox (1.18192pt too wide) in paragraph at lines 186--187
+Overfull \hbox (1.18192pt too wide) in paragraph at lines 188--189
 \T1/lmtt/m/n/10.95 data / survey _ abtem111 . json$\T1/lmr/m/n/10.95 , $\T1/lmt
 t/m/n/10.95 revision / data / survey _ abtem1100 . json$\T1/lmr/m/n/10.95 , and
  the logs in the same
  []
 
 
-Overfull \hbox (0.4906pt too wide) in paragraph at lines 186--187
+Overfull \hbox (0.4906pt too wide) in paragraph at lines 188--189
 \T1/lmr/m/n/10.95 re-leases. The par-ent crys-tals and se-lected slabs are pro-
 vided as CIF files in \T1/lmtt/m/n/10.95 revision/structures/\T1/lmr/m/n/10.95 
 ;
  []
 
-[4] [5] (ULTRAM-R1-supplementary.aux)
+[4]
+<../revision/figures/figS2_noise_robustness.png, id=104, 701.9826pt x 253.9086p
+t>
+File: ../revision/figures/figS2_noise_robustness.png Graphic file (type png)
+<use ../revision/figures/figS2_noise_robustness.png>
+Package pdftex.def Info: ../revision/figures/figS2_noise_robustness.png  used o
+n input line 222.
+(pdftex.def)             Requested size: 457.29053pt x 165.40282pt.
+ [5 <../revision/figures/figS2_noise_robustness.png>] [6]
+(ULTRAM-R1-supplementary.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-07-20>
  ***********
 Package rerunfilecheck Info: File `ULTRAM-R1-supplementary.out' has not changed
 .
-(rerunfilecheck)             Checksum: 9461EDB67A38E96958278A53E9F2630A;1361.
+(rerunfilecheck)             Checksum: 658CA4B33931614AD9E114F5DC2B7D57;1590.
  ) 
 Here is how much of TeX's memory you used:
- 14468 strings out of 469411
- 224235 string characters out of 5459244
- 920956 words of memory out of 5000000
- 43243 multiletter control sequences out of 15000+600000
+ 14488 strings out of 469411
+ 224782 string characters out of 5459244
+ 957310 words of memory out of 5000000
+ 43257 multiletter control sequences out of 15000+600000
  692350 words of font info for 88 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,8n,79p,812b,1316s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,9n,79p,975b,1316s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx10.pfb
 ><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx12.pfb>
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmex10.pfb><
@@ -629,15 +638,17 @@ D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi10.pfb><D
 miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr10.pfb><D:/mi
 niconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr12.pfb><D:/mini
 conda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr17.pfb><D:/minico
-nda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr8.pfb><D:/miniconda
-3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmsy10.pfb><D:/miniconda3
-/Library/miktex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/miniconda3/L
-ibrary/miktex/texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Li
-brary/miktex/texmfs/install/fonts/type1/public/lm/lmtt9.pfb><D:/miniconda3/Libr
-ary/miktex/texmfs/install/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ULTRAM-R1-supplementary.pdf (5 pages, 373316 bytes).
+nda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr7.pfb><D:/miniconda
+3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr8.pfb><D:/miniconda3/L
+ibrary/miktex/texmfs/install/fonts/type1/public/lm/lmsy10.pfb><D:/miniconda3/Li
+brary/miktex/texmfs/install/fonts/type1/public/lm/lmsy7.pfb><D:/miniconda3/Libr
+ary/miktex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/miniconda3/Librar
+y/miktex/texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library
+/miktex/texmfs/install/fonts/type1/public/lm/lmtt9.pfb><D:/miniconda3/Library/m
+iktex/texmfs/install/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on ULTRAM-R1-supplementary.pdf (6 pages, 571885 bytes).
 PDF statistics:
- 187 PDF objects out of 1000 (max. 8388607)
- 40 named destinations out of 1000 (max. 500000)
- 54 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 214 PDF objects out of 1000 (max. 8388607)
+ 46 named destinations out of 1000 (max. 500000)
+ 67 words of extra memory for PDF output out of 10000 (max. 10000000)
 

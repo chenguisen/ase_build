@@ -345,6 +345,54 @@ def build_zn211_supplement(abtem, raeo, zn, out):
     plt.close(fig)
 
 
+def build_noise_supplement(out, data_dir):
+    """Near-orthogonal noise boundary: abTEM 1.0.10/1.0.11 versus RAEO."""
+
+    old = json.loads((data_dir / "noise_abtem110.json").read_text())
+    new = json.loads((data_dir / "noise_abtem111.json").read_text())
+
+    def rows(data, case="both"):
+        return [r for r in data["records"] if r["case"] == case]
+
+    old_rows = rows(old)
+    new_rows = rows(new)
+    x = [r["relative_noise"] for r in new_rows]
+    eta = [r["abtem"]["n_atoms"] for r in old_rows]
+    eta_new = [r["abtem"]["n_atoms"] for r in new_rows]
+    rho_old = [r["abtem"].get("density_ratio", np.nan) for r in old_rows]
+    rho_new = [r["abtem"].get("density_ratio", np.nan) for r in new_rows]
+    raeo_n = [r["raeo"].get("n_atoms", np.nan) for r in new_rows]
+    raeo_rho = [r["raeo"].get("density_ratio", np.nan) for r in new_rows]
+    accepted = [r["raeo"]["status"] == "accepted" for r in new_rows]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.4), layout="constrained")
+    ax1.semilogx(x, eta, "o--", color="#c53030", ms=4, lw=1.0, label="abTEM 1.0.10")
+    ax1.semilogx(x, eta_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.0.11")
+    ax1.semilogx([v for v, ok in zip(x, accepted) if ok], [v for v, ok in zip(raeo_n, accepted) if ok], "^-", color="#2c7a7b", ms=5, lw=1.0, label="RAEO")
+    ax1.axvline(1e-6, color="#555", lw=0.8, ls=":")
+    ax1.set_xlabel("relative off-diagonal noise")
+    ax1.set_ylabel("returned atoms")
+    ax1.set_ylim(6, 14)
+    ax1.set_title("Atom count")
+    ax1.legend(frameon=False, fontsize=7)
+    ax1.text(1.25e-6, 13.2, "RAEO threshold 1e-6", fontsize=7, ha="left")
+    ax1.text(1.25e-6, 11.35, "RAEO refuses above 1e-6", fontsize=7, ha="left")
+
+    ax2.semilogx(x, rho_old, "o--", color="#c53030", ms=4, lw=1.0, label="abTEM 1.0.10")
+    ax2.semilogx(x, rho_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.0.11")
+    ax2.semilogx([v for v, ok in zip(x, accepted) if ok], [v for v, ok in zip(raeo_rho, accepted) if ok], "^-", color="#2c7a7b", ms=5, lw=1.0, label="RAEO")
+    ax2.axvline(1e-6, color="#555", lw=0.8, ls=":")
+    ax2.axhline(1.0, color="#555", lw=0.7, ls="--")
+    ax2.set_xlabel("relative off-diagonal noise")
+    ax2.set_ylabel("atomic density ratio")
+    ax2.set_ylim(0.63, 1.02)
+    ax2.set_title("Density")
+    ax2.legend(frameon=False, fontsize=7, loc="lower left")
+    fig.suptitle("Al (110) with off-diagonal noise in both a_y and b_x")
+    fig.savefig(out / "figS2_noise_robustness.png")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--abtem-site", required=True)
@@ -365,6 +413,7 @@ def main():
     summary = json.loads((data_dir / "summary.json").read_text())
     build_survey_figure(summary, out)
     build_zn211_supplement(abtem, orthogonalize_raeo, zn, out)
+    build_noise_supplement(out, data_dir)
     print("figures written to", out)
 
 

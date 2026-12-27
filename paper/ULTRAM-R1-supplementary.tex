@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-This supplement gives the derivations, the complete outcome counts, the additional Zn (211) comparison, the discussion of the ten-atom Al (121) artifact, and the exact commands and environment used for the revised analysis. The main text is self-contained; the supplement is intended to make the revision auditable and reproducible.
+This supplement gives the derivations, the complete outcome counts, the additional Zn (211) comparison, the near-orthogonal numerical-noise test, the discussion of the ten-atom Al (121) artifact, and the exact commands and environment used for the revised analysis. The main text is self-contained; the supplement is intended to make the revision auditable and reproducible.
 \end{abstract}
 
 \section{Gram--Schmidt as a lattice transformation}
@@ -110,7 +110,7 @@ The search enumerates $p,q,r,s\in[-N,N]$ and keeps pairs with $D=ps-qr>0$ and
 \end{equation}
 Among valid pairs the code minimizes $D$, then the maximum edge length, then the minimum edge length, then $\|\mathbf{u}\|$. The selected pair defines the new cell $[\mathbf{u},\mathbf{w},\mathbf{c}]$ with determinant $D$ times the parent determinant. The implementation replicates the parent slab by $m=\max(|p|,|q|,|r|,|s|)+2$ cells in each in-plane direction, replaces the cell by $[\mathbf{u},\mathbf{w},\mathbf{c}]$, wraps, and removes images that coincide within $10^{-8}$ fractional coordinates. It then rotates by $-\arg(u_x+iu_y)$ so that $\mathbf{u}$ lies on $+x$; the determinant condition ensures that $\mathbf{w}$ then lies on $+y$.
 
-The acceptance checks are:
+Before the search, RAEO applies the numerical-noise guard described in the main text: if the largest off-diagonal component is at most $10^{-6}$ times the largest cell length, only that residual is removed and the cell is returned; otherwise the cell is not modified and the exact search proceeds. The acceptance checks are:
 \begin{enumerate}
 \item maximum off-diagonal cell component $\le 10^{-8}$ relative to the largest cell component;
 \item $N_{\rm out}=D\,N_{\rm in}$;
@@ -182,10 +182,49 @@ python revision/survey.py --abtem-site <abtem-1.0.10-site> --out revision/data/s
 python revision/run_saed.py --abtem-site <abtem-1.0.9-site>
 python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
 python revision/summarize.py
+python revision/noise_test.py --abtem-site <abtem-1.0.11-site> --out revision/data/noise_abtem111.json
+python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
 \end{lstlisting}
 The 1.0.11 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.
 
 The repository also contains the original submitted LaTeX files under \texttt{revision/original/} and the revised analysis under \texttt{revision/}. The revision-tracking HTML describes each change, its location, the reason for it, and the verification result.
+
+\section{Near-orthogonal numerical-noise test}
+\label{sec:S-noise}
+The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a general orthogonalization method. To compare its boundary with RAEO, we started from the exact 12-atom Al (110) cell and added off-diagonal noise to $b_x$, to $a_y$, or to both. The noise magnitude is quoted relative to the largest cell length (8.591~\AA). Table~\ref{tab:S-noise} reports the combined-noise case; the single-component cases and the full 30-row data are in \texttt{revision/data/noise\_abtem109.json}, \texttt{noise\_abtem110.json}, and \texttt{noise\_abtem111.json}. Figure~\ref{fig:S-noise} shows the atom count and density of the same case.
+
+\begin{table}[H]
+\centering
+\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Values are for abTEM 1.0.10, abTEM 1.0.11, and RAEO. $\rho/\rho_0$ is the atomic density relative to the parent slab; ``--'' denotes a refusal. The RAEO guard accepts up to $10^{-6}$ relative noise and refuses above it.}
+\label{tab:S-noise}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{abTEM 1.0.10} & \multicolumn{2}{c}{abTEM 1.0.11} & \multicolumn{3}{c}{RAEO} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Noise & $N$ & $\rho/\rho_0$ & $N$ & $\rho/\rho_0$ & outcome & $N$ & $\rho/\rho_0$ \\
+\midrule
+$10^{-8}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
+$10^{-7}$ & 12 & 1.0000 & 12 & 1.0000 & clean & 12 & 1.0000 \\
+$10^{-6}$ & 8 & 0.6667 & 12 & 1.0000 & clean & 12 & 1.0000 \\
+$3\times10^{-6}$ & 8 & 0.6667 & 12 & 1.0000 & refused & -- & -- \\
+$10^{-5}$ & 12 & 1.0000 & 12 & 1.0000 & refused & -- & -- \\
+$10^{-4}$ & 8 & 0.6667 & 12 & 1.0000 & refused & -- & -- \\
+$10^{-3}$ & 12 & 1.0000 & 12 & 1.0000 & refused & -- & -- \\
+$10^{-2}$ & 12 & 0.9997 & 12 & 0.9997 & refused & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../revision/figures/figS2_noise_robustness.png}
+\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Left: returned atom count. Right: atomic density ratio. abTEM 1.0.10 can return eight atoms (density ratio 0.667) at several noise levels, whereas abTEM 1.0.11 returns 12 atoms; RAEO accepts up to $10^{-6}$ and refuses above that threshold.}
+\label{fig:S-noise}
+\end{figure}
+
+Three observations follow. First, the v1.0.11 guarded cleanup is useful for sub-precision noise: it returns 12-atom orthogonal cells at every tested level. For noise above the guard, it is the pre-existing axis-aligned strain path that accommodates the deviation; the density ratio is 0.9997 at $10^{-2}$. Second, RAEO's $10^{-6}$ guard matches the upstream threshold for the small-noise branch, but above it RAEO refuses rather than returning a strained cell. This is the deliberate exactness--acceptance trade-off discussed in the main text. Third, the pre-1.0.11 paths can lose atoms at some noise levels (for example eight atoms at $10^{-6}$, $3\times10^{-6}$, and $10^{-4}$), even though the returned cell is orthogonal; v1.0.11 returns 12 atoms in the same cases. This is independent evidence for the boundary-atom problem addressed by PR \#345 and for the need to check atom count and density, not just orthogonality.
 
 \begin{thebibliography}{9}
 \bibitem{abtemtutorial}

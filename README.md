@@ -9,6 +9,7 @@ The original submission proposed a hybrid integer-search / Gram--Schmidt fallbac
 - `revision/raeo.py` — RAEO implementation and certificate checks.
 - `revision/survey.py` — structural audit of 49 low-index slabs each for FCC Al and HCP Zn.
 - `revision/saed.py` and `revision/run_saed.py` — raw, unprocessed SAED data.
+- `revision/noise_test.py` — near-orthogonal numerical-noise boundary test for abTEM and RAEO.
 - `revision/make_figures.py` — revised figures.
 - `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
 - `revision/structures/` — CIF files for bulk crystals and selected slabs.
@@ -28,6 +29,7 @@ python revision/survey.py --abtem-site .envs/abtem109 --out revision/data/survey
 python revision/run_saed.py --abtem-site .envs/abtem109
 python revision/make_figures.py --abtem-site .envs/abtem109
 python revision/summarize.py
+python revision/noise_test.py --abtem-site .envs/abtem111 --out revision/data/noise_abtem111.json
 ```
 
 The abTEM 1.0.10, 1.0.11, and 1.1.0 surveys used isolated installs of the released wheels. The outputs are in `revision/data/survey_abtem110.json`, `survey_abtem111.json`, and `survey_abtem1100.json`.
@@ -35,3 +37,5 @@ The abTEM 1.0.10, 1.0.11, and 1.1.0 surveys used isolated installs of the releas
 ## Compatibility note
 
 The top-level `orthogonalize.py` now provides `orthogonalize_raeo`. The old `orthogonalize_gs` name remains only as a deprecated compatibility alias and delegates to RAEO. `orthogonalize_original` is retained for comparison with abTEM and may apply strain.
+
+RAEO also applies a guarded numerical-noise cleanup for off-diagonal components at most `1e-6` relative to the largest cell length, matching the scale of the upstream v1.0.11 guard. Above that threshold it performs the exact integer search and refuses if no exact pair exists; it does not return a strained cell.

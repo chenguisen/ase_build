@@ -5,7 +5,10 @@ integer combinations of the two in-plane lattice vectors for a mutually
 orthogonal pair, builds the corresponding exact supercell, and rotates the
 result so that the new in-plane vectors lie along +x and +y.  No strain is
 applied, and every returned structure is checked against an integer-index and
-atom-count invariant.
+atom-count invariant.  A guarded numerical cleanup (at most 1e-6 relative
+off-diagonal component) handles sub-precision noise at the same scale as the
+guarded branch of abTEM v1.0.11; above that threshold the cell is never
+silently cleaned, projected, or strained.
 """
 
 from __future__ import annotations
@@ -28,11 +31,21 @@ class RAEOResult:
     orthogonality_error: float
     alpha_gs: float
     gs_valid: bool
+    noise_cleaned: bool = False
 
 
 def _off_diagonal(cell: np.ndarray) -> float:
     cell = np.asarray(cell, dtype=float)
     return float(np.max(np.abs(cell - np.diag(np.diag(cell)))))
+
+
+def _relative_off_diagonal(cell: np.ndarray) -> float:
+    """Largest off-diagonal component relative to the largest cell length."""
+
+    cell = np.asarray(cell, dtype=float)
+    lengths = np.linalg.norm(cell, axis=1)
+    denom = float(np.max(lengths)) if np.max(lengths) > 0 else 1.0
+    return _off_diagonal(cell) / denom
 
 
 def is_cell_orthogonal(atoms: Atoms, tol: float = 1e-8) -> bool:
@@ -155,6 +168,7 @@ def orthogonalize_raeo(
     atoms: Atoms,
     max_repetitions: int = 5,
     orth_tol: float = 1e-8,
+    numerical_tol: float = 1e-6,
 ) -> Optional[RAEOResult]:
     """Return a certified, strain-free, orthogonal supercell, or ``None``.
 
@@ -171,9 +185,14 @@ def orthogonalize_raeo(
     raw = atoms.copy()
     raw.wrap()
     cell = np.asarray(raw.cell, dtype=float)
-    # A cell that is already orthogonal needs no transformation and no
-    # rotation; returning it unchanged keeps the output intuitive.
-    if is_cell_orthogonal(raw, tol=orth_tol):
+    rel_off = _relative_off_diagonal(cell)
+
+    # Numerical-noise guard, equivalent in spirit to the guarded branch of
+    # abTEM v1.0.11: a cell that differs from orthogonal only at sub-precision
+    # level is cleaned by removing its off-diagonal residual.  No lattice
+    # search, projection, or strain is involved.  Larger deviations go to the
+    # exact integer search below.
+    if rel_off <= 1e-12:
         return RAEOResult(
             atoms=raw,
             matrix=(1, 0, 0, 1),
@@ -184,6 +203,23 @@ def orthogonalize_raeo(
             orthogonality_error=_off_diagonal(raw.cell),
             alpha_gs=gs_coefficient(raw),
             gs_valid=gs_is_lattice_basis(raw),
+            noise_cleaned=False,
+        )
+    if rel_off <= numerical_tol:
+        cleaned = raw.copy()
+        cleaned.set_cell(np.diag(np.diag(cell)))
+        cleaned.wrap()
+        return RAEOResult(
+            atoms=cleaned,
+            matrix=(1, 0, 0, 1),
+            index=1,
+            angle_deg=0.0,
+            a_length=float(cleaned.cell.lengths()[0]),
+            b_length=float(cleaned.cell.lengths()[1]),
+            orthogonality_error=0.0,
+            alpha_gs=gs_coefficient(raw),
+            gs_valid=gs_is_lattice_basis(raw),
+            noise_cleaned=True,
         )
     pair = find_orthogonal_pair(cell, max_repetitions=max_repetitions, orth_tol=orth_tol)
     if pair is None:
@@ -218,4 +254,5 @@ def orthogonalize_raeo(
         orthogonality_error=_off_diagonal(out.cell),
         alpha_gs=gs_coefficient(raw),
         gs_valid=gs_is_lattice_basis(raw),
+        noise_cleaned=False,
     )
