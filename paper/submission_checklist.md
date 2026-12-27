@@ -14,7 +14,7 @@
 | 修订补充材料 LaTeX | `paper/ULTRAM-R1-supplementary.tex` | 已更新 |
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C21、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C22、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
 | 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、CIF、JSON、图 |
 
 ## B. 稿件声明核对
@@ -35,8 +35,9 @@
 | 预旋转对照 | 已补充 | §4.1 L355（p.17）+ 补充材料 §8（p.7–8）/Table S5（p.8）；`revision/prerotation_test.py` 与 `revision/data/prerotation_*.json`；5 版本 × 38 slab × N=5/14，另 1.0.11 全 98 slab × N=5/14 |
 | Zn 应变/原子丢失分类 | 已修正 | 1.0.9/1.0.10：21 全原子应变 + 1 atom-loss（Zn (1,−2,2)，25/30，密度 0.833）；1.0.11+：22 全原子应变（最差 0.897）；图 1/表 1/表 S2/S3/表 4 已同步 |
 | 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8；Table S4、Fig. S2 保持一致 |
-| Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：16/98 个 slab 被拒绝、22 个 Zn slab 仍以应变胞返回；5 条 ≤85 字符（54/71/76/66/63） |
-| 期刊格式合规 | 已核对 | 摘要 246 词（Ultramicroscopy 上限 250）；highlights 5 条（54/71/76/66/63 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
+| SAED 重算 | 已完成 | 改用 abTEM 1.1.0 默认设置（exact propagator、commensurate grids/slicing）重跑；3 个 Al {112} 胞全图 L2 ≤0.0017%、掩去中心 5 px ≤0.0218%；60-vs-60 对照 21.34%、radial r=0.99999988；主稿 §2.7/§2.8/§3.3/§4.4/结论、补充材料 §6、摘要、cover letter、highlights 与中文摘要全部同步 |
+| Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：16/98 个 slab 被拒绝、22 个 Zn slab 仍以应变胞返回；SAED 条改为 1.1.0 的 ≤0.0017% / ≤0.0218%；5 条 ≤85 字符（54/71/76/66/77） |
+| 期刊格式合规 | 已核对 | 摘要 247 词（Ultramicroscopy 上限 250）；highlights 5 条（54/71/76/66/77 字符）；参考文献按正文首次引用顺序编号；三位作者信息与邮箱均已列出（两位通讯作者见主稿，J. Yan 见 cover letter）；LaTeX 无 overfull box、无 undefined reference/citation |
 | 参考文献元数据 | 已核对 | ASE DOI `10.1088/1361-648X/aa680e`；Ophus 为 Adv. Struct. Chem. Imaging 3 (2017) 13, DOI `10.1186/s40679-017-0046-1`；Madsen 为 Open Research Europe 1 (2021) 24；PR #282 标为 open |
 
 ## C. 投稿系统需人工完成

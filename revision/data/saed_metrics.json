@@ -1,51 +1,51 @@
 {
-  "abtem_version": "1.0.9",
+  "abtem_version": "1.1.0",
   "al_112_121_211_raeo": {
     "112_vs_121": {
-      "pearson": 0.9999948582513813,
-      "relative_l2": 0.003417517485293571,
-      "max_abs_difference": 107937792.0,
-      "max_relative_difference": 0.0019216535321103258
+      "pearson": 0.9999999998612041,
+      "relative_l2": 1.6661823073185913e-05,
+      "max_abs_difference": 564480.0,
+      "max_relative_difference": 8.758428110250092e-06
     },
     "112_vs_211": {
-      "pearson": 0.9999981954368318,
-      "relative_l2": 0.002048263749069573,
-      "max_abs_difference": 40333312.0,
-      "max_relative_difference": 0.0007180677872909221
+      "pearson": 1.0,
+      "relative_l2": 0.0,
+      "max_abs_difference": 0.0,
+      "max_relative_difference": 0.0
     },
     "121_vs_211": {
-      "pearson": 0.9999922557733373,
-      "relative_l2": 0.004397052201215465,
-      "max_abs_difference": 135396864.0,
-      "max_relative_difference": 0.0024129450289392448
+      "pearson": 0.9999999998612041,
+      "relative_l2": 1.6661827303854182e-05,
+      "max_abs_difference": 564480.0,
+      "max_relative_difference": 8.758430336755888e-06
     }
   },
   "al_112_121_211_raeo_central_masked_r5": {
     "112_vs_121": {
-      "pearson": 0.9998658043956875,
-      "relative_l2": 0.04650003158353656,
-      "max_abs_difference": 107937792.0,
-      "max_relative_difference": 0.0438382507952358
+      "pearson": 0.9999999761817214,
+      "relative_l2": 0.00021818332402872396,
+      "max_abs_difference": 564480.0,
+      "max_relative_difference": 0.00017285664618125958
     },
     "112_vs_211": {
-      "pearson": 0.9999037250266662,
-      "relative_l2": 0.017908254783149412,
-      "max_abs_difference": 27459072.0,
-      "max_relative_difference": 0.011152328231250433
+      "pearson": 0.9999999999999999,
+      "relative_l2": 0.0,
+      "max_abs_difference": 0.0,
+      "max_relative_difference": 0.0
     },
     "121_vs_211": {
-      "pearson": 0.9998645338975495,
-      "relative_l2": 0.059833848329019286,
-      "max_abs_difference": 135396864.0,
-      "max_relative_difference": 0.05751105134852386
+      "pearson": 0.9999999761817214,
+      "relative_l2": 0.0002181833683024161,
+      "max_abs_difference": 564480.0,
+      "max_relative_difference": 0.00017285661907974899
     }
   },
   "al_211_60_atoms": {
-    "pearson": 0.9948148961232128,
-    "relative_l2": 0.10174493926096807,
-    "max_abs_difference": 113700101419.58986,
-    "max_relative_difference": 0.050375620011737586,
-    "radial_profile_pearson": 0.9999997201176214
+    "pearson": 0.994169198839789,
+    "relative_l2": 0.21340614022067145,
+    "max_abs_difference": 609521958187.9844,
+    "max_relative_difference": 0.18999017796038675,
+    "radial_profile_pearson": 0.9999998752438514
   },
   "grid": {
     "n": 256,

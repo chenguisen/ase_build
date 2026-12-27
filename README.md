@@ -30,7 +30,7 @@ Only `paper/ULTRAM-R1-manuscript.pdf`, `paper/ULTRAM-R1-supplementary.pdf`, `pap
 
 ## Reproducing the analysis
 
-The primary environment is recorded in `requirements-revision.txt` (Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, abTEM 1.0.9). Install the four additional abTEM releases into isolated directories so the version comparisons are not mixed:
+The primary environment for the structural survey, noise tests and figures is recorded in `requirements-revision.txt` (Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, abTEM 1.0.9). The final raw SAED arrays and metrics are computed with abTEM 1.1.0. Install the four additional abTEM releases into isolated directories so the version comparisons and the SAED recomputation are not mixed:
 
 ```bash
 python -m pip install -r requirements-revision.txt
@@ -51,8 +51,8 @@ python revision/survey.py --abtem-site .envs/abtem112 --out revision/data/survey
 python revision/survey.py --abtem-site .envs/abtem1100 --out revision/data/survey_abtem1100.json
 python revision/summarize.py
 
-# 2. raw SAED arrays and metrics (abTEM 1.0.9)
-python revision/run_saed.py --abtem-site .envs/abtem109
+# 2. raw SAED arrays and metrics (abTEM 1.1.0; its current defaults are retained)
+python revision/run_saed.py --abtem-site .envs/abtem1100
 
 # 3. near-orthogonal numerical-noise tests
 python revision/noise_test.py --abtem-site .envs/abtem109 --out revision/data/noise_abtem109.json
@@ -75,7 +75,7 @@ python revision/prerotation_test.py --abtem-site .envs/abtem111 --all-slabs --ou
 python revision/make_figures.py --abtem-site .envs/abtem109
 ```
 
-The recorded run was made with the default Python 3.13.12 environment (abTEM 1.0.11) and the `ase_build` conda environment (abTEM 1.1.0); the outputs are in `revision/data/survey_abtem*.json`, `noise_abtem*.json`, `prerotation_abtem*.json`, and `prerotation_all_abtem111.json`. The package metadata can also be built/installed (`pip install .`), though the audit scripts are intended to be run from the repository root.
+The recorded structural, noise and pre-rotation runs used the default Python 3.13.12 environment and the isolated abTEM installations; the outputs are in `revision/data/survey_abtem*.json`, `noise_abtem*.json`, `prerotation_abtem*.json`, and `prerotation_all_abtem111.json`. The final SAED arrays and metrics in `revision/data/saed_*` were generated with abTEM 1.1.0. Its defaults (exact free-space propagator; commensurate potential grids and slicing) were retained, so these SAED metrics are not expected to reproduce earlier 1.0.9 values. The package metadata can also be built/installed (`pip install .`), though the audit scripts are intended to be run from the repository root.
 
 ## Compatibility note
 

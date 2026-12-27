@@ -175,7 +175,7 @@ We do not use the ten-atom model in any comparison. A model with missing atoms i
 
 \section{Raw SAED data and commands}
 \label{sec:S-saed}
-The raw SAED patterns in the main text use abTEM 1.0.9, 300~keV, a $4\times4\times10$ repetition of the 12-atom RAEO cells, 0.05~\AA{} sampling, 2.0~\AA{} slice thickness, and a 35~mrad crop. The abTEM call sequence is:
+The raw SAED patterns in the main text were computed with abTEM 1.1.0, 300~keV, a $4\times4\times10$ repetition of the 12-atom RAEO cells, requested 0.05~\AA{} sampling, 2.0~\AA{} slice thickness, and a 35~mrad crop. The 1.1.0 defaults for the exact free-space propagator and for commensurate potential grids and slicing were retained. For the 12-atom cells this produces a $480\times576$ grid and 31 slices, compared with $459\times562$ and 25 slices in 1.0.9; the 1.1.0 SAED metrics are therefore not expected to reproduce the earlier 1.0.9 values. The abTEM call sequence is:
 \begin{lstlisting}[language=Python]
 potential = abtem.Potential(atoms, slice_thickness=2.0, sampling=0.05)
 waves = abtem.PlaneWave(energy=300e3).multislice(potential)
@@ -195,7 +195,7 @@ python revision/survey.py --abtem-site <abtem-1.0.12-site> --out revision/data/s
 python revision/survey.py --abtem-site <abtem-1.1.0-site> --out revision/data/survey_abtem1100.json
 python revision/summarize.py
 # 2. raw SAED arrays and metrics
-python revision/run_saed.py --abtem-site <abtem-1.0.9-site>
+python revision/run_saed.py --abtem-site <abtem-1.1.0-site>
 # 3. near-orthogonal noise tests
 python revision/noise_test.py --abtem-site <abtem-1.0.9-site> --out revision/data/noise_abtem109.json
 python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
@@ -212,7 +212,7 @@ python revision/prerotation_test.py --abtem-site <abtem-1.0.11-site> --all-slabs
 # 5. figures
 python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
 \end{lstlisting}
-{\sloppy The 1.0.11, 1.0.12 and 1.1.0 runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The environment used for the reported run was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.\par}
+{\sloppy The 1.0.11, 1.0.12 and 1.1.0 survey runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The primary environment for the structural survey, noise tests and figures was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The final SAED arrays and metrics were generated with abTEM 1.1.0; \path{revision/data/saed_metrics.json} records that version. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.\par}
 
 The repository also contains the original submitted LaTeX files under \texttt{revision/original/} and the revised analysis under \texttt{revision/}. The revision-tracking HTML describes each change, its location, the reason for it, and the verification result.
 

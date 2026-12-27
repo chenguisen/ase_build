@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 15:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 17:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -592,10 +592,9 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Underfull \hbox (badness 1248) in paragraph at lines 215--215
-\T1/lmtt/m/n/10.95 revision / data / survey _ abtem111 . json$\T1/lmr/m/n/10.95
- , $\T1/lmtt/m/n/10.95 revision / data / survey _ abtem112 . json$\T1/lmr/m/n/1
-0.95 , $\T1/lmtt/m/n/10.95 revision /
+Underfull \hbox (badness 1348) in paragraph at lines 215--215
+\T1/lmr/m/n/10.95 The 1.0.11, 1.0.12 and 1.1.0 sur-vey runs used the cor-re-spo
+nd-ing in-stalled re-leases; the
  []
 
 [5]
@@ -606,7 +605,7 @@ File: ../revision/figures/figS2_noise_robustness.png Graphic file (type png)
 Package pdftex.def Info: ../revision/figures/figS2_noise_robustness.png  used o
 n input line 251.
 (pdftex.def)             Requested size: 457.29053pt x 165.40282pt.
- [6 <../revision/figures/figS2_noise_robustness.png>] [7] [8]
+ [6] [7 <../revision/figures/figS2_noise_robustness.png>] [8]
 (ULTRAM-R1-supplementary.aux)
  ***********
 LaTeX2e <2026-06-01>
@@ -619,11 +618,11 @@ Package rerunfilecheck Info: File `ULTRAM-R1-supplementary.out' has not changed
 Here is how much of TeX's memory you used:
  14528 strings out of 469411
  225428 string characters out of 5459244
- 1173457 words of memory out of 5000000
+ 1207748 words of memory out of 5000000
  43275 multiletter control sequences out of 15000+600000
  698664 words of font info for 91 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,9n,79p,1436b,1316s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,9n,79p,1436b,2181s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx10.pfb
 ><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx12.pfb>
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmex10.pfb><
@@ -641,7 +640,7 @@ y/miktex/texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library
 /miktex/texmfs/install/fonts/type1/public/lm/lmtt9.pfb><D:/miniconda3/Library/m
 iktex/texmfs/install/fonts/type1/public/lm/lmtti10.pfb><D:/miniconda3/Library/m
 iktex/texmfs/install/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ULTRAM-R1-supplementary.pdf (8 pages, 606221 bytes).
+Output written on ULTRAM-R1-supplementary.pdf (8 pages, 606432 bytes).
 PDF statistics:
  251 PDF objects out of 1000 (max. 8388607)
  66 named destinations out of 1000 (max. 500000)

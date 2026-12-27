@@ -176,9 +176,10 @@ def build_saed_figures(out, data_dir):
     cb.ax.yaxis.set_major_formatter(LogFormatterMathtext())
     axp = fig.add_subplot(gs[1, :])
     cmap = {"112": "#2b6cb0", "121": "#dd6b20", "211": "#2f855a"}
+    linestyle = {"112": "-", "121": "--", "211": ":"}
     for hkl in ["112", "121", "211"]:
         r, prof = radial_profile(patterns[hkl], n_bins=80, r_max=40)
-        axp.plot(r, prof, lw=1.2, color=cmap[hkl], label=f"({hkl})")
+        axp.plot(r, prof, lw=1.2, ls=linestyle[hkl], color=cmap[hkl], label=f"({hkl})")
     axp.set_yscale("log")
     axp.set_ylim(1e4, 1e11)
     axp.set_xlabel("radius (pixels)")

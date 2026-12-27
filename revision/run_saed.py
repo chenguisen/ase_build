@@ -1,4 +1,9 @@
-"""Generate the raw SAED data used in the revised manuscript."""
+"""Generate the raw SAED data used in the revised manuscript.
+
+Run with the isolated abTEM 1.1.0 installation. The 1.1.0 defaults (exact
+free-space propagator; commensurate potential grids and slicing) are retained;
+no legacy 1.0.x propagator settings are forced.
+"""
 
 from __future__ import annotations
 
