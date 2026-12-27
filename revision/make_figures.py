@@ -75,6 +75,7 @@ def draw_cell(ax, atoms, title, color, highlight=False, label=None, marker=11):
 
 
 def build_atomic_figure(abtem, raeo, al, out):
+    version = abtem.__version__
     fig, axes = plt.subplots(2, 3, figsize=(10.6, 7.2), layout="constrained")
     zones = [(1, 1, 2), (1, 2, 1), (2, 1, 1)]
     for col, hkl in enumerate(zones):
@@ -85,28 +86,44 @@ def build_atomic_figure(abtem, raeo, al, out):
             ab = ab[0]
         r = raeo(raw.copy(), max_repetitions=5)
         assert r is not None
-        ab_ok = off_diagonal(ab) <= 1e-8
+        rho_ab = density_ratio(ab, raw)
+        rho_raeo = density_ratio(r.atoms, raw)
+        ab_exact = off_diagonal(ab) <= 1e-8 and abs(rho_ab - 1.0) <= 1e-6
+        if ab_exact:
+            multiple = len(ab) // len(raw)
+            ab_tag = f"exact {multiple}x" if multiple > 1 else "exact"
+        elif off_diagonal(ab) > 1e-8:
+            ab_tag = "non-orthogonal"
+        else:
+            ab_tag = "inexact (strained)"
         draw_cell(
             axes[0, col],
             ab,
-            f"abTEM 1.0.9 | Al ({zl})\n{len(ab)} atoms; off-diag = {off_diagonal(ab):.2f} A",
+            f"abTEM {version} | Al ({zl})\n"
+            f"{len(ab)} atoms; {ab_tag}\n"
+            f"rho/rho0 = {rho_ab:.3f}",
             "#2b6cb0",
-            highlight=not ab_ok,
+            highlight=not ab_exact,
             marker=10 if len(ab) > 30 else 16,
         )
         draw_cell(
             axes[1, col],
             r.atoms,
-            f"RAEO | Al ({zl})\n{len(r.atoms)} atoms; off-diag = {r.orthogonality_error:.1e} A",
+            f"RAEO | Al ({zl})\n"
+            f"{len(r.atoms)} atoms; exact (D={r.index})\n"
+            f"rho/rho0 = {rho_raeo:.3f}",
             "#2b6cb0",
             marker=16,
         )
-    fig.suptitle("FCC Al {112} family: abTEM 1.0.9 vs rotation-aware exact orthogonalization (RAEO)")
+    fig.suptitle(
+        f"FCC Al {{112}} family: abTEM {version} vs rotation-aware exact orthogonalization (RAEO)"
+    )
     fig.savefig(out / "fig1_atomic_models.png")
     plt.close(fig)
 
 
 def build_zn_figure(abtem, raeo, zn, out):
+    version = abtem.__version__
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 4.3), layout="constrained")
     raw = surface(zn, (1, 0, 1), layers=3, periodic=True)
     ab = abtem.orthogonalize_cell(raw.copy(), max_repetitions=5)
@@ -114,11 +131,14 @@ def build_zn_figure(abtem, raeo, zn, out):
         ab = ab[0]
     r = raeo(raw.copy(), max_repetitions=5)
     assert r is not None
+    rho_ab = density_ratio(ab, raw)
+    rho_raeo = density_ratio(r.atoms, raw)
+    ab_tag = "orthogonal by strain" if abs(rho_ab - 1.0) > 1e-6 else "exact"
     draw_cell(
         axes[0],
         ab,
-        f"abTEM 1.0.9 | Zn (101)\n{len(ab)} atoms; orthogonal by strain\n"
-        f"density ratio = {density_ratio(ab, raw):.3f}",
+        f"abTEM {version} | Zn (101)\n{len(ab)} atoms; {ab_tag}\n"
+        f"density ratio = {rho_ab:.3f}",
         "#2c7a7b",
         marker=13,
     )
@@ -126,7 +146,7 @@ def build_zn_figure(abtem, raeo, zn, out):
         axes[1],
         r.atoms,
         f"RAEO | Zn (101)\n{len(r.atoms)} atoms; exact index-{r.index} supercell\n"
-        f"density ratio = {density_ratio(r.atoms, raw):.3f}",
+        f"density ratio = {rho_raeo:.3f}",
         "#2c7a7b",
         marker=20,
     )
@@ -253,7 +273,12 @@ def build_survey_figure(summary, out):
     handles = [Patch(facecolor=colors[k], label=labels[k]) for k in categories]
     ax.legend(handles=handles, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.55), ncol=3)
 
-    nonexact = sorted(summary["nonexact_zn"], key=lambda r: r["density_ratio"])
+    latest_version = summary.get("latest_version", "1.1.0")
+    latest_strained = summary["latest_strained_zn"]
+    latest_loss = summary.get("latest_atom_loss_zn", [])
+    nonexact = sorted(
+        summary["latest_nonexact_zn"], key=lambda r: r["density_ratio"]
+    )
     xs = np.arange(len(nonexact))
     ys = [r["density_ratio"] for r in nonexact]
     point_colors = [
@@ -266,8 +291,9 @@ def build_survey_figure(summary, out):
     ax2.set_xlabel("Zn slab index (sorted by density deficit)")
     ax2.set_ylabel("atomic density / parent density")
     ax2.set_title(
-        f"abTEM 1.0.9: {len(summary['strained_zn'])} strained + "
-        f"{len(summary['atom_loss_zn'])} atom-loss Zn cells"
+        f"abTEM {latest_version}: {len(latest_strained)} strained"
+        + (f" + {len(latest_loss)} atom-loss" if latest_loss else "")
+        + " Zn cells"
     )
     for i, rec in enumerate(nonexact):
         if tuple(rec["hkl"]) in {(1, 0, 1), (2, 2, 1), (1, 0, 2)}:
@@ -289,9 +315,13 @@ def build_survey_figure(summary, out):
                 fontsize=7,
             )
     ax2.text(
-        0.42, 0.10,
-        "purple: strained; gold: atom loss; dashed: parent density",
-        transform=ax2.transAxes, fontsize=7,
+        0.42,
+        0.10,
+        "purple: strained"
+        + ("; gold: atom loss" if latest_loss else "")
+        + "; dashed: parent density",
+        transform=ax2.transAxes,
+        fontsize=7,
     )
     fig.tight_layout()
     fig.savefig(out / "fig3_survey.png")
@@ -301,6 +331,7 @@ def build_survey_figure(summary, out):
 def build_zn211_supplement(abtem, raeo, zn, out):
     """Same-scale comparison of the 18-atom strained and 84-atom exact Zn(211) cells."""
 
+    version = abtem.__version__
     raw = surface(zn, (2, 1, 1), layers=3, periodic=True)
     ab = abtem.orthogonalize_cell(raw.copy(), max_repetitions=5)
     if isinstance(ab, tuple):
@@ -327,7 +358,7 @@ def build_zn211_supplement(abtem, raeo, zn, out):
     fig, ax = plt.subplots(figsize=(12.0, 3.4))
     offset = 0.0
     for atoms, title, color in [
-        (ab, f"abTEM 1.0.9: {len(ab)} atoms, strained", "#805ad5"),
+        (ab, f"abTEM {version}: {len(ab)} atoms, strained", "#805ad5"),
         (r.atoms, f"RAEO: {len(r.atoms)} atoms, exact", "#2c7a7b"),
     ]:
         corners, pos = rotated_coords(atoms)
@@ -368,10 +399,10 @@ def build_zn211_supplement(abtem, raeo, zn, out):
 
 
 def build_noise_supplement(out, data_dir):
-    """Near-orthogonal noise boundary: abTEM 1.0.10/1.0.11 versus RAEO."""
+    """Near-orthogonal noise boundary: historical 1.0.10 and current 1.1.0 versus RAEO."""
 
     old = json.loads((data_dir / "noise_abtem110.json").read_text())
-    new = json.loads((data_dir / "noise_abtem111.json").read_text())
+    new = json.loads((data_dir / "noise_abtem1100.json").read_text())
 
     def rows(data, case="both"):
         return [r for r in data["records"] if r["case"] == case]
@@ -389,7 +420,7 @@ def build_noise_supplement(out, data_dir):
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.4), layout="constrained")
     ax1.semilogx(x, eta, "o--", color="#c53030", ms=4, lw=1.0, label="abTEM 1.0.10")
-    ax1.semilogx(x, eta_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.0.11")
+    ax1.semilogx(x, eta_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.1.0")
     ax1.semilogx([v for v, ok in zip(x, accepted) if ok], [v for v, ok in zip(raeo_n, accepted) if ok], "^-", color="#2c7a7b", ms=5, lw=1.0, label="RAEO")
     ax1.axvline(1e-6, color="#555", lw=0.8, ls=":")
     ax1.set_xlabel("relative off-diagonal noise")
@@ -401,7 +432,7 @@ def build_noise_supplement(out, data_dir):
     ax1.text(1.25e-6, 11.35, "RAEO refuses above 1e-6", fontsize=7, ha="left")
 
     ax2.semilogx(x, rho_old, "o--", color="#c53030", ms=4, lw=1.0, label="abTEM 1.0.10")
-    ax2.semilogx(x, rho_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.0.11")
+    ax2.semilogx(x, rho_new, "s-", color="#2b6cb0", ms=4, lw=1.0, label="abTEM 1.1.0")
     ax2.semilogx([v for v, ok in zip(x, accepted) if ok], [v for v, ok in zip(raeo_rho, accepted) if ok], "^-", color="#2c7a7b", ms=5, lw=1.0, label="RAEO")
     ax2.axvline(1e-6, color="#555", lw=0.8, ls=":")
     ax2.axhline(1.0, color="#555", lw=0.7, ls="--")

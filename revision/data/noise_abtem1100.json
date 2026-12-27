@@ -1,0 +1,474 @@
+{
+  "abtem_version": "1.1.0",
+  "parent": "Al (110), 12 atoms",
+  "max_cell_length_A": 8.591347391416551,
+  "levels": [
+    1e-10,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    3e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "cases": [
+    "b_x",
+    "a_y",
+    "both"
+  ],
+  "records": [
+    {
+      "case": "b_x",
+      "relative_noise": 1e-10,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 1e-09,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 1e-08,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 1e-07,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 1e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999988748
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 3e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999898749
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 1e-05,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999998874998
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 0.0001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999887500001
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 0.001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999988750018987
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "b_x",
+      "relative_noise": 0.01,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9998875189808165
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-10,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-09,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-08,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-07,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999977494
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 3e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999797496
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 1e-05,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999997749996
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 0.0001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999775000002
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 0.001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999977500075934
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "a_y",
+      "relative_noise": 0.01,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9997750759090344
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-10,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-09,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-08,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-07,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999966249
+      },
+      "raeo": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 1.0,
+        "noise_cleaned": true
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 3e-06,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999999696244
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 1e-05,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999996624994
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 0.0001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999999662500005
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 0.001,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9999966250120231
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    },
+    {
+      "case": "both",
+      "relative_noise": 0.01,
+      "abtem": {
+        "status": "accepted",
+        "n_atoms": 12,
+        "off_diagonal": 0.0,
+        "density_ratio": 0.9996626201895407
+      },
+      "raeo": {
+        "status": "refused"
+      }
+    }
+  ]
+}

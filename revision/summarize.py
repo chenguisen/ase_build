@@ -35,30 +35,19 @@ def counts(data):
     return out
 
 
-def main():
-    versions = {
-        "1.0.9": load("109"),
-        "1.0.10": load("110"),
-        "1.0.11": load("111"),
-        "1.0.12": load("112"),
-        "1.1.0": load("1100"),
-    }
-    summary = {"counts": {}, "key_cases": []}
-    for version, data in versions.items():
-        summary["counts"][version] = counts(data)
-
-    data = versions["1.0.9"]
+def key_cases(data):
     wanted = {
         "Al": [(1, 1, 0), (1, 0, 1), (1, 1, 2), (1, 2, 1), (2, 1, 1)],
         "Zn": [(1, 1, 0), (1, 0, 0), (0, 0, 1), (1, 0, 1), (1, 1, 2), (2, 1, 1)],
     }
+    rows = []
     for crystal, hkls in wanted.items():
         records = {tuple(r["hkl"]): r for r in data["crystals"][crystal]}
         for hkl in hkls:
             r = records[hkl]
             ab = r.get("abtem", {})
             ra = r.get("raeo", {})
-            summary["key_cases"].append(
+            rows.append(
                 {
                     "crystal": crystal,
                     "hkl": list(hkl),
@@ -77,7 +66,27 @@ def main():
                     "raeo_n14": r.get("raeo_n14"),
                 }
             )
+    return rows
 
+
+def main():
+    versions = {
+        "1.0.9": load("109"),
+        "1.0.10": load("110"),
+        "1.0.11": load("111"),
+        "1.0.12": load("112"),
+        "1.1.0": load("1100"),
+    }
+    summary = {"counts": {}, "key_cases": []}
+    for version, data in versions.items():
+        summary["counts"][version] = counts(data)
+
+    # Table 2 of the manuscript reports the current release (1.1.0).  Keep a
+    # separate historical extract so the earlier 1.0.9 statuses remain auditable.
+    summary["key_cases"] = key_cases(versions["1.1.0"])
+    summary["historical_key_cases_109"] = key_cases(versions["1.0.9"])
+
+    data = versions["1.0.9"]
     z = data["crystals"]["Zn"]
     summary["strained_zn"] = [
         {
@@ -102,6 +111,37 @@ def main():
         if r.get("abtem", {}).get("status") == "orthogonal_atom_loss"
     ]
     summary["nonexact_zn"] = summary["strained_zn"] + summary["atom_loss_zn"]
+
+    # Current-release (1.1.0) non-exact Zn cells.  Kept separate from the
+    # historical 1.0.9 lists above so that current comparisons can be rebuilt
+    # without losing the release-history record.
+    z_latest = versions["1.1.0"]["crystals"]["Zn"]
+    summary["latest_version"] = "1.1.0"
+    summary["latest_strained_zn"] = [
+        {
+            "hkl": r["hkl"],
+            "atoms": r["abtem"]["n_atoms"],
+            "density_ratio": r["abtem"]["density_ratio"],
+            "integer_residual": r["abtem"]["integer_residual"],
+            "kind": "strained",
+        }
+        for r in z_latest
+        if r.get("abtem", {}).get("status") == "strained"
+    ]
+    summary["latest_atom_loss_zn"] = [
+        {
+            "hkl": r["hkl"],
+            "atoms": r["abtem"]["n_atoms"],
+            "density_ratio": r["abtem"]["density_ratio"],
+            "integer_residual": r["abtem"]["integer_residual"],
+            "kind": "atom_loss",
+        }
+        for r in z_latest
+        if r.get("abtem", {}).get("status") == "orthogonal_atom_loss"
+    ]
+    summary["latest_nonexact_zn"] = (
+        summary["latest_strained_zn"] + summary["latest_atom_loss_zn"]
+    )
     summary["raeo_totals"] = {
         "exact_at_n5": sum(
             1

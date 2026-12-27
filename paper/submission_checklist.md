@@ -15,8 +15,8 @@
 | 修订 cover letter | `paper/ULTRAM-R1-cover_letter.pdf` | 3 页 |
 | 修订 highlights | `paper/ULTRAM-R1-highlights.pdf` | 1 页 |
 | Response to Reviewers | `paper/ULTRAM-R1-response_to_reviewers.pdf` | 7 页，逐条回应 5 点；含审稿意见原文，仅本地/投稿系统，不进入公开仓库 |
-| 修改记录 HTML | `revision_changes.html` | 含 C01–C24、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
-| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test、pre-rotation control、structural atlas、CIF、JSON、图 |
+| 修改记录 HTML | `revision_changes.html` | 含 C01–C26、第二轮复核、预旋转对照、前后对照、验证清单；本地留档，不进入公开仓库、不作为投稿附件（含审稿意见原文） |
+| 分析代码与数据 | `revision/` | RAEO、survey、raw SAED、noise test（含 1.1.0）、pre-rotation control、structural atlas、CIF、JSON、图 |
 
 ## B. 稿件声明核对
 
@@ -37,6 +37,10 @@
 | Zn 应变/原子丢失分类 | 已修正 | 1.0.9/1.0.10：21 全原子应变 + 1 atom-loss（Zn (1,−2,2)，25/30，密度 0.833）；1.0.11–1.1.0：22 全原子应变（最差 0.897）；图 1/表 1/表 S2/S3/表 4 已同步 |
 | 1.1.0 行为纠正 | 已修正 | 1.0.11/1.0.12 拒绝 16 个 early-exit；1.1.0 修复该分支，默认返回 Al 49/49 exact、Zn 27/49 exact + 22 strained + 0 refused；survey/summary/Fig.1/Table 1/Table 4/摘要/Highlights/cover/Response 全部同步 |
 | 结构图版 | 已补充 | 补充材料 Appendix A、Figures S3–S6：abTEM 1.1.0 Al/Zn 与 RAEO Al/Zn 的 49+49+49+49 个胞；1.1.0 无 refusal（0/98），故无 refused 占位；每个 panel 标注 hkl、原子数、exact/strained |
+| 最新 abTEM 对照统一 | 已修正 | 所有直接 abTEM–RAEO 对照改用 abTEM 1.1.0：主稿 Fig. 2/3、Table 2、补充 Fig. S1；噪声测试主对比改为 1.1.0（Fig. S2/Table S4），1.0.10 保留为历史；版本审计（Fig. 1/Table 1/Table 4/Tables S2/S3/S5）明确标为历史 |
+| 主稿措辞 | 已清理 | 正文不含 reviewer/referee 等审稿人指称；仅 cover letter 与 Response 保留致编辑/审稿人的必要表述 |
+| 图版文件命名 | 已修正 | Fig. S3/S4 的 abTEM 图版文件名由 `atlas_abtem111` 改为 `atlas_abtem1100`，避免被误读为 1.0.11；图内容为 1.1.0，TeX 引用与日志一致 |
+| 复现环境 | 已更新 | 主环境 abTEM 1.1.0；1.0.9–1.0.12 仅隔离用于版本审计；`requirements-revision.txt`、README、补充 §6、Response 同步 |
 | 补充材料引用 | 已更新 | 正文引用 Table S5、Section 8、Appendix A、Figures S3–S6；Table S4、Fig. S2 保持一致 |
 | SAED 重算 | 已完成 | 改用 abTEM 1.1.0 默认设置（exact propagator、commensurate grids/slicing）重跑；3 个 Al {112} 胞全图 L2 ≤0.0017%、掩去中心 5 px ≤0.0218%；60-vs-60 对照 21.34%、radial r=0.99999988；主稿 §2.7/§2.8/§3.3/§4.4/结论、补充材料 §6、摘要、cover letter、highlights 与中文摘要全部同步 |
 | Highlights | 已更新 | 以最新 abTEM 1.1.0 的默认结果衡量：修复 16 个 refusal，但仍保留 22 个 Zn 应变胞；SAED 条为 1.1.0 的 ≤0.0017% / ≤0.0218%；5 条 ≤85 字符（54/74/76/66/77） |

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 20:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 21:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -592,49 +592,50 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Underfull \hbox (badness 1348) in paragraph at lines 216--216
-\T1/lmr/m/n/10.95 The 1.0.11, 1.0.12 and 1.1.0 sur-vey runs used the cor-re-spo
-nd-ing in-stalled re-leases; the
+Underfull \hbox (badness 1248) in paragraph at lines 217--217
+\T1/lmtt/m/n/10.95 revision / data / survey _ abtem111 . json$\T1/lmr/m/n/10.95
+ , $\T1/lmtt/m/n/10.95 revision / data / survey _ abtem112 . json$\T1/lmr/m/n/1
+0.95 , $\T1/lmtt/m/n/10.95 revision /
  []
 
 [5]
-<../revision/figures/figS2_noise_robustness.png, id=132, 701.9826pt x 253.9086p
+<../revision/figures/figS2_noise_robustness.png, id=133, 701.9826pt x 253.9086p
 t>
 File: ../revision/figures/figS2_noise_robustness.png Graphic file (type png)
 <use ../revision/figures/figS2_noise_robustness.png>
 Package pdftex.def Info: ../revision/figures/figS2_noise_robustness.png  used o
-n input line 252.
+n input line 253.
 (pdftex.def)             Requested size: 457.29053pt x 165.40282pt.
  [6] [7 <../revision/figures/figS2_noise_robustness.png>] [8]
-<../revision/figures/figS3_atlas_abtem111_Al.png, id=157, 490.4724pt x 517.2123
-pt>
-File: ../revision/figures/figS3_atlas_abtem111_Al.png Graphic file (type png)
-<use ../revision/figures/figS3_atlas_abtem111_Al.png>
-Package pdftex.def Info: ../revision/figures/figS3_atlas_abtem111_Al.png  used 
-on input line 299.
+<../revision/figures/figS3_atlas_abtem1100_Al.png, id=158, 490.4724pt x 517.212
+3pt>
+File: ../revision/figures/figS3_atlas_abtem1100_Al.png Graphic file (type png)
+<use ../revision/figures/figS3_atlas_abtem1100_Al.png>
+Package pdftex.def Info: ../revision/figures/figS3_atlas_abtem1100_Al.png  used
+ on input line 300.
 (pdftex.def)             Requested size: 452.62685pt x 477.30109pt.
-<../revision/figures/figS4_atlas_abtem111_Zn.png, id=158, 482.5227pt x 517.2123
-pt>
-File: ../revision/figures/figS4_atlas_abtem111_Zn.png Graphic file (type png)
-<use ../revision/figures/figS4_atlas_abtem111_Zn.png>
-Package pdftex.def Info: ../revision/figures/figS4_atlas_abtem111_Zn.png  used 
-on input line 306.
+<../revision/figures/figS4_atlas_abtem1100_Zn.png, id=159, 482.5227pt x 517.212
+3pt>
+File: ../revision/figures/figS4_atlas_abtem1100_Zn.png Graphic file (type png)
+<use ../revision/figures/figS4_atlas_abtem1100_Zn.png>
+Package pdftex.def Info: ../revision/figures/figS4_atlas_abtem1100_Zn.png  used
+ on input line 307.
 (pdftex.def)             Requested size: 452.62685pt x 485.18521pt.
  [9
 
- <../revision/figures/figS3_atlas_abtem111_Al.png>]
-<../revision/figures/figS5_atlas_raeo_Al.png, id=167, 490.4724pt x 517.2123pt>
+ <../revision/figures/figS3_atlas_abtem1100_Al.png>]
+<../revision/figures/figS5_atlas_raeo_Al.png, id=168, 490.4724pt x 517.2123pt>
 File: ../revision/figures/figS5_atlas_raeo_Al.png Graphic file (type png)
 <use ../revision/figures/figS5_atlas_raeo_Al.png>
 Package pdftex.def Info: ../revision/figures/figS5_atlas_raeo_Al.png  used on i
-nput line 313.
+nput line 314.
 (pdftex.def)             Requested size: 452.62685pt x 477.30109pt.
- [10 <../revision/figures/figS4_atlas_abtem111_Zn.png>]
-<../revision/figures/figS6_atlas_raeo_Zn.png, id=174, 474.8139pt x 517.2123pt>
+ [10 <../revision/figures/figS4_atlas_abtem1100_Zn.png>]
+<../revision/figures/figS6_atlas_raeo_Zn.png, id=175, 474.8139pt x 517.2123pt>
 File: ../revision/figures/figS6_atlas_raeo_Zn.png Graphic file (type png)
 <use ../revision/figures/figS6_atlas_raeo_Zn.png>
 Package pdftex.def Info: ../revision/figures/figS6_atlas_raeo_Zn.png  used on i
-nput line 320.
+nput line 321.
 (pdftex.def)             Requested size: 452.62685pt x 493.03777pt.
  [11 <../revision/figures/figS5_atlas_raeo_Al.png>] [12 <../revision/figures/fi
 gS6_atlas_raeo_Zn.png>] (ULTRAM-R1-supplementary.aux)
@@ -647,10 +648,10 @@ Package rerunfilecheck Info: File `ULTRAM-R1-supplementary.out' has not changed
 (rerunfilecheck)             Checksum: 85350F62E7D696D168D9B6D7562A49A2;1936.
  ) 
 Here is how much of TeX's memory you used:
- 14572 strings out of 469411
- 227125 string characters out of 5459244
- 1220569 words of memory out of 5000000
- 43309 multiletter control sequences out of 15000+600000
+ 14574 strings out of 469411
+ 227174 string characters out of 5459244
+ 1239654 words of memory out of 5000000
+ 43310 multiletter control sequences out of 15000+600000
  698664 words of font info for 91 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  74i,9n,79p,1436b,2181s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -671,9 +672,9 @@ y/miktex/texmfs/install/fonts/type1/public/lm/lmtt10.pfb><D:/miniconda3/Library
 /miktex/texmfs/install/fonts/type1/public/lm/lmtt9.pfb><D:/miniconda3/Library/m
 iktex/texmfs/install/fonts/type1/public/lm/lmtti10.pfb><D:/miniconda3/Library/m
 iktex/texmfs/install/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on ULTRAM-R1-supplementary.pdf (12 pages, 1623404 bytes).
+Output written on ULTRAM-R1-supplementary.pdf (12 pages, 1623291 bytes).
 PDF statistics:
- 287 PDF objects out of 1000 (max. 8388607)
- 76 named destinations out of 1000 (max. 500000)
+ 288 PDF objects out of 1000 (max. 8388607)
+ 77 named destinations out of 1000 (max. 500000)
  95 words of extra memory for PDF output out of 10000 (max. 10000000)
 

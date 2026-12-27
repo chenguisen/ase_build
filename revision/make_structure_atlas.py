@@ -217,8 +217,8 @@ def main():
         ("raeo", "Zn"): {"exact": 49, "strained": 0, "refused": 0},
     }
     labels = {
-        ("abtem", "Al"): "figS3_atlas_abtem111_Al",
-        ("abtem", "Zn"): "figS4_atlas_abtem111_Zn",
+        ("abtem", "Al"): "figS3_atlas_abtem1100_Al",
+        ("abtem", "Zn"): "figS4_atlas_abtem1100_Zn",
         ("raeo", "Al"): "figS5_atlas_raeo_Al",
         ("raeo", "Zn"): "figS6_atlas_raeo_Zn",
     }

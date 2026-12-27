@@ -156,12 +156,12 @@ RAEO, $N\le14$ & Zn & 49 & 0 & 0 & 0 & 0 \\
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:S-zn211} compares the 18-atom strained abTEM cell and the 84-atom exact RAEO cell for Zn (211). The cells are drawn at the same scale and rotated by $90^\circ$ for layout. The abTEM cell has density ratio 0.9975 and an integer residual of 0.071 in its transformation; the RAEO cell has density ratio 1.0000 and integer index 14. This is the clearest example of the size--exactness trade-off. A user may legitimately prefer the small strained cell for a qualitative calculation, but the choice should be recorded; the two cells are not equivalent representations.
+Figure~\ref{fig:S-zn211} compares the 18-atom strained abTEM 1.1.0 cell and the 84-atom exact RAEO cell for Zn (211). The cells are drawn at the same scale and rotated by $90^\circ$ for layout. The abTEM cell has density ratio 0.9975 and an integer residual of 0.071 in its transformation; the RAEO cell has density ratio 1.0000 and integer index 14. This is the clearest example of the size--exactness trade-off. A user may legitimately prefer the small strained cell for a qualitative calculation, but the choice should be recorded; the two cells are not equivalent representations.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../revision/figures/figS1_zn211_models.png}
-\caption{HCP Zn (211) at the same scale. Left: abTEM 1.0.9 returns an 18-atom orthogonal cell by strain (density ratio 0.9975). Right: RAEO returns an exact 84-atom index-14 supercell (density ratio 1.0000). Both cells are rotated by $90^\circ$ for display. Each panel shows one supercell: 18 atoms (three parent cells) for abTEM and 84 atoms (14 parent cells) for RAEO.}
+\caption{HCP Zn (211) at the same scale. Left: abTEM 1.1.0 returns an 18-atom orthogonal cell by strain (density ratio 0.9975). Right: RAEO returns an exact 84-atom index-14 supercell (density ratio 1.0000). Both cells are rotated by $90^\circ$ for display. Each panel shows one supercell: 18 atoms (three parent cells) for abTEM and 84 atoms (14 parent cells) for RAEO.}
 \label{fig:S-zn211}
 \end{figure}
 
@@ -169,7 +169,7 @@ The 22 non-exact orthogonal Zn cells of abTEM 1.0.9 and 1.0.10 comprise 21 full-
 
 \section{The ten-atom Al (121) artifact}
 \label{sec:S-artifact}
-The originally submitted supplementary figure (its old Fig.~S1) showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. The missing atoms are most likely a boundary-handling artifact of the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}; the historical count is not reproduced by the current pipeline, so we do not assign a definitive cause. The boxed (121) panel in the original figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
+An earlier supplementary figure (its old Fig.~S1) showed 12, 10, and 60 atoms for (112), (121), and (211) after a direct cut-based repair. The 10-atom cell has the same volume as the 12-atom (112) cell and therefore an atomic density 10/12 of the parent value; it cannot be a valid representation of the same three-layer slab. The missing atoms are most likely a boundary-handling artifact of the cut-based path, the class of error addressed by the boundary-snapping change in PR \#345~\cite{pr345}; the historical count is not reproduced by the current pipeline, so we do not assign a definitive cause. The boxed (121) panel in that earlier figure also shows missing rows, which is consistent with atom loss rather than with a smaller legitimate cell.
 
 We do not use the ten-atom model in any comparison. A model with missing atoms is not a valid reference for a diffraction pattern, and an ``orientation-dependent atom count'' inferred from it is not meaningful. RAEO's atom-count invariant ($N_{\rm out}=D N_{\rm in}$) would reject the ten-atom result for (121), where the expected count is 12. Under current ASE 3.30.0, a direct \texttt{cut} of the parent with the corresponding integer vectors yields 12 atoms for (121); the historical 10-atom count is therefore sensitive to the boundary implementation and should not be treated as a crystallographic result. The corrected statement is that Al (112) and (121) both have 12-atom exact cells; the genuine size difference is the 60-atom axis-aligned (211) cell.
 
@@ -201,6 +201,7 @@ python revision/noise_test.py --abtem-site <abtem-1.0.9-site> --out revision/dat
 python revision/noise_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/noise_abtem110.json
 python revision/noise_test.py --abtem-site <abtem-1.0.11-site> --out revision/data/noise_abtem111.json
 python revision/noise_test.py --abtem-site <abtem-1.0.12-site> --out revision/data/noise_abtem112.json
+python revision/noise_test.py --abtem-site <abtem-1.1.0-site> --out revision/data/noise_abtem1100.json
 # 4. pre-rotation controls (38 slabs, then all 98 for 1.0.11)
 python revision/prerotation_test.py --abtem-site <abtem-1.0.9-site> --out revision/data/prerotation_abtem109.json
 python revision/prerotation_test.py --abtem-site <abtem-1.0.10-site> --out revision/data/prerotation_abtem110.json
@@ -210,26 +211,26 @@ python revision/prerotation_test.py --abtem-site <abtem-1.1.0-site> --out revisi
 python revision/summarize_prerotation.py
 python revision/prerotation_test.py --abtem-site <abtem-1.0.11-site> --all-slabs --out revision/data/prerotation_all_abtem111.json
 # 5. figures
-python revision/make_figures.py --abtem-site <abtem-1.0.9-site>
+python revision/make_figures.py --abtem-site <abtem-1.1.0-site>
 python revision/make_structure_atlas.py --abtem-site <abtem-1.1.0-site>
 \end{lstlisting}
-{\sloppy The 1.0.11, 1.0.12 and 1.1.0 survey runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The primary environment for the structural survey, noise tests and figures was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.0.9. The final SAED arrays and metrics were generated with abTEM 1.1.0; \path{revision/data/saed_metrics.json} records that version. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.\par}
+{\sloppy The 1.0.11, 1.0.12 and 1.1.0 survey runs used the corresponding installed releases; the outputs are \path{revision/data/survey_abtem111.json}, \path{revision/data/survey_abtem112.json}, \path{revision/data/survey_abtem1100.json}, and the logs in the same directory. The primary environment for the structure figures, current noise test and figure generation was Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, and abTEM 1.1.0; the release-history surveys and pre-rotation controls additionally used isolated installations of 1.0.9, 1.0.10, 1.0.11 and 1.0.12. The final SAED arrays and metrics were generated with abTEM 1.1.0; \path{revision/data/saed_metrics.json} records that version. The released wheels are available from PyPI; the exact versions and the release dates in Table~\ref{tab:S-release} were checked against the project's public releases. The parent crystals and selected slabs are provided as CIF files in \texttt{revision/structures/}; all slabs are generated deterministically by \texttt{ase.build.surface()} with the lattice constants and layer count stated in the main text.\par}
 
 The repository also contains the original submitted LaTeX files under \texttt{revision/original/} and the revised analysis under \texttt{revision/}. The revision-tracking HTML describes each change, its location, the reason for it, and the verification result.
 
 \section{Near-orthogonal numerical-noise test}
 \label{sec:S-noise}
-The upstream replacement in abTEM v1.0.11 is a guarded numerical cleanup, not a general orthogonalization method. To compare its boundary with RAEO, we started from the exact 12-atom Al (110) cell and added off-diagonal noise to $b_x$, to $a_y$, or to both. The noise magnitude is quoted relative to the largest cell length (8.591~\AA). Table~\ref{tab:S-noise} reports the combined-noise case; the single-component cases and the full 30-row data are in \texttt{revision/data/noise\_abtem109.json}, \texttt{noise\_abtem110.json}, \texttt{noise\_abtem111.json}, and \texttt{noise\_abtem112.json}. Figure~\ref{fig:S-noise} shows the atom count and density of the same case.
+The upstream replacement introduced in abTEM v1.0.11, and retained in the current 1.1.0 release, is a guarded numerical cleanup, not a general orthogonalization method. To compare its boundary with RAEO, we started from the exact 12-atom Al (110) cell and added off-diagonal noise to $b_x$, to $a_y$, or to both. The noise magnitude is quoted relative to the largest cell length (8.591~\AA). Table~\ref{tab:S-noise} reports the combined-noise case; the single-component cases and the full 30-row data are in \path{revision/data/noise_abtem109.json}, \path{noise_abtem110.json}, \path{noise_abtem111.json}, \path{noise_abtem112.json}, and \path{noise_abtem1100.json}. Figure~\ref{fig:S-noise} shows the atom count and density of the same case.
 
 \begin{table}[H]
 \centering
-\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Values are for abTEM 1.0.10, abTEM 1.0.11, and RAEO. $\rho/\rho_0$ is the atomic density relative to the parent slab; ``--'' denotes a refusal. For this combined-noise case abTEM 1.0.9 gives the same values as 1.0.10; the full data are in \texttt{noise\_abtem109.json}. The RAEO guard accepts up to $10^{-6}$ relative noise and refuses above it.}
+\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Values are for abTEM 1.0.10 (historical), the current abTEM 1.1.0, and RAEO. $\rho/\rho_0$ is the atomic density relative to the parent slab; ``--'' denotes a refusal. For this combined-noise case abTEM 1.0.9 gives the same values as 1.0.10, and abTEM 1.0.11/1.0.12 give the same values as 1.1.0; the full data are in the \texttt{noise\_abtem*.json} files. The RAEO guard accepts up to $10^{-6}$ relative noise and refuses above it.}
 \label{tab:S-noise}
 \small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lccccccc}
 \toprule
- & \multicolumn{2}{c}{abTEM 1.0.10} & \multicolumn{2}{c}{abTEM 1.0.11} & \multicolumn{3}{c}{RAEO} \\
+ & \multicolumn{2}{c}{abTEM 1.0.10} & \multicolumn{2}{c}{abTEM 1.1.0} & \multicolumn{3}{c}{RAEO} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
 Noise & $N$ & $\rho/\rho_0$ & $N$ & $\rho/\rho_0$ & outcome & $N$ & $\rho/\rho_0$ \\
 \midrule
@@ -250,13 +251,13 @@ $10^{-2}$ & 12 & 0.9997 & 12 & 0.9997 & refused & -- & -- \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\textwidth]{../revision/figures/figS2_noise_robustness.png}
-\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Left: returned atom count. Right: atomic density ratio. abTEM 1.0.10 can return eight atoms (density ratio 0.667) at several noise levels, whereas abTEM 1.0.11 returns 12 atoms; RAEO accepts up to $10^{-6}$ and refuses above that threshold.}
+\caption{Near-orthogonal Al (110) with off-diagonal noise in both $a_y$ and $b_x$. Left: returned atom count. Right: atomic density ratio. abTEM 1.0.10 can return eight atoms (density ratio 0.667) at several noise levels, whereas the current abTEM 1.1.0 returns 12 atoms; RAEO accepts up to $10^{-6}$ and refuses above that threshold.}
 \label{fig:S-noise}
 \end{figure}
 
-Three observations follow. First, the v1.0.11 guarded cleanup is useful for sub-precision noise: it returns 12-atom orthogonal cells at every tested level. For noise above the guard, it is the pre-existing axis-aligned strain path that accommodates the deviation; the density ratio is 0.9997 at $10^{-2}$. Second, RAEO's $10^{-6}$ guard matches the upstream threshold for the small-noise branch, but above it RAEO refuses rather than returning a strained cell. This is the deliberate exactness--acceptance trade-off discussed in the main text. Third, the pre-1.0.11 paths can lose atoms at some noise levels (for example eight atoms at $10^{-6}$, $3\times10^{-6}$, and $10^{-4}$), even though the returned cell is orthogonal; v1.0.11 returns 12 atoms in the same cases. This is independent evidence for the boundary-atom problem addressed by PR \#345 and for the need to check atom count and density, not just orthogonality.
+Three observations follow. First, the guarded cleanup introduced in v1.0.11 and retained in 1.1.0 is useful for sub-precision noise: it returns 12-atom orthogonal cells at every tested level. For noise above the guard, it is the pre-existing axis-aligned strain path that accommodates the deviation; the density ratio is 0.9997 at $10^{-2}$. Second, RAEO's $10^{-6}$ guard matches the upstream threshold for the small-noise branch, but above it RAEO refuses rather than returning a strained cell. This is the deliberate exactness--acceptance trade-off discussed in the main text. Third, the pre-1.0.11 paths can lose atoms at some noise levels (for example eight atoms at $10^{-6}$, $3\times10^{-6}$, and $10^{-4}$), even though the returned cell is orthogonal; v1.0.11 and 1.1.0 return 12 atoms in the same cases. This is independent evidence for the boundary-atom problem addressed by PR \#345 and for the need to check atom count and density, not just orthogonality.
 
-The v1.0.12 test gives the same pattern as v1.0.11: 12 atoms at every level and density ratio 0.9997 at $10^{-2}$. The v1.1.0 structural survey differs from v1.0.11 in the 16 early-exit cells, which are exact rather than refused; its 22 Zn strain cases are unchanged (Table~\ref{tab:S-counts}).
+The v1.1.0 noise test gives the same pattern as v1.0.11 and v1.0.12: 12 atoms at every level and density ratio 0.9997 at $10^{-2}$. The v1.1.0 structural survey differs from v1.0.11 in the 16 early-exit cells, which are exact rather than refused; its 22 Zn strain cases are unchanged (Table~\ref{tab:S-counts}).
 
 \section{Pre-rotation control: does the tutorial rotation suffice?}
 \label{sec:S-prerot}
@@ -296,14 +297,14 @@ Table~1 of the main text reports counts; Figures~\ref{fig:S-atlas-abtem-al}--\re
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.97\textwidth]{../revision/figures/figS3_atlas_abtem111_Al.png}
+\includegraphics[width=0.97\textwidth]{../revision/figures/figS3_atlas_abtem1100_Al.png}
 \caption{Structural atlas for the abTEM 1.1.0 FCC Al row of Table~1: all 49 slabs, all exact. Each panel shows the returned cell in top view ($x$--$y$) with its hkl label and atom count; the green outline denotes an exact cell. Panel order is the canonical order shared by all four atlas figures. Each panel is individually scaled.}
 \label{fig:S-atlas-abtem-al}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.97\textwidth]{../revision/figures/figS4_atlas_abtem111_Zn.png}
+\includegraphics[width=0.97\textwidth]{../revision/figures/figS4_atlas_abtem1100_Zn.png}
 \caption{Structural atlas for the abTEM 1.1.0 HCP Zn row of Table~1: 27 exact cells (green) and 22 full-atom strained cells (purple), with no refusals. Each panel shows the returned cell in top view ($x$--$y$) with its hkl label and atom count. The strained cells have 6--30 atoms and density ratios 0.897--0.9999. Panel order is the canonical order shared by all four atlas figures; each panel is individually scaled.}
 \label{fig:S-atlas-abtem-zn}
 \end{figure}

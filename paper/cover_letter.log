@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 20:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.8.25)  27 DEC 2026 21:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -220,8 +220,8 @@ LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 5
 (D:\miniconda3\Library\miktex\texmfs\install\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [2{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-mathit.e
-nc}{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}{D
-:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ts1.enc}] [3]
+nc}{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-rm.enc}] 
+[3{D:/miniconda3/Library/miktex/texmfs/install/fonts/enc/dvips/lm/lm-ts1.enc}]
 (cover_letter.aux)
  ***********
 LaTeX2e <2026-06-01>
@@ -231,11 +231,11 @@ L3 programming layer <2026-07-20>
 Here is how much of TeX's memory you used:
  2309 strings out of 469411
  38068 string characters out of 5459244
- 451874 words of memory out of 5000000
+ 452874 words of memory out of 5000000
  31310 multiletter control sequences out of 15000+600000
  650760 words of font info for 57 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,5n,65p,2755b,248s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,5n,65p,2990b,248s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmbx12.pfb
 ><D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmmi12.pfb>
 <D:/miniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmr12.pfb><D
@@ -244,7 +244,7 @@ iniconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmri12.pfb><D:/mi
 niconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmsy10.pfb><D:/min
 iconda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmsy8.pfb><D:/minic
 onda3/Library/miktex/texmfs/install/fonts/type1/public/lm/lmtt12.pfb>
-Output written on cover_letter.pdf (3 pages, 157337 bytes).
+Output written on cover_letter.pdf (3 pages, 157399 bytes).
 PDF statistics:
  63 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

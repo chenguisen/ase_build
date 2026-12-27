@@ -1,9 +1,10 @@
-# Recorded environment for the revised structural analysis (Python 3.13.12).
-# The abTEM survey additionally used isolated abTEM 1.0.10, 1.0.11, 1.0.12,
-# and 1.1.0 installations. The final raw SAED arrays and metrics were generated
-# with abTEM 1.1.0 using its current defaults; see README.md.
+# Recorded primary environment for the current analysis (Python 3.13.12).
+# Structure figures, the current noise test and the final SAED arrays use
+# abTEM 1.1.0.  The version audit and pre-rotation controls additionally used
+# isolated abTEM 1.0.9, 1.0.10, 1.0.11 and 1.0.12 installations;
+# see README.md.
 numpy==2.3.5
 scipy==1.18.0
 ase==3.30.0
 matplotlib==3.11.0
-abtem==1.0.9
+abtem==1.1.0

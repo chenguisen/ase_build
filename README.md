@@ -15,10 +15,10 @@ Only `paper/ULTRAM-R1-manuscript.pdf`, `paper/ULTRAM-R1-supplementary.pdf`, `pap
 - `revision/raeo.py` — RAEO implementation and certificate checks.
 - `revision/survey.py` — structural audit of 49 low-index slabs each for FCC Al and HCP Zn.
 - `revision/saed.py` and `revision/run_saed.py` — raw, unprocessed SAED data.
-- `revision/noise_test.py` — near-orthogonal numerical-noise boundary test for abTEM and RAEO.
+- `revision/noise_test.py` — near-orthogonal numerical-noise boundary test for abTEM (current 1.1.0 and historical releases) and RAEO.
 - `revision/prerotation_test.py` — pre-rotation control: rotate by the RAEO angle, then call abTEM `orthogonalize_cell` on the 38 refused/strained slabs at N=5 and N=14 (`--all-slabs` runs all 98).
 - `revision/summarize_prerotation.py` — aggregates the five pre-rotation record files into `prerotation_summary.json`.
-- `revision/make_figures.py` — revised figures.
+- `revision/make_figures.py` — current abTEM 1.1.0 versus RAEO structure figures, the release audit, raw SAED comparison and noise figure.
 - `revision/make_structure_atlas.py` — complete 7×7 structural atlas for the abTEM 1.1.0 and RAEO rows (Figures S3–S6); requires the abTEM 1.1.0 environment.
 - `revision/data/` — structural survey, key metrics, raw SAED arrays, and logs.
 - `revision/data/prerotation_*.json` — pre-rotation control records and summary for abTEM 1.0.9, 1.0.10, 1.0.11, 1.0.12, and 1.1.0.
@@ -31,10 +31,11 @@ Only `paper/ULTRAM-R1-manuscript.pdf`, `paper/ULTRAM-R1-supplementary.pdf`, `pap
 
 ## Reproducing the analysis
 
-The primary environment for the structural survey, noise tests and figures is recorded in `requirements-revision.txt` (Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, abTEM 1.0.9). The final raw SAED arrays and metrics are computed with abTEM 1.1.0. Install the four additional abTEM releases into isolated directories so the version comparisons and the SAED recomputation are not mixed:
+The primary environment for the current structure figures, noise test, SAED arrays and figure generation is recorded in `requirements-revision.txt` (Python 3.13.12, NumPy 2.3.5, SciPy 1.18.0, ASE 3.30.0, Matplotlib 3.11.0, abTEM 1.1.0). Install the four older abTEM releases and a dedicated 1.1.0 site into isolated directories so the version-history audit and the current comparisons are not mixed:
 
 ```bash
 python -m pip install -r requirements-revision.txt
+python -m pip install --target .envs/abtem109 abtem==1.0.9
 python -m pip install --target .envs/abtem110 abtem==1.0.10
 python -m pip install --target .envs/abtem111 abtem==1.0.11
 python -m pip install --target .envs/abtem112 abtem==1.0.12
@@ -60,6 +61,7 @@ python revision/noise_test.py --abtem-site .envs/abtem109 --out revision/data/no
 python revision/noise_test.py --abtem-site .envs/abtem110 --out revision/data/noise_abtem110.json
 python revision/noise_test.py --abtem-site .envs/abtem111 --out revision/data/noise_abtem111.json
 python revision/noise_test.py --abtem-site .envs/abtem112 --out revision/data/noise_abtem112.json
+python revision/noise_test.py --abtem-site .envs/abtem1100 --out revision/data/noise_abtem1100.json
 
 # 4. pre-rotation controls (38 default-failing slabs; five releases)
 python revision/prerotation_test.py --abtem-site .envs/abtem109 --out revision/data/prerotation_abtem109.json
@@ -72,12 +74,12 @@ python revision/summarize_prerotation.py
 # 5. full 98-slab pre-rotation control (abTEM 1.0.11)
 python revision/prerotation_test.py --abtem-site .envs/abtem111 --all-slabs --out revision/data/prerotation_all_abtem111.json
 
-# 6. figures (requires summary.json, raw SAED arrays, and noise_abtem110/111.json)
-python revision/make_figures.py --abtem-site .envs/abtem109
+# 6. figures (requires summary.json, raw SAED arrays, and noise_abtem110/1100.json)
+python revision/make_figures.py --abtem-site .envs/abtem1100
 python revision/make_structure_atlas.py --abtem-site .envs/abtem1100
 ```
 
-The recorded structural, noise and pre-rotation runs used the default Python 3.13.12 environment and the isolated abTEM installations; the outputs are in `revision/data/survey_abtem*.json`, `noise_abtem*.json`, `prerotation_abtem*.json`, and `prerotation_all_abtem111.json`. The abTEM 1.1.0 survey repairs the 16 early-exit cells (49/49 Al and 27/49 Zn exact) but still returns 22 Zn slabs as strained approximations; the structural atlas records every one of these cells in Figures S3–S6. The final SAED arrays and metrics in `revision/data/saed_*` were generated with abTEM 1.1.0. Its defaults (exact free-space propagator; commensurate potential grids and slicing) were retained, so these SAED metrics are not expected to reproduce earlier 1.0.9 values. The package metadata can also be built/installed (`pip install .`), though the audit scripts are intended to be run from the repository root.
+The current structure figures, noise test, SAED arrays and metrics were generated with abTEM 1.1.0; the version-history surveys and pre-rotation controls additionally used the isolated 1.0.9–1.0.12 installations. The outputs are in `revision/data/survey_abtem*.json`, `noise_abtem*.json`, `prerotation_abtem*.json`, and `prerotation_all_abtem111.json`. The abTEM 1.1.0 survey repairs the 16 early-exit cells (49/49 Al and 27/49 Zn exact) but still returns 22 Zn slabs as strained approximations; the structural atlas records every one of these cells in Figures S3–S6. The final SAED arrays and metrics in `revision/data/saed_*` were generated with abTEM 1.1.0. Its defaults (exact free-space propagator; commensurate potential grids and slicing) were retained, so these SAED metrics are not expected to reproduce earlier 1.0.9 values. The package metadata can also be built/installed (`pip install .`), though the audit scripts are intended to be run from the repository root.
 
 ## Compatibility note
 
